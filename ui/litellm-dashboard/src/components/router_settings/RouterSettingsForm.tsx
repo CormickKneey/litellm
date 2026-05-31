@@ -1,4 +1,5 @@
 import React from "react";
+import { useI18n } from "@/i18n/I18nContext";
 import LatencyBasedConfiguration from "./LatencyBasedConfiguration";
 import ReliabilityRetriesSection from "./ReliabilityRetriesSection";
 import RoutingStrategySelector from "./RoutingStrategySelector";
@@ -25,6 +26,7 @@ const RouterSettingsForm: React.FC<RouterSettingsFormProps> = ({
   availableRoutingStrategies,
   routingStrategyDescriptions,
 }) => {
+  const { t } = useI18n();
   const handleStrategyChange = (strategy: string) => {
     onChange({
       ...value,
@@ -44,8 +46,8 @@ const RouterSettingsForm: React.FC<RouterSettingsFormProps> = ({
       {/* Routing Settings Section */}
       <div className="space-y-6">
         <div className="max-w-3xl">
-          <h3 className="text-sm font-medium text-gray-900">Routing Settings</h3>
-          <p className="text-xs text-gray-500 mt-1">Configure how requests are routed to deployments</p>
+          <h3 className="text-sm font-medium text-gray-900">{t("Routing Settings")}</h3>
+          <p className="text-xs text-gray-500 mt-1">{t("Configure how requests are routed to deployments")}</p>
         </div>
 
         {/* Routing Strategy */}

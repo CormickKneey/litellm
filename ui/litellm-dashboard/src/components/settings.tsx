@@ -20,6 +20,7 @@ import {
 } from "@tremor/react";
 import React, { useEffect, useState } from "react";
 
+import { useI18n } from "@/i18n/I18nContext";
 import { Button as Button2, Form, Input, Modal, Select, Typography } from "antd";
 import EmailSettings from "./email_settings";
 import NotificationsManager from "./molecules/notifications_manager";
@@ -136,14 +137,15 @@ const CallbackSelector: React.FC<CallbackSelectorProps> = ({
   onCallbackChange,
   disabled = false,
 }) => {
+  const { t } = useI18n();
   return (
     <FormItem
-      label="Callback"
+      label={t("Callback")}
       name="callback"
-      rules={disabled ? undefined : [{ required: true, message: "Please select a callback" }]}
+      rules={disabled ? undefined : [{ required: true, message: t("Please select a callback") }]}
     >
       <Select
-        placeholder="Choose a logging callback..."
+        placeholder={t("Choose a logging callback...")}
         size="large"
         className="w-full"
         showSearch
@@ -214,6 +216,7 @@ const buildCallbackPayload = (formValues: Record<string, any>, callbackName: str
 };
 
 const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, premiumUser }) => {
+  const { t } = useI18n();
   const [callbacks, setCallbacks] = useState<AlertingObject[]>([]);
   const [alerts, setAlerts] = useState<any[]>([]);
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -256,7 +259,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
         setCallbackConfigs(data || []);
       })
       .catch((error) => {
-        NotificationsManager.fromBackend("Failed to load callback configs: " + parseErrorMessage(error));
+        NotificationsManager.fromBackend(t("Failed to load callback configs: ") + parseErrorMessage(error));
       });
   }, [accessToken]);
 
@@ -280,14 +283,14 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
     }
   };
   const alerts_to_UI_NAME: Record<string, string> = {
-    llm_exceptions: "LLM Exceptions",
-    llm_too_slow: "LLM Responses Too Slow",
-    llm_requests_hanging: "LLM Requests Hanging",
-    budget_alerts: "Budget Alerts (API Keys, Users)",
-    db_exceptions: "Database Exceptions (Read/Write)",
-    daily_reports: "Weekly/Monthly Spend Reports",
-    outage_alerts: "Outage Alerts",
-    region_outage_alerts: "Region Outage Alerts",
+    llm_exceptions: t("LLM Exceptions"),
+    llm_too_slow: t("LLM Responses Too Slow"),
+    llm_requests_hanging: t("LLM Requests Hanging"),
+    budget_alerts: t("Budget Alerts (API Keys, Users)"),
+    db_exceptions: t("Database Exceptions (Read/Write)"),
+    daily_reports: t("Weekly/Monthly Spend Reports"),
+    outage_alerts: t("Outage Alerts"),
+    region_outage_alerts: t("Region Outage Alerts"),
   };
 
   useEffect(() => {
@@ -337,7 +340,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
     try {
       await setCallbacksCall(accessToken, payload);
       NotificationsManager.success(
-        isEdit ? "Callback updated successfully" : `Callback ${callbackName} added successfully`,
+        isEdit ? t("Callback updated successfully") : `${t("Callback")} ${callbackName} ${t("added successfully")}`,
       );
 
       if (isEdit) {
@@ -412,7 +415,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
     } catch (error) {
       NotificationsManager.fromBackend(error);
     }
-    NotificationsManager.success("Alerts updated successfully");
+    NotificationsManager.success(t("Alerts updated successfully"));
   };
   const handleSaveChanges = (callback: any) => {
     if (!accessToken) {
@@ -438,7 +441,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
     } catch (error) {
       NotificationsManager.fromBackend(error);
     }
-    NotificationsManager.success("Callback updated successfully");
+    NotificationsManager.success(t("Callback updated successfully"));
   };
 
   const handleOk = () => {
@@ -541,7 +544,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
     try {
       setIsDeletingCallback(true);
       await deleteCallback(accessToken, callbackToDelete.name);
-      NotificationsManager.success(`Callback ${callbackToDelete.name} deleted successfully`);
+      NotificationsManager.success(`${t("Callback")} ${callbackToDelete.name} ${t("deleted successfully")}`);
 
       // Refresh the callbacks list
       if (userID && userRole) {
@@ -568,11 +571,11 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
       <Grid numItems={1} className="gap-2 p-8 w-full mt-2">
         <TabGroup>
           <TabList variant="line" defaultValue="1">
-            <Tab value="1">Logging Callbacks</Tab>
-            <Tab value="2">CloudZero Cost Tracking</Tab>
-            <Tab value="2">Alerting Types</Tab>
-            <Tab value="3">Alerting Settings</Tab>
-            <Tab value="4">Email Alerts</Tab>
+            <Tab value="1">{t("Logging Callbacks")}</Tab>
+            <Tab value="2">{t("CloudZero Cost Tracking")}</Tab>
+            <Tab value="2">{t("Alerting Types")}</Tab>
+            <Tab value="3">{t("Alerting Settings")}</Tab>
+            <Tab value="4">{t("Email Alerts")}</Tab>
           </TabList>
           <TabPanels>
             <TabPanel>
@@ -588,7 +591,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                 onTest={async (cb) => {
                   try {
                     await serviceHealthCheck(accessToken, cb.name);
-                    NotificationsManager.success("Health check triggered");
+                    NotificationsManager.success(t("Health check triggered"));
                   } catch (error) {
                     NotificationsManager.fromBackend(parseErrorMessage(error));
                   }
@@ -603,9 +606,9 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
             <TabPanel>
               <Card>
                 <Text className="my-2">
-                  Alerts are only supported for Slack Webhook URLs. Get your webhook urls from{" "}
+                  {t("Alerts are only supported for Slack Webhook URLs. Get your webhook urls from")}{" "}
                   <a href="https://api.slack.com/messaging/webhooks" target="_blank" style={{ color: "blue" }}>
-                    here
+                    {t("here")}
                   </a>
                 </Text>
                 <Table>
@@ -613,7 +616,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                     <TableRow>
                       <TableHeaderCell></TableHeaderCell>
                       <TableHeaderCell></TableHeaderCell>
-                      <TableHeaderCell>Slack Webhook URL</TableHeaderCell>
+                      <TableHeaderCell>{t("Slack Webhook URL")}</TableHeaderCell>
                     </TableRow>
                   </TableHead>
 
@@ -632,7 +635,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                             ) : (
                               <Button className="flex items-center justify-center">
                                 <a href="https://forms.gle/W3U4PZpJGFHWtHyA9" target="_blank">
-                                  ✨ Enterprise Feature
+                                  ✨ {t("Enterprise Feature")}
                                 </a>
                               </Button>
                             )
@@ -664,7 +667,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                   </TableBody>
                 </Table>
                 <Button size="xs" className="mt-2" onClick={handleSaveAlerts}>
-                  Save Changes
+                  {t("Save Changes")}
                 </Button>
 
                 <Button
@@ -672,7 +675,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                     try {
                       await serviceHealthCheck(accessToken, "slack");
                       NotificationsManager.success(
-                        "Alert test triggered. Test request to slack made - check logs/alerts on slack to verify",
+                        t("Alert test triggered. Test request to slack made - check logs/alerts on slack to verify"),
                       );
                     } catch (error) {
                       NotificationsManager.fromBackend(parseErrorMessage(error));
@@ -680,7 +683,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
                   }}
                   className="mx-2"
                 >
-                  Test Alerts
+                  {t("Test Alerts")}
                 </Button>
               </Card>
             </TabPanel>
@@ -695,7 +698,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
       </Grid>
 
       <Modal
-        title="Add Logging Callback"
+        title={t("Add Logging Callback")}
         open={showAddCallbacksModal}
         width={800}
         onCancel={() => {
@@ -712,7 +715,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
           style={{ color: "blue" }}
         >
           {" "}
-          LiteLLM Docs: Logging
+          {t("LiteLLM Docs: Logging")}
         </a>
 
         <Form
@@ -744,10 +747,10 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
               }}
               disabled={isAddingCallback}
             >
-              Cancel
+              {t("Cancel")}
             </Button2>
             <Button2 htmlType="submit" loading={isAddingCallback} disabled={isAddingCallback}>
-              {isAddingCallback ? "Adding..." : "Add Callback"}
+              {isAddingCallback ? t("Adding...") : t("Add Callback")}
             </Button2>
           </div>
         </Form>
@@ -756,7 +759,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
       <Modal
         open={showEditCallback}
         width={800}
-        title={"Edit Callback Settings"}
+        title={t("Edit Callback Settings")}
         onCancel={() => {
           setShowEditCallback(false);
           setSelectedEditCallback(null);
@@ -801,7 +804,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
               }}
               disabled={isUpdatingCallback}
             >
-              Cancel
+              {t("Cancel")}
             </Button2>
             <Button2
               onClick={() => {
@@ -810,7 +813,7 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
               loading={isUpdatingCallback}
               disabled={isUpdatingCallback}
             >
-              {isUpdatingCallback ? "Saving..." : "Save Changes"}
+              {isUpdatingCallback ? t("Saving...") : t("Save Changes")}
             </Button2>
           </div>
         </Form>
@@ -818,12 +821,12 @@ const Settings: React.FC<SettingsPageProps> = ({ accessToken, userRole, userID, 
 
       <DeleteResourceModal
         isOpen={showDeleteConfirmModal}
-        title="Delete Callback"
-        message="Are you sure you want to delete this callback? This action cannot be undone."
-        resourceInformationTitle="Callback Information"
+        title={t("Delete Callback")}
+        message={t("Are you sure you want to delete this callback? This action cannot be undone.")}
+        resourceInformationTitle={t("Callback Information")}
         resourceInformation={[
-          { label: "Callback Name", value: callbackToDelete?.name },
-          { label: "Mode", value: callbackToDelete?.mode || "success" },
+          { label: t("Callback Name"), value: callbackToDelete?.name },
+          { label: t("Mode"), value: callbackToDelete?.mode || "success" },
         ]}
         onCancel={() => {
           setShowDeleteConfirmModal(false);

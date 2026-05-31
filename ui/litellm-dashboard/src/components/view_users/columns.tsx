@@ -22,11 +22,12 @@ export const columns = (
   handleResetPassword: (userId: string) => void,
   handleUserClick: (userId: string, openInEditMode?: boolean) => void,
   selectionOptions?: SelectionOptions,
+  t: (source: string) => string = (s) => s,
 ): ColumnDef<UserInfo>[] => {
   // Backend sortable columns: user_id, user_email, created_at, spend, user_alias, user_role
   const baseColumns: ColumnDef<UserInfo>[] = [
     {
-      header: "User ID",
+      header: t("User ID"),
       accessorKey: "user_id",
       enableSorting: true,
       cell: ({ row }) => (
@@ -35,11 +36,11 @@ export const columns = (
             <span className="text-xs">{row.original.user_id ? `${row.original.user_id.slice(0, 7)}...` : "-"}</span>
           </Tooltip>
           {row.original.user_id && (
-            <Tooltip title="Copy User ID">
+            <Tooltip title={t("Copy User ID")}>
               <CopyOutlined
                 onClick={(e) => {
                   e.stopPropagation();
-                  copyToClipboard(row.original.user_id, "User ID copied to clipboard");
+                  copyToClipboard(row.original.user_id, t("User ID copied to clipboard"));
                 }}
                 className="cursor-pointer text-gray-500 hover:text-blue-500 text-xs"
               />
@@ -49,14 +50,14 @@ export const columns = (
       ),
     },
     {
-      header: "Email",
+      header: t("Email"),
       accessorKey: "user_email",
       enableSorting: true,
       cell: ({ row }) => <span className="text-xs">{row.original.user_email || "-"}</span>,
     },
     {
       id: "status",
-      header: "Status",
+      header: t("Status"),
       enableSorting: false,
       cell: ({ row }) => {
         const isScimInactive =
@@ -64,34 +65,34 @@ export const columns = (
             ?.scim_active === false;
         if (isScimInactive) {
           return (
-            <Tooltip title="Deactivated via SCIM (external identity provider). The user's virtual keys are blocked.">
+            <Tooltip title={t("Deactivated via SCIM (external identity provider). The user's virtual keys are blocked.")}>
               <Tag color="red" data-testid={`user-status-${row.original.user_id}`}>
-                Inactive
+                {t("Inactive")}
               </Tag>
             </Tooltip>
           );
         }
         return (
           <Tag color="green" data-testid={`user-status-${row.original.user_id}`}>
-            Active
+            {t("Active")}
           </Tag>
         );
       },
     },
     {
-      header: "Global Proxy Role",
+      header: t("Global Proxy Role"),
       accessorKey: "user_role",
       enableSorting: true,
       cell: ({ row }) => <span className="text-xs">{possibleUIRoles?.[row.original.user_role]?.ui_label || "-"}</span>,
     },
     {
-      header: "User Alias",
+      header: t("User Alias"),
       accessorKey: "user_alias",
       enableSorting: false,
       cell: ({ row }) => <span className="text-xs">{row.original.user_alias || "-"}</span>,
     },
     {
-      header: "Spend (USD)",
+      header: t("Spend (USD)"),
       accessorKey: "spend",
       enableSorting: true,
       cell: ({ row }) => (
@@ -99,18 +100,18 @@ export const columns = (
       ),
     },
     {
-      header: "Budget (USD)",
+      header: t("Budget (USD)"),
       accessorKey: "max_budget",
       enableSorting: false,
       cell: ({ row }) => (
-        <span className="text-xs">{row.original.max_budget !== null ? row.original.max_budget : "Unlimited"}</span>
+        <span className="text-xs">{row.original.max_budget !== null ? row.original.max_budget : t("Unlimited")}</span>
       ),
     },
     {
       header: () => (
         <div className="flex items-center gap-2">
-          <span>SSO ID</span>
-          <Tooltip title="SSO ID is the ID of the user in the SSO provider. If the user is not using SSO, this will be null.">
+          <span>{t("SSO ID")}</span>
+          <Tooltip title={t("SSO ID is the ID of the user in the SSO provider. If the user is not using SSO, this will be null.")}>
             <InformationCircleIcon className="w-4 h-4" />
           </Tooltip>
         </div>
@@ -122,25 +123,25 @@ export const columns = (
       ),
     },
     {
-      header: "Virtual Keys",
+      header: t("Virtual Keys"),
       accessorKey: "key_count",
       enableSorting: false,
       cell: ({ row }) => (
         <Grid numItems={2}>
           {row.original.key_count > 0 ? (
             <Badge size="xs" color="indigo">
-              {row.original.key_count} {row.original.key_count === 1 ? "Key" : "Keys"}
+              {row.original.key_count} {row.original.key_count === 1 ? t("Key") : t("Keys")}
             </Badge>
           ) : (
             <Badge size="xs" color="gray">
-              No Keys
+              {t("No Keys")}
             </Badge>
           )}
         </Grid>
       ),
     },
     {
-      header: "Created At",
+      header: t("Created At"),
       accessorKey: "created_at",
       enableSorting: true,
       cell: ({ row }) => (
@@ -150,7 +151,7 @@ export const columns = (
       ),
     },
     {
-      header: "Updated At",
+      header: t("Updated At"),
       accessorKey: "updated_at",
       enableSorting: false,
       cell: ({ row }) => (
@@ -161,11 +162,11 @@ export const columns = (
     },
     {
       id: "actions",
-      header: "Actions",
+      header: t("Actions"),
       enableSorting: false,
       cell: ({ row }) => (
         <div className="flex gap-2">
-          <Tooltip title="Edit user details">
+          <Tooltip title={t("Edit user details")}>
             <Icon
               icon={PencilAltIcon}
               size="sm"
@@ -173,7 +174,7 @@ export const columns = (
               className="cursor-pointer hover:text-blue-600"
             />
           </Tooltip>
-          <Tooltip title="Delete user">
+          <Tooltip title={t("Delete user")}>
             <Icon
               icon={TrashIcon}
               size="sm"
@@ -181,7 +182,7 @@ export const columns = (
               className="cursor-pointer hover:text-red-600"
             />
           </Tooltip>
-          <Tooltip title="Reset Password">
+          <Tooltip title={t("Reset Password")}>
             <Icon
               icon={RefreshIcon}
               size="sm"

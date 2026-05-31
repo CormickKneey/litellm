@@ -4,6 +4,7 @@ import "./globals.css";
 
 import AntdGlobalProvider from "@/contexts/AntdGlobalProvider";
 import ReactQueryProvider from "@/contexts/ReactQueryProvider";
+import { I18nProvider } from "@/i18n/I18nContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,10 +20,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="zh-CN">
       <body className={inter.className}>
         <ReactQueryProvider>
-          <AntdGlobalProvider>{children}</AntdGlobalProvider>
+          <I18nProvider>
+            <AntdGlobalProvider>{children}</AntdGlobalProvider>
+          </I18nProvider>
         </ReactQueryProvider>
       </body>
     </html>

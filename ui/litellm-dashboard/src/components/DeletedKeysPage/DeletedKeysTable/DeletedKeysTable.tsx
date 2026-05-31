@@ -22,6 +22,7 @@ import {
 import { Tooltip } from "antd";
 import React, { useState } from "react";
 import { KeyResponse } from "../../key_team_helpers/key_list";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface DeletedKeysTableProps {
   keys: KeyResponse[];
@@ -42,6 +43,7 @@ export function DeletedKeysTable({
   pageSize,
   onPageChange,
 }: DeletedKeysTableProps) {
+  const { t } = useI18n();
   const [sorting, setSorting] = useState<SortingState>([
     {
       id: "deleted_at",
@@ -63,7 +65,7 @@ export function DeletedKeysTable({
     {
       id: "token",
       accessorKey: "token",
-      header: "Key ID",
+      header: t("Key ID"),
       size: 150,
       maxSize: 250,
       cell: (info) => {
@@ -80,7 +82,7 @@ export function DeletedKeysTable({
     {
       id: "key_alias",
       accessorKey: "key_alias",
-      header: "Key Alias",
+      header: t("Key Alias"),
       size: 150,
       maxSize: 200,
       cell: (info) => {
@@ -97,7 +99,7 @@ export function DeletedKeysTable({
     {
       id: "team_alias",
       accessorKey: "team_alias",
-      header: "Team Alias",
+      header: t("Team Alias"),
       size: 120,
       maxSize: 180,
       cell: (info) => {
@@ -112,7 +114,7 @@ export function DeletedKeysTable({
     {
       id: "spend",
       accessorKey: "spend",
-      header: "Spend (USD)",
+      header: t("Spend (USD)"),
       size: 100,
       maxSize: 140,
       cell: (info) => (
@@ -124,14 +126,14 @@ export function DeletedKeysTable({
     {
       id: "max_budget",
       accessorKey: "max_budget",
-      header: "Budget (USD)",
+      header: t("Budget (USD)"),
       size: 110,
       maxSize: 150,
       cell: (info) => {
         const maxBudget = info.getValue() as number | null;
         return (
           <span className="block max-w-[150px]">
-            {maxBudget === null ? "Unlimited" : `$${formatNumberWithCommas(maxBudget)}`}
+            {maxBudget === null ? t("Unlimited") : `$${formatNumberWithCommas(maxBudget)}`}
           </span>
         );
       },
@@ -139,7 +141,7 @@ export function DeletedKeysTable({
     {
       id: "user_email",
       accessorKey: "user_email",
-      header: "User Email",
+      header: t("User Email"),
       size: 160,
       maxSize: 250,
       cell: (info) => {
@@ -156,7 +158,7 @@ export function DeletedKeysTable({
     {
       id: "user_id",
       accessorKey: "user_id",
-      header: "User ID",
+      header: t("User ID"),
       size: 120,
       maxSize: 200,
       cell: (info) => {
@@ -173,7 +175,7 @@ export function DeletedKeysTable({
     {
       id: "created_at",
       accessorKey: "created_at",
-      header: "Created At",
+      header: t("Created At"),
       size: 120,
       maxSize: 140,
       cell: (info) => {
@@ -188,7 +190,7 @@ export function DeletedKeysTable({
     {
       id: "created_by",
       accessorKey: "created_by",
-      header: "Created By",
+      header: t("Created By"),
       size: 120,
       maxSize: 180,
       cell: (info) => {
@@ -205,7 +207,7 @@ export function DeletedKeysTable({
     {
       id: "deleted_at",
       accessorKey: "deleted_at",
-      header: "Deleted At",
+      header: t("Deleted At"),
       size: 120,
       maxSize: 140,
       cell: (info) => {
@@ -220,7 +222,7 @@ export function DeletedKeysTable({
     {
       id: "deleted_by",
       accessorKey: "deleted_by",
-      header: "Deleted By",
+      header: t("Deleted By"),
       size: 120,
       maxSize: 180,
       cell: (info) => {
@@ -270,19 +272,19 @@ export function DeletedKeysTable({
       <div className="border-b py-4 flex-1 overflow-hidden">
         <div className="flex items-center justify-between w-full mb-4">
           {isLoading || isFetching ? (
-            <span className="inline-flex text-sm text-gray-700">Loading...</span>
+            <span className="inline-flex text-sm text-gray-700">{t("Loading...")}</span>
           ) : (
             <span className="inline-flex text-sm text-gray-700">
-              Showing {rangeLabel} of {totalCount} results
+              {t("Showing")} {rangeLabel} {t("of")} {totalCount} {t("results")}
             </span>
           )}
 
           <div className="inline-flex items-center gap-2">
             {isLoading || isFetching ? (
-              <span className="text-sm text-gray-700">Loading...</span>
+              <span className="text-sm text-gray-700">{t("Loading...")}</span>
             ) : (
               <span className="text-sm text-gray-700">
-                Page {currentPageIndex + 1} of {table.getPageCount()}
+                {t("Page")} {currentPageIndex + 1} {t("of")} {table.getPageCount()}
               </span>
             )}
 
@@ -291,7 +293,7 @@ export function DeletedKeysTable({
               disabled={isLoading || isFetching || !table.getCanPreviousPage()}
               className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Previous
+              {t("Previous")}
             </button>
 
             <button
@@ -299,7 +301,7 @@ export function DeletedKeysTable({
               disabled={isLoading || isFetching || !table.getCanNextPage()}
               className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Next
+              {t("Next")}
             </button>
           </div>
         </div>
@@ -379,7 +381,7 @@ export function DeletedKeysTable({
                     <TableRow>
                       <TableCell colSpan={columns.length} className="h-8 text-center">
                         <div className="text-center text-gray-500">
-                          <p>🚅 Loading keys...</p>
+                          <p>🚅 {t("Loading keys...")}</p>
                         </div>
                       </TableCell>
                     </TableRow>
@@ -406,7 +408,7 @@ export function DeletedKeysTable({
                     <TableRow>
                       <TableCell colSpan={columns.length} className="h-8 text-center">
                         <div className="text-center text-gray-500">
-                          <p>No deleted keys found</p>
+                          <p>{t("No deleted keys found")}</p>
                         </div>
                       </TableCell>
                     </TableRow>

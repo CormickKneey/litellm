@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import { ColumnDef, flexRender, getCoreRowModel, getExpandedRowModel, Row, useReactTable, getSortedRowModel, SortingState } from "@tanstack/react-table";
 
 import { Table, TableHead, TableHeaderCell, TableBody, TableRow, TableCell } from "@tremor/react";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface DataTableProps<TData, TValue> {
   data: TData[];
@@ -27,10 +28,13 @@ export function DataTable<TData, TValue>({
   renderChildRows,
   getRowCanExpand,
   isLoading = false,
-  loadingMessage = "🚅 Loading logs...",
-  noDataMessage = "No logs found",
+  loadingMessage,
+  noDataMessage,
   enableSorting = false,
 }: DataTableProps<TData, TValue>) {
+  const { t } = useI18n();
+  const resolvedLoadingMessage = loadingMessage ?? t("🚅 Loading logs...");
+  const resolvedNoDataMessage = noDataMessage ?? t("No logs found");
   const supportsExpansion = !!(renderSubComponent || renderChildRows) && !!getRowCanExpand;
   const [sorting, setSorting] = useState<SortingState>([]);
 
@@ -91,7 +95,7 @@ export function DataTable<TData, TValue>({
             <TableRow>
               <TableCell colSpan={columns.length} className="h-8 text-center">
                 <div className="text-center text-gray-500">
-                  <p>{loadingMessage}</p>
+                  <p>{resolvedLoadingMessage}</p>
                 </div>
               </TableCell>
             </TableRow>
@@ -128,7 +132,7 @@ export function DataTable<TData, TValue>({
             <TableRow>
               <TableCell colSpan={columns.length} className="h-8 text-center">
                 <div className="text-center text-gray-500">
-                  <p>{noDataMessage}</p>
+                  <p>{resolvedNoDataMessage}</p>
                 </div>
               </TableCell>
             </TableRow>

@@ -7,6 +7,7 @@ import { type KeyResponse, Team } from "@/components/key_team_helpers/key_list";
 import { Member, Organization } from "@/components/networking";
 import ModelsCell from "@/app/(dashboard)/teams/components/TeamsTable/ModelsCell";
 import YourRoleCell from "@/app/(dashboard)/teams/components/TeamsTable/YourRoleCell/YourRoleCell";
+import { useI18n } from "@/i18n/I18nContext";
 
 type TeamsTableProps = {
   teams: Team[] | null;
@@ -38,19 +39,20 @@ const TeamsTable = ({
   setEditTeam,
   onDeleteTeam,
 }: TeamsTableProps) => {
+  const { t } = useI18n();
   return (
     <Table>
       <TableHead>
         <TableRow>
-          <TableHeaderCell>Team Name</TableHeaderCell>
-          <TableHeaderCell>Team ID</TableHeaderCell>
-          <TableHeaderCell>Created</TableHeaderCell>
-          <TableHeaderCell>Spend (USD)</TableHeaderCell>
-          <TableHeaderCell>Budget (USD)</TableHeaderCell>
-          <TableHeaderCell>Models</TableHeaderCell>
-          <TableHeaderCell>Organization</TableHeaderCell>
-          <TableHeaderCell>Your Role</TableHeaderCell>
-          <TableHeaderCell>Info</TableHeaderCell>
+          <TableHeaderCell>{t("Team Name")}</TableHeaderCell>
+          <TableHeaderCell>{t("Team ID")}</TableHeaderCell>
+          <TableHeaderCell>{t("Created")}</TableHeaderCell>
+          <TableHeaderCell>{t("Spend (USD)")}</TableHeaderCell>
+          <TableHeaderCell>{t("Budget (USD)")}</TableHeaderCell>
+          <TableHeaderCell>{t("Models")}</TableHeaderCell>
+          <TableHeaderCell>{t("Organization")}</TableHeaderCell>
+          <TableHeaderCell>{t("Your Role")}</TableHeaderCell>
+          <TableHeaderCell>{t("Info")}</TableHeaderCell>
         </TableRow>
       </TableHead>
 
@@ -98,7 +100,7 @@ const TeamsTable = ({
                       overflow: "hidden",
                     }}
                   >
-                    {team.created_at ? new Date(team.created_at).toLocaleDateString() : "N/A"}
+                    {team.created_at ? new Date(team.created_at).toLocaleDateString() : t("N/A")}
                   </TableCell>
                   <TableCell
                     style={{
@@ -116,7 +118,7 @@ const TeamsTable = ({
                       overflow: "hidden",
                     }}
                   >
-                    {team["max_budget"] !== null && team["max_budget"] !== undefined ? team["max_budget"] : "No limit"}
+                    {team["max_budget"] !== null && team["max_budget"] !== undefined ? team["max_budget"] : t("No limit")}
                   </TableCell>
                   <ModelsCell team={team} />
                   <TableCell>{team.organization_id}</TableCell>
@@ -128,7 +130,7 @@ const TeamsTable = ({
                         perTeamInfo[team.team_id] &&
                         perTeamInfo[team.team_id].keys &&
                         perTeamInfo[team.team_id].keys.length}{" "}
-                      Keys
+                      {t("Keys")}
                     </Text>
                     <Text>
                       {perTeamInfo &&
@@ -137,7 +139,7 @@ const TeamsTable = ({
                         perTeamInfo[team.team_id].team_info &&
                         perTeamInfo[team.team_id].team_info.members_with_roles &&
                         perTeamInfo[team.team_id].team_info.members_with_roles.length}{" "}
-                      Members
+                      {t("Members")}
                     </Text>
                   </TableCell>
                   <TableCell>

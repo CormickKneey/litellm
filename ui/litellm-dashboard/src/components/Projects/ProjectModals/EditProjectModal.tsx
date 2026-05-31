@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Modal, Form, Button, Typography } from "antd";
 import { SaveOutlined } from "@ant-design/icons";
 import MessageManager from "@/components/molecules/message_manager";
+import { useI18n } from "@/i18n/I18nContext";
 import { ProjectResponse } from "@/app/(dashboard)/hooks/projects/useProjects";
 import {
   useUpdateProject,
@@ -23,6 +24,7 @@ export function EditProjectModal({
   onClose,
   onSuccess,
 }: EditProjectModalProps) {
+  const { t } = useI18n();
   const [form] = Form.useForm<ProjectFormValues>();
   const updateMutation = useUpdateProject();
 
@@ -85,12 +87,12 @@ export function EditProjectModal({
         { projectId: project.project_id, params },
         {
           onSuccess: () => {
-            MessageManager.success("Project updated successfully");
+            MessageManager.success(t("Project updated successfully"));
             onSuccess?.();
             onClose();
           },
           onError: (error) => {
-            MessageManager.error(error.message || "Failed to update project");
+            MessageManager.error(error.message || t("Failed to update project"));
           },
         },
       );
@@ -103,7 +105,7 @@ export function EditProjectModal({
     <Modal
       title={
         <Typography.Text strong style={{ fontSize: 18 }}>
-          Edit Project
+          {t("Edit Project")}
         </Typography.Text>
       }
       open={isOpen}
@@ -112,7 +114,7 @@ export function EditProjectModal({
       destroyOnHidden
       footer={[
         <Button key="cancel" onClick={onClose}>
-          Cancel
+          {t("Cancel")}
         </Button>,
         <Button
           key="submit"
@@ -121,7 +123,7 @@ export function EditProjectModal({
           loading={updateMutation.isPending}
           onClick={handleSubmit}
         >
-          Save Changes
+          {t("Save Changes")}
         </Button>,
       ]}
     >

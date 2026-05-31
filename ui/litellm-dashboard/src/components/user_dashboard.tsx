@@ -5,6 +5,7 @@ import { jwtDecode } from "jwt-decode";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Onboarding from "../app/onboarding/page";
+import { useI18n } from "@/i18n/I18nContext";
 import { fetchTeams } from "./common_components/fetch_teams";
 import { KeyResponse, Team } from "./key_team_helpers/key_list";
 import {
@@ -75,6 +76,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({
   autoOpenCreate,
   prefillData,
 }) => {
+  const { t } = useI18n();
   const [userSpendData, setUserSpendData] = useState<UserInfo | null>(null);
   const [currentOrg, setCurrentOrg] = useState<Organization | null>(null);
 
@@ -309,7 +311,7 @@ const UserDashboard: React.FC<UserDashboardProps> = ({
   }
 
   if (userID == null) {
-    return <h1>User ID is not set</h1>;
+    return <h1>{t("User ID is not set")}</h1>;
   }
 
   if (userRole == null) {

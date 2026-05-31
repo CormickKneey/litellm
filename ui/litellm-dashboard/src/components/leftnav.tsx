@@ -40,6 +40,7 @@ import {
   rolesAllowedToViewWriteScopedPages,
   rolesWithWriteAccess,
 } from "../utils/roles";
+import { useI18n } from "@/i18n/I18nContext";
 import NewBadge from "./common_components/NewBadge";
 import type { Organization } from "./networking";
 import UsageIndicator from "./UsageIndicator";
@@ -93,6 +94,10 @@ interface MenuItem {
   children?: MenuItem[];
   icon?: React.ReactNode;
   external_url?: string;
+  /** Append a "New" badge after the (translated) label. */
+  newBadge?: boolean;
+  /** Append a dot-style "New" badge after the (translated) label. */
+  newBadgeDot?: boolean;
 }
 
 // Group configuration
@@ -180,11 +185,7 @@ const menuGroups: MenuGroup[] = [
       {
         key: "policies",
         page: "policies",
-        label: (
-          <span className="flex items-center gap-4">
-            Policies
-          </span>
-        ),
+        label: "Policies",
         icon: <AuditOutlined />,
         roles: all_admin_roles,
       },
@@ -253,11 +254,8 @@ const menuGroups: MenuGroup[] = [
       {
         key: "projects",
         page: "projects",
-        label: (
-          <span className="flex items-center gap-2">
-            Projects <NewBadge />
-          </span>
-        ),
+        label: "Projects",
+        newBadge: true,
         icon: <FolderOutlined />,
         roles: all_admin_roles,
       },
@@ -365,11 +363,8 @@ const menuGroups: MenuGroup[] = [
       {
         key: "settings",
         page: "settings",
-        label: (
-          <span className="flex items-center gap-2">
-            Settings <NewBadge />
-          </span>
-        ),
+        label: "Settings",
+        newBadge: true,
         icon: <SettingOutlined />,
         roles: all_admin_roles,
         children: [
@@ -390,11 +385,8 @@ const menuGroups: MenuGroup[] = [
           {
             key: "admin-panel",
             page: "admin-panel",
-            label: (
-              <span className="flex items-center gap-2">
-                Admin Settings <NewBadge dot><span /></NewBadge>
-              </span>
-            ),
+            label: "Admin Settings",
+            newBadgeDot: true,
             icon: <SettingOutlined />,
             roles: all_admin_roles,
           },
@@ -419,6 +411,7 @@ const menuGroups: MenuGroup[] = [
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({ setPage, defaultSelectedKey, collapsed = false, enabledPagesInternalUsers, enableProjectsUI, disableAgentsForInternalUsers, allowAgentsForTeamAdmins, disableVectorStoresForInternalUsers, allowVectorStoresForTeamAdmins }) => {
+  const { t } = useI18n();
   const { userId, accessToken, userRole } = useAuthorized();
   const { data: organizations } = useOrganizations();
   const { data: teams } = useTeams();
@@ -445,6 +438,29 @@ const Sidebar: React.FC<SidebarProps> = ({ setPage, defaultSelectedKey, collapse
     newSearchParams.set("page", page);
     window.history.pushState(null, "", `?${newSearchParams.toString()}`);
     setPage(page);
+  };
+
+  // Translate a menu item's label and append its "New" badge if requested.
+  const renderLabel = (item: MenuItem): React.ReactNode => {
+    const text = typeof item.label === "string" ? t(item.label) : item.label;
+    if (item.newBadge) {
+      return (
+        <span className="flex items-center gap-2">
+          {text} <NewBadge />
+        </span>
+      );
+    }
+    if (item.newBadgeDot) {
+      return (
+        <span className="flex items-center gap-2">
+          {text}{" "}
+          <NewBadge dot>
+            <span />
+          </NewBadge>
+        </span>
+      );
+    }
+    return text;
   };
 
   // Wrap label in <a> so every nav item supports right-click → "Open in new tab"
@@ -583,17 +599,17 @@ const Sidebar: React.FC<SidebarProps> = ({ setPage, defaultSelectedKey, collapse
               marginBottom: "2px",
             }}
           >
-            {group.groupLabel}
+            {t(group.groupLabel)}
           </span>
         ),
         children: filteredItems.map((item) => ({
           key: item.key,
           icon: item.icon,
-          label: renderNavLink(item.label, item.page, item.external_url),
+          label: renderNavLink(renderLabel(item), item.page, item.external_url),
           children: item.children?.map((child) => ({
             key: child.key,
             icon: child.icon,
-            label: renderNavLink(child.label, child.page, child.external_url),
+            label: renderNavLink(renderLabel(child), child.page, child.external_url),
             onClick: () => {
               if (child.external_url) {
                 window.open(child.external_url, "_blank");

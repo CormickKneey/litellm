@@ -1,0 +1,31 @@
+# Overlay image: take the official LiteLLM proxy image and replace only the
+# bundled Admin UI static export with the Chinese (i18n) build. The upstream
+# proxy/runtime is kept byte-for-byte; only the served UI assets change.
+#
+# The proxy serves the UI from the *installed* litellm package
+# (`<site-packages>/litellm/proxy/_experimental/out`), not the repo checkout,
+# so we resolve that path at build time and overwrite it in place.
+#
+# Build context must be the freshly built static export directory:
+#   docker build -f Dockerfile.litellm-zh-ui \
+#     -t litellm-zh-ui:<tag> litellm/proxy/_experimental/out
+#
+# Track a new release with --build-arg BASE_IMAGE=litellm/litellm:<tag>.
+
+ARG BASE_IMAGE=litellm/litellm:main-v1.83.7.rc.1
+FROM ${BASE_IMAGE}
+
+COPY . /tmp/zh-ui/
+
+# Resolve the packaged UI directory from a neutral CWD (so `import litellm`
+# resolves to the installed package, not any /app source checkout), then
+# replace its contents with the Chinese build.
+RUN set -eu; \
+    UI_DIR="$(cd /tmp && python3 -c 'import os, litellm; print(os.path.join(os.path.dirname(litellm.__file__), "proxy", "_experimental", "out"))')"; \
+    echo "Replacing packaged UI at: $UI_DIR"; \
+    test -f "$UI_DIR/index.html"; \
+    rm -rf "$UI_DIR"/* "$UI_DIR"/.litellm_ui_ready; \
+    cp -a /tmp/zh-ui/. "$UI_DIR"/; \
+    rm -rf /tmp/zh-ui; \
+    grep -rlq "虚拟密钥" "$UI_DIR/_next" || { echo "ERROR: Chinese strings not found in built UI"; exit 1; }; \
+    echo "Chinese UI installed successfully."

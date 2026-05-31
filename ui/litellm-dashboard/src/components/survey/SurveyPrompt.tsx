@@ -1,6 +1,7 @@
 import React from "react";
 import { MessageSquare } from "lucide-react";
 import { NudgePrompt } from "./NudgePrompt";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface SurveyPromptProps {
   onOpen: () => void;
@@ -9,14 +10,15 @@ interface SurveyPromptProps {
 }
 
 export function SurveyPrompt({ onOpen, onDismiss, isVisible }: SurveyPromptProps) {
+  const { t } = useI18n();
   return (
     <NudgePrompt
       onOpen={onOpen}
       onDismiss={onDismiss}
       isVisible={isVisible}
-      title="Quick feedback"
-      description="Help us improve LiteLLM! Share your experience in 5 quick questions."
-      buttonText="Share feedback"
+      title={t("Quick feedback")}
+      description={t("Help us improve LiteLLM! Share your experience in 5 quick questions.")}
+      buttonText={t("Share feedback")}
       icon={MessageSquare}
       accentColor="#3b82f6"
     />

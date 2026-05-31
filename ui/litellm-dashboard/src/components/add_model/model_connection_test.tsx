@@ -4,6 +4,7 @@ import { WarningOutlined, InfoCircleOutlined, CopyOutlined } from "@ant-design/i
 import { testConnectionRequest } from "../networking";
 import { prepareModelAddRequest } from "./handle_add_model_submit";
 import NotificationsManager from "../molecules/notifications_manager";
+import { useI18n } from "@/i18n/I18nContext";
 const { Text } = Typography;
 
 interface ModelConnectionTestProps {
@@ -23,6 +24,7 @@ const ModelConnectionTest: React.FC<ModelConnectionTestProps> = ({
   onClose,
   onTestComplete,
 }) => {
+  const { t } = useI18n();
   const [error, setError] = React.useState<Error | string | null>(null);
   const [rawRequest, setRawRequest] = React.useState<any>(null);
   const [rawResponse, setRawResponse] = React.useState<any>(null);
@@ -47,7 +49,7 @@ const ModelConnectionTest: React.FC<ModelConnectionTestProps> = ({
 
       if (!result) {
         console.log("No result from prepareModelAddRequest");
-        setError("Failed to prepare model data. Please check your form inputs.");
+        setError(t("Failed to prepare model data. Please check your form inputs."));
         setIsSuccess(false);
         setIsLoading(false);
         return;
@@ -59,7 +61,7 @@ const ModelConnectionTest: React.FC<ModelConnectionTestProps> = ({
 
       const response = await testConnectionRequest(accessToken, litellmParamsObj, modelInfoObj, modelInfoObj?.mode);
       if (response.status === "success") {
-        NotificationsManager.success("Connection test successful!");
+        NotificationsManager.success(t("Connection test successful!"));
         setError(null);
         setIsSuccess(true);
       } else {
@@ -154,7 +156,9 @@ ${formattedBody}
               }}
             />
           </div>
-          <Text style={{ fontSize: "16px" }}>Testing connection to {modelName}...</Text>
+          <Text style={{ fontSize: "16px" }}>
+            {t("Testing connection to")} {modelName}...
+          </Text>
           <style jsx>{`
             @keyframes spin {
               0% {
@@ -182,7 +186,7 @@ ${formattedBody}
             </svg>
           </div>
           <Text data-testid="connection-success-msg" type="success" style={{ fontSize: "18px", fontWeight: 500, marginLeft: "10px" }}>
-            Connection to {modelName} successful!
+            {t("Connection to")} {modelName} {t("successful!")}
           </Text>
         </div>
       ) : (
@@ -191,7 +195,7 @@ ${formattedBody}
             <div style={{ display: "flex", alignItems: "center", marginBottom: "20px" }}>
               <WarningOutlined style={{ color: "#ff4d4f", fontSize: "24px", marginRight: "12px" }} />
               <Text data-testid="connection-failure-msg" type="danger" style={{ fontSize: "18px", fontWeight: 500 }}>
-                Connection to {modelName} failed
+                {t("Connection to")} {modelName} {t("failed")}
               </Text>
             </div>
 
@@ -206,7 +210,7 @@ ${formattedBody}
               }}
             >
               <Text strong style={{ display: "block", marginBottom: "8px" }}>
-                Error:{" "}
+                {t("Error:")}{" "}
               </Text>
               <Text type="danger" style={{ fontSize: "14px", lineHeight: "1.5" }}>
                 {errorMessage}
@@ -219,7 +223,7 @@ ${formattedBody}
                     onClick={() => setShowDetails(!showDetails)}
                     style={{ paddingLeft: 0, height: "auto" }}
                   >
-                    {showDetails ? "Hide Details" : "Show Details"}
+                    {showDetails ? t("Hide Details") : t("Show Details")}
                   </Button>
                 </div>
               )}
@@ -228,7 +232,7 @@ ${formattedBody}
             {showDetails && (
               <div style={{ marginBottom: "20px" }}>
                 <Text strong style={{ display: "block", marginBottom: "8px", fontSize: "15px" }}>
-                  Troubleshooting Details
+                  {t("Troubleshooting Details")}
                 </Text>
                 <pre
                   style={{
@@ -249,7 +253,7 @@ ${formattedBody}
 
             <div>
               <Text strong style={{ display: "block", marginBottom: "8px", fontSize: "15px" }}>
-                API Request
+                {t("API Request")}
               </Text>
               <pre
                 style={{
@@ -263,17 +267,17 @@ ${formattedBody}
                   lineHeight: "1.5",
                 }}
               >
-                {curlCommand || "No request data available"}
+                {curlCommand || t("No request data available")}
               </pre>
               <Button
                 style={{ marginTop: "8px" }}
                 icon={<CopyOutlined />}
                 onClick={() => {
                   navigator.clipboard.writeText(curlCommand || "");
-                  NotificationsManager.success("Copied to clipboard");
+                  NotificationsManager.success(t("Copied to clipboard"));
                 }}
               >
-                Copy to Clipboard
+                {t("Copy to Clipboard")}
               </Button>
             </div>
           </div>
@@ -282,7 +286,7 @@ ${formattedBody}
       <Divider style={{ margin: "24px 0 16px" }} />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Button type="link" href="https://docs.litellm.ai/docs/providers" target="_blank" icon={<InfoCircleOutlined />}>
-          View Documentation
+          {t("View Documentation")}
         </Button>
       </div>
     </div>

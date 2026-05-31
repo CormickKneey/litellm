@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Modal, Form } from "antd";
 import MessageManager from "@/components/molecules/message_manager";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   AccessGroupBaseForm,
   AccessGroupFormValues,
@@ -24,6 +25,7 @@ export function AccessGroupEditModal({
   onCancel,
   onSuccess,
 }: AccessGroupEditModalProps) {
+  const { t } = useI18n();
   const [form] = Form.useForm<AccessGroupFormValues>();
   const editMutation = useEditAccessGroup();
 
@@ -56,7 +58,7 @@ export function AccessGroupEditModal({
           { accessGroupId: accessGroup.access_group_id, params },
           {
             onSuccess: () => {
-              MessageManager.success("Access group updated successfully");
+              MessageManager.success(t("Access group updated successfully"));
               onSuccess?.();
               onCancel();
             },
@@ -70,13 +72,13 @@ export function AccessGroupEditModal({
 
   return (
     <Modal
-      title="Edit Access Group"
+      title={t("Edit Access Group")}
       open={visible}
       onOk={handleOk}
       onCancel={onCancel}
       width={700}
-      okText="Save Changes"
-      cancelText="Cancel"
+      okText={t("Save Changes")}
+      cancelText={t("Cancel")}
       confirmLoading={editMutation.isPending}
       destroyOnHidden
     >

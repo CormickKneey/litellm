@@ -30,6 +30,7 @@ import {
   getCategoryBadgeColor
 } from "./helpers";
 import { Plugin } from "./types";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface PluginTableProps {
   pluginsList: Plugin[];
@@ -48,6 +49,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
   isAdmin,
   onPluginClick,
 }) => {
+  const { t } = useI18n();
   const [sorting, setSorting] = useState<SortingState>([
     { id: "created_at", desc: true },
   ]);
@@ -60,12 +62,12 @@ const PluginTable: React.FC<PluginTableProps> = ({
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    NotificationsManager.success("Copied to clipboard!");
+    NotificationsManager.success(t("Copied to clipboard!"));
   };
 
   const columns: ColumnDef<Plugin>[] = [
     {
-      header: "Skill Name",
+      header: t("Skill Name"),
       accessorKey: "name",
       cell: ({ row }) => {
         const plugin = row.original;
@@ -82,7 +84,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
                 {name}
               </Button>
             </Tooltip>
-            <Tooltip title="Copy Plugin ID">
+            <Tooltip title={t("Copy Plugin ID")}>
               <CopyOutlined
                 onClick={(e) => {
                   e.stopPropagation();
@@ -96,7 +98,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
       },
     },
     {
-      header: "Version",
+      header: t("Version"),
       accessorKey: "version",
       cell: ({ row }) => {
         const version = row.original.version || "N/A";
@@ -104,10 +106,10 @@ const PluginTable: React.FC<PluginTableProps> = ({
       },
     },
     {
-      header: "Description",
+      header: t("Description"),
       accessorKey: "description",
       cell: ({ row }) => {
-        const description = row.original.description || "No description";
+        const description = row.original.description || t("No description");
         return (
           <Tooltip title={description}>
             <span className="text-xs text-gray-600 block max-w-[300px] truncate">
@@ -118,14 +120,14 @@ const PluginTable: React.FC<PluginTableProps> = ({
       },
     },
     {
-      header: "Category",
+      header: t("Category"),
       accessorKey: "category",
       cell: ({ row }) => {
         const category = row.original.category;
         if (!category) {
           return (
             <Badge color="gray" className="text-xs font-normal" size="xs">
-              Uncategorized
+              {t("Uncategorized")}
             </Badge>
           );
         }
@@ -138,7 +140,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
       },
     },
     {
-      header: "Public",
+      header: t("Public"),
       accessorKey: "enabled",
       cell: ({ row }) => {
         const plugin = row.original;
@@ -148,13 +150,13 @@ const PluginTable: React.FC<PluginTableProps> = ({
             className="text-xs font-normal"
             size="xs"
           >
-            {plugin.enabled ? "Yes" : "No"}
+            {plugin.enabled ? t("Yes") : t("No")}
           </Badge>
         );
       },
     },
     {
-      header: "Created At",
+      header: t("Created At"),
       accessorKey: "created_at",
       cell: ({ row }) => {
         const plugin = row.original;
@@ -168,7 +170,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
     ...(isAdmin
       ? [
         {
-          header: "Actions",
+          header: t("Actions"),
           id: "actions",
           enableSorting: false,
           cell: ({ row }: any) => {
@@ -176,7 +178,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
 
             return (
               <div className="flex items-center gap-1">
-                <Tooltip title="Delete skill">
+                <Tooltip title={t("Delete skill")}>
                   <Button
                     size="xs"
                     variant="light"
@@ -265,7 +267,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-8 text-center">
                   <div className="text-center text-gray-500">
-                    <p>Loading...</p>
+                    <p>{t("Loading...")}</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -296,7 +298,7 @@ const PluginTable: React.FC<PluginTableProps> = ({
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-8 text-center">
                   <div className="text-center text-gray-500">
-                    <p>No skills found. Add one to get started.</p>
+                    <p>{t("No skills found. Add one to get started.")}</p>
                   </div>
                 </TableCell>
               </TableRow>

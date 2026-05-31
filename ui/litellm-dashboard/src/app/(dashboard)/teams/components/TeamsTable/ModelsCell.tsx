@@ -3,6 +3,7 @@ import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/outline";
 import { getModelDisplayName } from "@/components/key_team_helpers/fetch_available_models_team_key";
 import React, { useMemo, useState } from "react";
 import { Team } from "@/components/key_team_helpers/key_list";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface ModelsCellProps {
   team: Team;
@@ -14,6 +15,7 @@ interface ModelEntry {
 }
 
 const ModelsCell = ({ team }: ModelsCellProps) => {
+  const { t } = useI18n();
   const [expandedAccordion, setExpandedAccordion] = useState<boolean>(false);
 
   const isAllModels = !team.models || team.models.length === 0 || team.models.includes("all-proxy-models");
@@ -34,7 +36,7 @@ const ModelsCell = ({ team }: ModelsCellProps) => {
     if (entry.name === "all-proxy-models") {
       return (
         <Badge key={index} size={"xs"} color="red">
-          <Text>All Proxy Models</Text>
+          <Text>{t("All Proxy Models")}</Text>
         </Badge>
       );
     }
@@ -45,7 +47,7 @@ const ModelsCell = ({ team }: ModelsCellProps) => {
         key={index}
         size={"xs"}
         color={entry.source === "access_group" ? "green" : "blue"}
-        title={entry.source === "access_group" ? "From access group" : "Direct assignment"}
+        title={entry.source === "access_group" ? t("From access group") : t("Direct assignment")}
       >
         <Text>{truncated}</Text>
       </Badge>
@@ -64,7 +66,7 @@ const ModelsCell = ({ team }: ModelsCellProps) => {
       <div className="flex flex-col">
         {modelEntries.length === 0 ? (
           <Badge size={"xs"} className="mb-1" color="red">
-            <Text>All Proxy Models</Text>
+            <Text>{t("All Proxy Models")}</Text>
           </Badge>
         ) : (
           <div className="flex flex-col">
@@ -86,7 +88,7 @@ const ModelsCell = ({ team }: ModelsCellProps) => {
                 {modelEntries.length > 3 && !expandedAccordion && (
                   <Badge size={"xs"} color="gray" className="cursor-pointer">
                     <Text>
-                      +{modelEntries.length - 3} {modelEntries.length - 3 === 1 ? "more model" : "more models"}
+                      +{modelEntries.length - 3} {modelEntries.length - 3 === 1 ? t("more model") : t("more models")}
                     </Text>
                   </Badge>
                 )}

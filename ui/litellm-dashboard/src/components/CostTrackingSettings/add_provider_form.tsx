@@ -5,6 +5,7 @@ import { InfoCircleOutlined } from "@ant-design/icons";
 import { Providers, provider_map, providerLogoMap } from "../provider_info_helpers";
 import { DiscountConfig } from "./types";
 import { handleImageError } from "./provider_display_helpers";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface AddProviderFormProps {
   discountConfig: DiscountConfig;
@@ -23,22 +24,23 @@ const AddProviderForm: React.FC<AddProviderFormProps> = ({
   onDiscountChange,
   onAddProvider,
 }) => {
+  const { t } = useI18n();
   return (
     <div className="space-y-6">
       <Form.Item
         label={
           <span className="text-sm font-medium text-gray-700 flex items-center">
-            Provider
-            <Tooltip title="Select the LLM provider you want to configure a discount for">
+            {t("Provider")}
+            <Tooltip title={t("Select the LLM provider you want to configure a discount for")}>
               <InfoCircleOutlined className="ml-2 text-blue-400 hover:text-blue-600 cursor-help" />
             </Tooltip>
           </span>
         }
-        rules={[{ required: true, message: "Please select a provider" }]}
+        rules={[{ required: true, message: t("Please select a provider") }]}
       >
         <AntdSelect
           showSearch
-          placeholder="Select provider"
+          placeholder={t("Select provider")}
           value={selectedProvider}
           onChange={onProviderChange}
           style={{ width: "100%" }}
@@ -74,13 +76,13 @@ const AddProviderForm: React.FC<AddProviderFormProps> = ({
       <Form.Item
         label={
           <span className="text-sm font-medium text-gray-700 flex items-center">
-            Discount Percentage
-            <Tooltip title="Enter a percentage value (e.g., 5 for 5% discount)">
+            {t("Discount Percentage")}
+            <Tooltip title={t("Enter a percentage value (e.g., 5 for 5% discount)")}>
               <InfoCircleOutlined className="ml-2 text-blue-400 hover:text-blue-600 cursor-help" />
             </Tooltip>
           </span>
         }
-        rules={[{ required: true, message: "Please enter a discount percentage" }]}
+        rules={[{ required: true, message: t("Please enter a discount percentage") }]}
       >
         <div className="flex items-center gap-2">
           <TextInput
@@ -99,7 +101,7 @@ const AddProviderForm: React.FC<AddProviderFormProps> = ({
           onClick={onAddProvider} 
           disabled={!selectedProvider || !newDiscount}
         >
-          Add Provider Discount
+          {t("Add Provider Discount")}
         </Button>
       </div>
     </div>

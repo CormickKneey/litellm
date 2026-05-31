@@ -1,6 +1,7 @@
 import { Modal, Form, Button, Typography } from "antd";
 import { FolderAddOutlined } from "@ant-design/icons";
 import MessageManager from "@/components/molecules/message_manager";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   useCreateProject,
   ProjectCreateParams,
@@ -20,6 +21,7 @@ export function CreateProjectModal({
   isOpen,
   onClose,
 }: CreateProjectModalProps) {
+  const { t } = useI18n();
   const [form] = Form.useForm<ProjectFormValues>();
   const createMutation = useCreateProject();
 
@@ -33,12 +35,12 @@ export function CreateProjectModal({
 
       createMutation.mutate(params, {
         onSuccess: () => {
-          MessageManager.success("Project created successfully");
+          MessageManager.success(t("Project created successfully"));
           form.resetFields();
           onClose();
         },
         onError: (error) => {
-          MessageManager.error(error.message || "Failed to create project");
+          MessageManager.error(error.message || t("Failed to create project"));
         },
       });
     } catch (error) {
@@ -55,7 +57,7 @@ export function CreateProjectModal({
     <Modal
       title={
         <Typography.Text strong style={{ fontSize: 18 }}>
-          Create New Project
+          {t("Create New Project")}
         </Typography.Text>
       }
       open={isOpen}
@@ -64,7 +66,7 @@ export function CreateProjectModal({
       destroyOnHidden
       footer={[
         <Button key="cancel" onClick={handleCancel}>
-          Cancel
+          {t("Cancel")}
         </Button>,
         <Button
           key="submit"
@@ -73,7 +75,7 @@ export function CreateProjectModal({
           loading={createMutation.isPending}
           onClick={handleSubmit}
         >
-          Create Project
+          {t("Create Project")}
         </Button>,
       ]}
     >

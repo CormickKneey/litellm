@@ -1,5 +1,6 @@
 import { Button } from "antd";
 import React, { useEffect, useState } from "react";
+import { useI18n } from "@/i18n/I18nContext";
 import NotificationsManager from "../molecules/notifications_manager";
 import { getCallbacksCall, getRouterSettingsCall, setCallbacksCall } from "../networking";
 import RouterSettingsForm, { RouterSettingsFormValue } from "./RouterSettingsForm";
@@ -17,6 +18,7 @@ interface routingStrategyArgs {
 }
 
 const RouterSettings: React.FC<RouterSettingsProps> = ({ accessToken, userRole, userID, modelData }) => {
+  const { t } = useI18n();
   const [formValue, setFormValue] = useState<RouterSettingsFormValue>({
     routerSettings: {},
     selectedStrategy: null,
@@ -169,10 +171,10 @@ const RouterSettings: React.FC<RouterSettingsProps> = ({ accessToken, userRole, 
     try {
       setCallbacksCall(accessToken, payload);
     } catch (error) {
-      NotificationsManager.fromBackend("Failed to update router settings: " + error);
+      NotificationsManager.fromBackend(t("Failed to update router settings: ") + error);
     }
 
-    NotificationsManager.success("router settings updated successfully");
+    NotificationsManager.success(t("router settings updated successfully"));
   };
 
   if (!accessToken) {
@@ -192,10 +194,10 @@ const RouterSettings: React.FC<RouterSettingsProps> = ({ accessToken, userRole, 
       {/* Actions - Sticky at bottom */}
       <div className="border-t border-gray-200 pt-6 flex justify-end gap-3">
         <Button onClick={() => window.location.reload()}>
-          Reset
+          {t("Reset")}
         </Button>
         <Button type="primary" onClick={handleSaveChanges}>
-          Save Changes
+          {t("Save Changes")}
         </Button>
       </div>
     </div>

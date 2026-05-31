@@ -18,6 +18,7 @@ import {
 import type { FormInstance } from "antd";
 import { PlusOutlined, MinusCircleOutlined } from "@ant-design/icons";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
+import { useI18n } from "@/i18n/I18nContext";
 import { useTeams } from "@/app/(dashboard)/hooks/teams/useTeams";
 import { Team } from "../../key_team_helpers/key_list";
 import { fetchTeamModels } from "../../organisms/create_key_button";
@@ -43,6 +44,7 @@ interface ProjectBaseFormProps {
 export function ProjectBaseForm({
   form,
 }: ProjectBaseFormProps) {
+  const { t } = useI18n();
   const { accessToken, userId, userRole } = useAuthorized();
   const { data: teams } = useTeams();
 
@@ -117,7 +119,7 @@ export function ProjectBaseForm({
           letterSpacing: "0.05em",
         }}
       >
-        Basic Information
+        {t("Basic Information")}
       </Typography.Text>
       <Divider style={{ marginTop: 8, marginBottom: 16 }} />
 
@@ -125,23 +127,23 @@ export function ProjectBaseForm({
         <Col span={12}>
           <Form.Item
             name="project_alias"
-            label="Project Name"
+            label={t("Project Name")}
             rules={[
-              { required: true, message: "Please enter a project name" },
+              { required: true, message: t("Please enter a project name") },
             ]}
           >
-            <Input placeholder="e.g. Customer Support Bot" />
+            <Input placeholder={t("e.g. Customer Support Bot")} />
           </Form.Item>
         </Col>
         <Col span={12}>
           <Form.Item
             name="team_id"
-            label="Team"
-            rules={[{ required: true, message: "Please select a team" }]}
+            label={t("Team")}
+            rules={[{ required: true, message: t("Please select a team") }]}
           >
             <Select
               showSearch
-              placeholder="Search or select a team"
+              placeholder={t("Search or select a team")}
               onChange={handleTeamChange}
               allowClear
               optionLabelProp="label"
@@ -172,9 +174,9 @@ export function ProjectBaseForm({
 
       <Row>
         <Col span={24}>
-          <Form.Item name="description" label="Description">
+          <Form.Item name="description" label={t("Description")}>
             <Input.TextArea
-              placeholder="Describe the purpose of this project"
+              placeholder={t("Describe the purpose of this project")}
               rows={3}
             />
           </Form.Item>
@@ -185,17 +187,17 @@ export function ProjectBaseForm({
         <Col span={24}>
           <Form.Item
             name="models"
-            label="Allowed Models (scoped to selected team's models)"
+            label={t("Allowed Models (scoped to selected team's models)")}
             help={
               !selectedTeam
-                ? "Select a team first to see available models"
+                ? t("Select a team first to see available models")
                 : undefined
             }
           >
             <Select
               mode="multiple"
               placeholder={
-                selectedTeam ? "Select models" : "Select a team first"
+                selectedTeam ? t("Select models") : t("Select a team first")
               }
               disabled={!selectedTeam}
               allowClear
@@ -207,7 +209,7 @@ export function ProjectBaseForm({
               }}
             >
               <Select.Option key="all-team-models" value="all-team-models">
-                All Team Models
+                {t("All Team Models")}
               </Select.Option>
               {modelsToPick.map((model) => (
                 <Select.Option key={model} value={model}>
@@ -221,7 +223,7 @@ export function ProjectBaseForm({
 
       <Row gutter={24}>
         <Col span={12}>
-          <Form.Item name="max_budget" label="Max Budget (USD)">
+          <Form.Item name="max_budget" label={t("Max Budget (USD)")}>
             <InputNumber
               prefix="$"
               style={{ width: "100%" }}
@@ -248,13 +250,13 @@ export function ProjectBaseForm({
                 key: "1",
                 label: (
                   <Typography.Text strong style={{ color: "#374151" }}>
-                    Advanced Settings
+                    {t("Advanced Settings")}
                   </Typography.Text>
                 ),
                 children: (
                   <>
                     <Flex align="center" gap={12}>
-                      <Typography.Text strong>Block Project</Typography.Text>
+                      <Typography.Text strong>{t("Block Project")}</Typography.Text>
                       <Form.Item name="isBlocked" valuePropName="checked" noStyle>
                         <Switch />
                       </Form.Item>
@@ -269,7 +271,7 @@ export function ProjectBaseForm({
                             banner
                             type="warning"
                             showIcon
-                            message="All API requests using keys under this project will be rejected."
+                            message={t("All API requests using keys under this project will be rejected.")}
                             style={{ marginTop: 12 }}
                           />
                         ) : null
@@ -279,14 +281,14 @@ export function ProjectBaseForm({
                     <Divider />
 
                     <Form.Item
-                      label="Guardrails"
+                      label={t("Guardrails")}
                       name="guardrails"
-                      help="Select existing guardrails or enter new ones"
+                      help={t("Select existing guardrails or enter new ones")}
                     >
                       <Select
                         mode="tags"
                         style={{ width: "100%" }}
-                        placeholder="Select or enter guardrails"
+                        placeholder={t("Select or enter guardrails")}
                         options={guardrailsList.map((name) => ({
                           value: name,
                           label: name,
@@ -300,7 +302,7 @@ export function ProjectBaseForm({
                       strong
                       style={{ display: "block", marginBottom: 12 }}
                     >
-                      Model-Specific Limits
+                      {t("Model-Specific Limits")}
                     </Typography.Text>
                     <Form.List name="modelLimits">
                       {(fields, { add, remove }) => (
@@ -315,7 +317,7 @@ export function ProjectBaseForm({
                                 {...restField}
                                 name={[name, "model"]}
                                 rules={[
-                                  { required: true, message: "Missing model" },
+                                  { required: true, message: t("Missing model") },
                                   {
                                     validator: (_, value) => {
                                       if (!value) return Promise.resolve();
@@ -324,20 +326,20 @@ export function ProjectBaseForm({
                                         (entry: { model?: string }) => entry?.model === value,
                                       );
                                       if (dupes.length > 1) {
-                                        return Promise.reject(new Error("Duplicate model"));
+                                        return Promise.reject(new Error(t("Duplicate model")));
                                       }
                                       return Promise.resolve();
                                     },
                                   },
                                 ]}
                               >
-                                <Input placeholder="Model name (e.g. gpt-4)" />
+                                <Input placeholder={t("Model name (e.g. gpt-4)")} />
                               </Form.Item>
                               <Form.Item {...restField} name={[name, "tpm"]}>
-                                <InputNumber placeholder="TPM Limit" min={0} />
+                                <InputNumber placeholder={t("TPM Limit")} min={0} />
                               </Form.Item>
                               <Form.Item {...restField} name={[name, "rpm"]}>
-                                <InputNumber placeholder="RPM Limit" min={0} />
+                                <InputNumber placeholder={t("RPM Limit")} min={0} />
                               </Form.Item>
                               <MinusCircleOutlined
                                 onClick={() => remove(name)}
@@ -352,7 +354,7 @@ export function ProjectBaseForm({
                               block
                               icon={<PlusOutlined />}
                             >
-                              Add Model Limit
+                              {t("Add Model Limit")}
                             </Button>
                           </Form.Item>
                         </>
@@ -365,7 +367,7 @@ export function ProjectBaseForm({
                       strong
                       style={{ display: "block", marginBottom: 12 }}
                     >
-                      Metadata
+                      {t("Metadata")}
                     </Typography.Text>
                     <Form.List name="metadata">
                       {(fields, { add, remove }) => (
@@ -380,7 +382,7 @@ export function ProjectBaseForm({
                                 {...restField}
                                 name={[name, "key"]}
                                 rules={[
-                                  { required: true, message: "Missing key" },
+                                  { required: true, message: t("Missing key") },
                                   {
                                     validator: (_, value) => {
                                       if (!value) return Promise.resolve();
@@ -389,23 +391,23 @@ export function ProjectBaseForm({
                                         (entry: { key?: string }) => entry?.key === value,
                                       );
                                       if (dupes.length > 1) {
-                                        return Promise.reject(new Error("Duplicate key"));
+                                        return Promise.reject(new Error(t("Duplicate key")));
                                       }
                                       return Promise.resolve();
                                     },
                                   },
                                 ]}
                               >
-                                <Input placeholder="Key" />
+                                <Input placeholder={t("Metadata Key")} />
                               </Form.Item>
                               <Form.Item
                                 {...restField}
                                 name={[name, "value"]}
                                 rules={[
-                                  { required: true, message: "Missing value" },
+                                  { required: true, message: t("Missing value") },
                                 ]}
                               >
-                                <Input placeholder="Value" />
+                                <Input placeholder={t("Value")} />
                               </Form.Item>
                               <MinusCircleOutlined
                                 onClick={() => remove(name)}
@@ -420,7 +422,7 @@ export function ProjectBaseForm({
                               block
                               icon={<PlusOutlined />}
                             >
-                              Add Key-Value Pair
+                              {t("Add Key-Value Pair")}
                             </Button>
                           </Form.Item>
                         </>

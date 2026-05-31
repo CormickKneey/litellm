@@ -10,6 +10,7 @@ import {
   UserOutlined,
 } from "@ant-design/icons";
 import { Badge, Select } from "antd";
+import { useI18n } from "@/i18n/I18nContext";
 import React from "react";
 export type UsageOption = "global" | "my-usage" | "organization" | "team" | "customer" | "tag" | "agent" | "user" | "user-agent-activity";
 export interface UsageViewSelectProps {
@@ -108,10 +109,13 @@ export const UsageViewSelect: React.FC<UsageViewSelectProps> = ({
   onChange,
   isAdmin,
   canViewTagUsage = false,
-  title = "Usage View",
-  description = "Select the usage data you want to view",
+  title,
+  description,
   "data-id": dataId,
 }) => {
+  const { t } = useI18n();
+  const resolvedTitle = title ?? t("Usage View");
+  const resolvedDescription = description ?? t("Select the usage data you want to view");
   const getFilteredOptions = () => {
     return OPTIONS.filter((option) => {
       if (option.value === "tag" && canViewTagUsage) {
@@ -132,8 +136,8 @@ export const UsageViewSelect: React.FC<UsageViewSelectProps> = ({
       }
       return {
         value: option.value,
-        label,
-        description: desc,
+        label: t(label),
+        description: t(desc),
         icon: option.icon,
         badgeText: option.badgeText,
       };
@@ -148,8 +152,8 @@ export const UsageViewSelect: React.FC<UsageViewSelectProps> = ({
             <BarChartOutlined style={{ fontSize: "32px" }} />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="text-sm font-semibold text-gray-900 mb-0.5 leading-tight">{title}</h3>
-            <p className="text-xs text-gray-600 leading-tight">{description}</p>
+            <h3 className="text-sm font-semibold text-gray-900 mb-0.5 leading-tight">{resolvedTitle}</h3>
+            <p className="text-xs text-gray-600 leading-tight">{resolvedDescription}</p>
           </div>
         </div>
         <div className="flex-shrink-0">

@@ -14,6 +14,7 @@ import { type PerformanceRow } from "./mockData";
 import { EvaluationSettingsModal } from "./EvaluationSettingsModal";
 import { MetricCard } from "./MetricCard";
 import { ScoreChart } from "./ScoreChart";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface GuardrailsOverviewProps {
   accessToken?: string | null;
@@ -58,6 +59,7 @@ export function GuardrailsOverview({
   endDate,
   onSelectGuardrail,
 }: GuardrailsOverviewProps) {
+  const { t } = useI18n();
   const [sortBy, setSortBy] = useState<SortKey>("failRate");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [evaluationModalOpen, setEvaluationModalOpen] = useState(false);
@@ -95,7 +97,7 @@ export function GuardrailsOverview({
 
   const columns: ColumnsType<PerformanceRow> = [
     {
-      title: "Guardrail",
+      title: t("Guardrail"),
       dataIndex: "name",
       key: "name",
       render: (name: string, row) => (
@@ -109,7 +111,7 @@ export function GuardrailsOverview({
       ),
     },
     {
-      title: "Provider",
+      title: t("Provider"),
       dataIndex: "provider",
       key: "provider",
       render: (provider: string) => (
@@ -123,7 +125,7 @@ export function GuardrailsOverview({
       ),
     },
     {
-      title: "Requests",
+      title: t("Requests"),
       dataIndex: "requestsEvaluated",
       key: "requestsEvaluated",
       align: "right",
@@ -132,7 +134,7 @@ export function GuardrailsOverview({
       render: (v: number) => v.toLocaleString(),
     },
     {
-      title: "Fail Rate",
+      title: t("Fail Rate"),
       dataIndex: "failRate",
       key: "failRate",
       align: "right",
@@ -151,7 +153,7 @@ export function GuardrailsOverview({
       ),
     },
     {
-      title: "Avg. latency added",
+      title: t("Avg. latency added"),
       dataIndex: "avgLatency",
       key: "avgLatency",
       align: "right",
@@ -168,7 +170,7 @@ export function GuardrailsOverview({
       ),
     },
     {
-      title: "Status",
+      title: t("Status"),
       dataIndex: "status",
       key: "status",
       align: "center",
@@ -204,26 +206,26 @@ export function GuardrailsOverview({
         <div>
           <div className="flex items-center gap-2 mb-1">
             <SafetyOutlined className="text-lg text-indigo-500" />
-            <h1 className="text-xl font-semibold text-gray-900">Guardrails Monitor</h1>
+            <h1 className="text-xl font-semibold text-gray-900">{t("Guardrails Monitor")}</h1>
           </div>
           <p className="text-sm text-gray-500">
-            Monitor guardrail performance across all requests
+            {t("Monitor guardrail performance across all requests")}
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button type="default" icon={<DownloadOutlined />} title="Coming soon">
-            Export Data
+          <Button type="default" icon={<DownloadOutlined />} title={t("Coming soon")}>
+            {t("Export Data")}
           </Button>
         </div>
       </div>
 
       <Row gutter={[16, 16]} className="mb-6">
         <Col xs={12} sm={12} md={8} flex="1 0 20%">
-          <MetricCard label="Total Evaluations" value={metrics.totalRequests.toLocaleString()} />
+          <MetricCard label={t("Total Evaluations")} value={metrics.totalRequests.toLocaleString()} />
         </Col>
         <Col xs={12} sm={12} md={8} flex="1 0 20%">
           <MetricCard
-            label="Blocked Requests"
+            label={t("Blocked Requests")}
             value={metrics.totalBlocked.toLocaleString()}
             valueColor="text-red-600"
             icon={<WarningOutlined className="text-red-400" />}
@@ -231,7 +233,7 @@ export function GuardrailsOverview({
         </Col>
         <Col xs={12} sm={12} md={8} flex="1 0 20%">
           <MetricCard
-            label="Pass Rate"
+            label={t("Pass Rate")}
             value={`${metrics.passRate}%`}
             valueColor="text-green-600"
             icon={<RiseOutlined className="text-green-400" />}
@@ -239,7 +241,7 @@ export function GuardrailsOverview({
         </Col>
         <Col xs={12} sm={12} md={8} flex="1 0 20%">
           <MetricCard
-            label="Avg. latency added"
+            label={t("Avg. latency added")}
             value={`${metrics.avgLatency}ms`}
             valueColor={
               metrics.avgLatency > 150
@@ -251,7 +253,7 @@ export function GuardrailsOverview({
           />
         </Col>
         <Col xs={12} sm={12} md={8} flex="1 0 20%">
-          <MetricCard label="Active Guardrails" value={metrics.count} />
+          <MetricCard label={t("Active Guardrails")} value={metrics.count} />
         </Col>
       </Row>
 
@@ -266,16 +268,16 @@ export function GuardrailsOverview({
         {(isLoading || error) && (
           <div className="px-6 py-4 border-b border-gray-200 flex items-center gap-2">
             {isLoading && <Spin size="small" />}
-            {error && <span className="text-sm text-red-600">Failed to load data. Try again.</span>}
+            {error && <span className="text-sm text-red-600">{t("Failed to load data. Try again.")}</span>}
           </div>
         )}
         <div className="px-6 py-4 border-b border-gray-200 flex items-start justify-between gap-4">
           <div>
             <Typography.Title level={5} className="!mb-0 text-gray-900">
-              Guardrail Performance
+              {t("Guardrail Performance")}
             </Typography.Title>
             <p className="text-xs text-gray-500 mt-0.5">
-              Click a guardrail to view details, logs, and configuration
+              {t("Click a guardrail to view details, logs, and configuration")}
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -283,7 +285,7 @@ export function GuardrailsOverview({
               type="default"
               icon={<SettingOutlined />}
               onClick={() => setEvaluationModalOpen(true)}
-              title="Evaluation settings"
+              title={t("Evaluation settings")}
             />
           </div>
         </div>
@@ -294,7 +296,7 @@ export function GuardrailsOverview({
           pagination={false}
           loading={isLoading}
           onChange={handleTableChange}
-          locale={activeData.length === 0 && !isLoading ? { emptyText: "No data for this period" } : undefined}
+          locale={activeData.length === 0 && !isLoading ? { emptyText: t("No data for this period") } : undefined}
           onRow={(row) => ({
             onClick: () => onSelectGuardrail(row.id),
             style: { cursor: "pointer" },

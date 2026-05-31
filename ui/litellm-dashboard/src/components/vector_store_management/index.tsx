@@ -11,6 +11,7 @@ import CreateVectorStore from "./CreateVectorStore";
 import TestVectorStoreTab from "./TestVectorStoreTab";
 import { isAdminRole } from "@/utils/roles";
 import NotificationsManager from "../molecules/notifications_manager";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface VectorStoreProps {
   accessToken: string | null;
@@ -19,6 +20,7 @@ interface VectorStoreProps {
 }
 
 const VectorStoreManagement: React.FC<VectorStoreProps> = ({ accessToken, userID, userRole }) => {
+  const { t } = useI18n();
   const [vectorStores, setVectorStores] = useState<VectorStore[]>([]);
   const [isCreateModalVisible, setIsCreateModalVisible] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -86,7 +88,7 @@ const VectorStoreManagement: React.FC<VectorStoreProps> = ({ accessToken, userID
     setIsDeleting(true);
     try {
       await vectorStoreDeleteCall(accessToken, vectorStoreToDelete);
-      NotificationsManager.success("Vector store deleted successfully");
+      NotificationsManager.success(t("Vector store deleted successfully"));
       fetchVectorStores();
     } catch (error) {
       console.error("Error deleting vector store:", error);
@@ -128,9 +130,9 @@ const VectorStoreManagement: React.FC<VectorStoreProps> = ({ accessToken, userID
     <div className="w-full mx-4 h-[75vh]">
       <div className="gap-2 p-8 h-[75vh] w-full mt-2">
         <div className="flex justify-between mt-2 w-full items-center mb-4">
-          <h1>Vector Store Management</h1>
+          <h1>{t("Vector Store Management")}</h1>
           <div className="flex items-center space-x-2">
-            {lastRefreshed && <Text>Last Refreshed: {lastRefreshed}</Text>}
+            {lastRefreshed && <Text>{t("Last Refreshed:")} {lastRefreshed}</Text>}
             <Icon
               icon={RefreshIcon}
               variant="shadow"
@@ -142,14 +144,14 @@ const VectorStoreManagement: React.FC<VectorStoreProps> = ({ accessToken, userID
         </div>
 
         <Text className="mb-4">
-          <p>You can use vector stores to store and retrieve LLM embeddings.</p>
+          <p>{t("You can use vector stores to store and retrieve LLM embeddings.")}</p>
         </Text>
 
         <TabGroup>
           <TabList className="mb-6">
-            <Tab>Create Vector Store</Tab>
-            <Tab>Manage Vector Stores</Tab>
-            <Tab>Test Vector Store</Tab>
+            <Tab>{t("Create Vector Store")}</Tab>
+            <Tab>{t("Manage Vector Stores")}</Tab>
+            <Tab>{t("Test Vector Store")}</Tab>
           </TabList>
 
           <TabPanels>
@@ -161,7 +163,7 @@ const VectorStoreManagement: React.FC<VectorStoreProps> = ({ accessToken, userID
             {/* Tab 2: Manage Vector Stores */}
             <TabPanel>
               <TremorButton className="mb-4" onClick={() => setIsCreateModalVisible(true)}>
-                + Add Vector Store
+                + {t("Add Vector Store")}
               </TremorButton>
 
               <Grid numItems={1} className="gap-2 pt-2 pb-2 w-full mt-2">
@@ -195,10 +197,10 @@ const VectorStoreManagement: React.FC<VectorStoreProps> = ({ accessToken, userID
         {/* Delete Confirmation Modal */}
         <DeleteResourceModal
           isOpen={isDeleteModalOpen}
-          title="Delete Vector Store"
-          message="Are you sure you want to delete this vector store? This action cannot be undone."
-          resourceInformationTitle="Vector Store Information"
-          resourceInformation={[{ label: "Vector Store ID", value: vectorStoreToDelete, code: true }]}
+          title={t("Delete Vector Store")}
+          message={t("Are you sure you want to delete this vector store? This action cannot be undone.")}
+          resourceInformationTitle={t("Vector Store Information")}
+          resourceInformation={[{ label: t("Vector Store ID"), value: vectorStoreToDelete, code: true }]}
           onCancel={() => setIsDeleteModalOpen(false)}
           onOk={confirmDelete}
           confirmLoading={isDeleting}

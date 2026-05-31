@@ -32,6 +32,7 @@ import {
 } from "../networking";
 import { MemoryEditModal } from "./MemoryEditModal";
 import DeleteResourceModal from "../common_components/DeleteResourceModal";
+import { useI18n } from "@/i18n/I18nContext";
 
 const { Text, Paragraph, Title } = Typography;
 
@@ -61,6 +62,7 @@ function formatTimestamp(ts?: string): string {
 const PAGE_SIZE = 50;
 
 export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
+  const { t } = useI18n();
   const [searchInput, setSearchInput] = useState("");
   const [appliedSearch, setAppliedSearch] = useState("");
   const [detailRow, setDetailRow] = useState<MemoryRow | null>(null);
@@ -200,7 +202,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
       try {
         metadataPayload = JSON.parse(metadataText);
       } catch {
-        message.error("Metadata must be valid JSON (or leave empty).");
+        message.error(t("Metadata must be valid JSON (or leave empty)."));
         return false;
       }
     }
@@ -252,7 +254,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
 
   const columns: ColumnsType<MemoryRow> = [
     {
-      title: "ID",
+      title: t("ID"),
       dataIndex: "memory_id",
       key: "memory_id",
       width: 140,
@@ -260,7 +262,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
         renderIdPill(r.memory_id, () => setDetailRow(r)),
     },
     {
-      title: "Name",
+      title: t("Name"),
       dataIndex: "key",
       key: "key",
       width: 200,
@@ -271,7 +273,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
       // `updated_at DESC`; use the prefix filter for discovery by name.
     },
     {
-      title: "Preview",
+      title: t("Preview"),
       dataIndex: "value",
       key: "value",
       render: (v: string) => (
@@ -281,21 +283,21 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
       ),
     },
     {
-      title: "User ID",
+      title: t("User ID"),
       dataIndex: "user_id",
       key: "user_id",
       width: 160,
       render: (uid?: string | null) => renderIdPill(uid),
     },
     {
-      title: "Team ID",
+      title: t("Team ID"),
       dataIndex: "team_id",
       key: "team_id",
       width: 160,
       render: (tid?: string | null) => renderIdPill(tid),
     },
     {
-      title: "Updated",
+      title: t("Updated"),
       dataIndex: "updated_at",
       key: "updated_at",
       width: 180,
@@ -315,14 +317,14 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
             type="text"
             icon={<EyeOutlined />}
             onClick={() => setDetailRow(r)}
-            aria-label="View"
+            aria-label={t("View")}
           />
           <Button
             size="small"
             type="text"
             icon={<EditOutlined />}
             onClick={() => setEditRow(r)}
-            aria-label="Edit"
+            aria-label={t("Edit")}
           />
           <Button
             size="small"
@@ -330,7 +332,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
             danger
             icon={<DeleteOutlined />}
             onClick={() => handleDelete(r)}
-            aria-label="Delete"
+            aria-label={t("Delete")}
           />
         </Space>
       ),
@@ -342,11 +344,11 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
       <Space direction="vertical" size="large" style={{ width: "100%" }}>
         <div>
           <Title level={3} style={{ marginBottom: 4 }}>
-            Memory
+            {t("Memory")}
           </Title>
           <Paragraph type="secondary" style={{ marginBottom: 0 }}>
-            Inspect what your agents have stored under <Text code>/v1/memory</Text>.
-            Scoped to memories visible to your user / team (admins see all).
+            {t("Inspect what your agents have stored under")} <Text code>/v1/memory</Text>.
+            {t("Scoped to memories visible to your user / team (admins see all).")}
           </Paragraph>
         </div>
 
@@ -362,7 +364,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
             <Space>
               <Input
                 allowClear
-                placeholder='Filter by key prefix, e.g. "user:"'
+                placeholder={t('Filter by key prefix, e.g. "user:"')}
                 prefix={<SearchOutlined />}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
@@ -378,14 +380,14 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
                 ghost
                 onClick={() => setAppliedSearch(searchInput.trim())}
               >
-                Search
+                {t("Search")}
               </Button>
               <Button
                 icon={<ReloadOutlined />}
                 onClick={() => invalidateList()}
                 loading={isFetching && !isLoading}
               >
-                Refresh
+                {t("Refresh")}
               </Button>
             </Space>
             <Button
@@ -393,7 +395,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
               icon={<PlusOutlined />}
               onClick={() => setIsCreateOpen(true)}
             >
-              New memory
+              {t("New memory")}
             </Button>
           </Space>
 
@@ -411,7 +413,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
               total,
               showSizeChanger: false,
               showTotal: (n, range) =>
-                `${range[0]}–${range[1]} of ${n}`,
+                `${range[0]}–${range[1]} / ${n}`,
               onChange: (page) => setCurrentPage(page),
             }}
             locale={{
@@ -419,8 +421,8 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
                 <Empty
                   description={
                     appliedSearch
-                      ? `No memories with keys starting with "${appliedSearch}"`
-                      : "No memories stored yet"
+                      ? `${t("No memories with keys starting with")} "${appliedSearch}"`
+                      : t("No memories stored yet")
                   }
                 />
               ),
@@ -439,7 +441,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
               <Text code>{detailRow.key}</Text>
             </Space>
           ) : (
-            "Memory"
+            t("Memory")
           )
         }
         width={720}
@@ -450,7 +452,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
             <Space size="large" wrap>
               <div>
                 <Text strong style={{ display: "block" }}>
-                  Memory ID
+                  {t("Memory ID")}
                 </Text>
                 <Text code style={{ fontSize: 12 }}>
                   {detailRow.memory_id}
@@ -458,7 +460,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
               </div>
               <div>
                 <Text strong style={{ display: "block" }}>
-                  User ID
+                  {t("User ID")}
                 </Text>
                 <Text type={detailRow.user_id ? undefined : "secondary"}>
                   {detailRow.user_id ?? "-"}
@@ -466,7 +468,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
               </div>
               <div>
                 <Text strong style={{ display: "block" }}>
-                  Team ID
+                  {t("Team ID")}
                 </Text>
                 <Text type={detailRow.team_id ? undefined : "secondary"}>
                   {detailRow.team_id ?? "-"}
@@ -474,7 +476,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
               </div>
             </Space>
             <div>
-              <Text strong>Value</Text>
+              <Text strong>{t("Value")}</Text>
               <Paragraph
                 style={{
                   background: "#fafafa",
@@ -492,7 +494,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
             {detailRow.metadata !== undefined &&
               detailRow.metadata !== null && (
                 <div>
-                  <Text strong>Metadata</Text>
+                  <Text strong>{t("Metadata")}</Text>
                   <Paragraph
                     style={{
                       background: "#fafafa",
@@ -542,16 +544,16 @@ export const MemoryView: React.FC<MemoryViewProps> = ({ accessToken }) => {
       {/* Delete confirmation modal */}
       <DeleteResourceModal
         isOpen={!!deleteRow}
-        title="Delete memory"
-        message="This action cannot be undone."
-        resourceInformationTitle="Memory"
+        title={t("Delete memory")}
+        message={t("This action cannot be undone.")}
+        resourceInformationTitle={t("Memory")}
         resourceInformation={
           deleteRow
             ? [
-                { label: "Key", value: deleteRow.key, code: true },
-                { label: "Memory ID", value: deleteRow.memory_id, code: true },
-                { label: "User ID", value: deleteRow.user_id ?? "-", code: true },
-                { label: "Team ID", value: deleteRow.team_id ?? "-", code: true },
+                { label: t("Key"), value: deleteRow.key, code: true },
+                { label: t("Memory ID"), value: deleteRow.memory_id, code: true },
+                { label: t("User ID"), value: deleteRow.user_id ?? "-", code: true },
+                { label: t("Team ID"), value: deleteRow.team_id ?? "-", code: true },
               ]
             : []
         }

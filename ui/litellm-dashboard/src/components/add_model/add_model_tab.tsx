@@ -9,6 +9,7 @@ import { Providers } from "../provider_info_helpers";
 import AddAutoRouterTab from "./add_auto_router_tab";
 import AddModelForm from "./AddModelForm";
 import { handleAddAutoRouterSubmit } from "./handle_add_auto_router_submit";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface AddModelTabProps {
   form: FormInstance; // For the Add Model tab
@@ -43,6 +44,7 @@ const AddModelTab: React.FC<AddModelTabProps> = ({
   accessToken,
   userRole,
 }) => {
+  const { t } = useI18n();
   // Create separate form instance for auto router
   const [autoRouterForm] = Form.useForm();
 
@@ -61,8 +63,8 @@ const AddModelTab: React.FC<AddModelTabProps> = ({
     <>
       <TabGroup className="w-full">
         <TabList className="mb-4">
-          <Tab>Add Model</Tab>
-          <Tab>Add Auto Router</Tab>
+          <Tab>{t("Add Model")}</Tab>
+          <Tab>{t("Add Auto Router")}</Tab>
         </TabList>
         <TabPanels>
           <TabPanel>

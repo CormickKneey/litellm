@@ -3,6 +3,7 @@ import { Form, Select as AntSelect } from "antd";
 import { TextInput, Text } from "@tremor/react";
 import { Row, Col } from "antd";
 import { Providers } from "../provider_info_helpers";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface LiteLLMModelNameFieldProps {
   selectedProvider: Providers;
@@ -15,6 +16,7 @@ const LiteLLMModelNameField: React.FC<LiteLLMModelNameFieldProps> = ({
   providerModels,
   getPlaceholder,
 }) => {
+  const { t } = useI18n();
   const form = Form.useFormInstance();
 
   const handleModelChange = (value: string | string[]) => {
@@ -101,8 +103,8 @@ const LiteLLMModelNameField: React.FC<LiteLLMModelNameFieldProps> = ({
   return (
     <>
       <Form.Item
-        label="LiteLLM Model Name(s)"
-        tooltip="The model name LiteLLM will send to the LLM API"
+        label={t("LiteLLM Model Name(s)")}
+        tooltip={t("The model name LiteLLM will send to the LLM API")}
         className="mb-0"
       >
         <Form.Item
@@ -110,7 +112,7 @@ const LiteLLMModelNameField: React.FC<LiteLLMModelNameFieldProps> = ({
           rules={[
             {
               required: true,
-              message: `Please enter ${selectedProvider === Providers.Azure ? "a deployment name" : "at least one model"}.`,
+              message: `${t("Please enter")} ${selectedProvider === Providers.Azure ? t("a deployment name") : t("at least one model")}.`,
             },
           ]}
           noStyle
@@ -130,17 +132,17 @@ const LiteLLMModelNameField: React.FC<LiteLLMModelNameFieldProps> = ({
               mode="multiple"
               allowClear
               showSearch
-              placeholder="Select models"
+              placeholder={t("Select models")}
               onChange={handleModelChange}
               optionFilterProp="children"
               filterOption={(input, option) => (option?.label ?? "").toLowerCase().includes(input.toLowerCase())}
               options={[
                 {
-                  label: "Custom Model Name (Enter below)",
+                  label: t("Custom Model Name (Enter below)"),
                   value: "custom",
                 },
                 {
-                  label: `All ${selectedProvider} Models (Wildcard)`,
+                  label: `${t("All")} ${selectedProvider} ${t("Models (Wildcard)")}`,
                   value: "all-wildcard",
                 },
                 ...providerModels.map((model) => ({
@@ -164,12 +166,12 @@ const LiteLLMModelNameField: React.FC<LiteLLMModelNameFieldProps> = ({
               modelArray.includes("custom") && (
                 <Form.Item
                   name="custom_model_name"
-                  rules={[{ required: true, message: "Please enter a custom model name." }]}
+                  rules={[{ required: true, message: t("Please enter a custom model name.") }]}
                   className="mt-2"
                 >
                   <TextInput
                     placeholder={
-                      selectedProvider === Providers.Azure ? "Enter Azure deployment name" : "Enter custom model name"
+                      selectedProvider === Providers.Azure ? t("Enter Azure deployment name") : t("Enter custom model name")
                     }
                     onChange={handleCustomModelNameChange}
                   />
@@ -184,8 +186,8 @@ const LiteLLMModelNameField: React.FC<LiteLLMModelNameFieldProps> = ({
         <Col span={14}>
           <Text className="mb-3 mt-1">
             {selectedProvider === Providers.Azure
-              ? "Your deployment name will be saved as the public model name, and LiteLLM will use 'azure/deployment-name' internally"
-              : "The model name LiteLLM will send to the LLM API"}
+              ? t("Your deployment name will be saved as the public model name, and LiteLLM will use 'azure/deployment-name' internally")
+              : t("The model name LiteLLM will send to the LLM API")}
           </Text>
         </Col>
       </Row>

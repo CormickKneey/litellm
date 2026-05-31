@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Button, Collapse, Drawer, Empty, Spin, Table, Tooltip, Typography } from "antd";
 import { ReloadOutlined } from "@ant-design/icons";
 import { proxyBaseUrl } from "@/components/networking";
+import { useI18n } from "@/i18n/I18nContext";
 
 const { Text } = Typography;
 
@@ -281,10 +282,11 @@ const GanttTimeline: React.FC<{
   run: WorkflowRun;
   events: WorkflowRunEvent[];
 }> = ({ run, events }) => {
+  const { t } = useI18n();
   if (events.length === 0) {
     return (
       <div style={{ padding: "16px 0", color: "#a1a1aa", fontSize: 12, fontFamily: "monospace" }}>
-        No events recorded
+        {t("No events recorded")}
       </div>
     );
   }
@@ -459,6 +461,7 @@ const MessageRow: React.FC<{ msg: WorkflowRunMessage }> = ({ msg }) => {
 // ── main component ────────────────────────────────────────────────────────────
 
 const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
+  const { t } = useI18n();
   const [runs, setRuns] = useState<WorkflowRun[]>([]);
   const [loadingRuns, setLoadingRuns] = useState(false);
   const [selectedRun, setSelectedRun] = useState<WorkflowRun | null>(null);
@@ -529,7 +532,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
 
   const columns = [
     {
-      title: "Run",
+      title: t("Run"),
       dataIndex: "run_id",
       key: "run",
       render: (_: string, run: WorkflowRun) => (
@@ -547,7 +550,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
       ),
     },
     {
-      title: "Type",
+      title: t("Type"),
       dataIndex: "workflow_type",
       key: "workflow_type",
       render: (v: string) => (
@@ -555,7 +558,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
       ),
     },
     {
-      title: "Status",
+      title: t("Status"),
       dataIndex: "status",
       key: "status",
       render: (status: RunStatus, run: WorkflowRun) => {
@@ -571,7 +574,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
       },
     },
     {
-      title: "Created",
+      title: t("Created"),
       dataIndex: "created_at",
       key: "created_at",
       render: (v: string) => (
@@ -599,9 +602,9 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
         }}
       >
         <div>
-          <div style={{ fontSize: 18, fontWeight: 600, color: "#18181b" }}>Workflow Runs</div>
+          <div style={{ fontSize: 18, fontWeight: 600, color: "#18181b" }}>{t("Workflow Runs")}</div>
           <div style={{ fontSize: 13, color: "#71717a", marginTop: 2 }}>
-            Durable state tracking for agents and automated workflows
+            {t("Durable state tracking for agents and automated workflows")}
           </div>
         </div>
         <Button
@@ -610,7 +613,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
           loading={loadingRuns}
           style={{ color: "#71717a", borderColor: "#e4e4e7" }}
         >
-          Refresh
+          {t("Refresh")}
         </Button>
       </div>
 
@@ -630,7 +633,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
           locale={{
             emptyText: (
               <Empty
-                description={<span style={{ color: "#a1a1aa", fontSize: 13 }}>No workflow runs yet</span>}
+                description={<span style={{ color: "#a1a1aa", fontSize: 13 }}>{t("No workflow runs yet")}</span>}
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
               />
             ),
@@ -679,7 +682,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
                   gap: 4,
                 }}
               >
-                ← close
+                ← {t("close")}
               </button>
               <Button
                 size="small"
@@ -688,7 +691,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
                 loading={loadingDetail}
                 style={{ color: "#71717a", borderColor: "#e4e4e7" }}
               >
-                Refresh
+                {t("Refresh")}
               </Button>
             </div>
 
@@ -705,9 +708,9 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
                   key: "timeline",
                   label: (
                     <span style={{ fontSize: 12, fontWeight: 500, color: "#3f3f46" }}>
-                      Timeline
+                      {t("Timeline")}
                       <span style={{ marginLeft: 6, fontSize: 11, color: "#a1a1aa", fontWeight: 400 }}>
-                        {events.length} {events.length === 1 ? "event" : "events"}
+                        {events.length} {events.length === 1 ? t("event") : t("events")}
                       </span>
                     </span>
                   ),
@@ -721,7 +724,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
                   key: "messages",
                   label: (
                     <span style={{ fontSize: 12, fontWeight: 500, color: "#3f3f46" }}>
-                      Messages
+                      {t("Messages")}
                       <span style={{ marginLeft: 6, fontSize: 11, color: "#a1a1aa", fontWeight: 400 }}>
                         {messages.length}
                       </span>
@@ -729,7 +732,7 @@ const WorkflowRuns: React.FC<WorkflowRunsProps> = ({ accessToken }) => {
                   ),
                   children: messages.length === 0 ? (
                     <div style={{ padding: "12px 4px", color: "#a1a1aa", fontSize: 12, fontFamily: "monospace" }}>
-                      No messages
+                      {t("No messages")}
                     </div>
                   ) : (
                     <div style={{ paddingBottom: 4 }}>

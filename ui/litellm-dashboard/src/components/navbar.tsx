@@ -6,7 +6,9 @@ import { clearTokenCookies } from "@/utils/cookieUtils";
 import { clearStoredReturnUrl } from "@/utils/returnUrlUtils";
 import { fetchProxySettings } from "@/utils/proxyUtils";
 import { MenuFoldOutlined, MenuUnfoldOutlined, MoonOutlined, SunOutlined } from "@ant-design/icons";
-import { Button, Switch, Tag } from "antd";
+import { Button, Segmented, Switch, Tag } from "antd";
+import { useI18n } from "@/i18n/I18nContext";
+import type { Language } from "@/i18n/translations";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { BlogDropdown } from "./Navbar/BlogDropdown/BlogDropdown";
@@ -44,6 +46,7 @@ const Navbar: React.FC<NavbarProps> = ({
   toggleDarkMode,
 }) => {
   const baseUrl = getProxyBaseUrl();
+  const { language, setLanguage, t } = useI18n();
   const [logoutUrl, setLogoutUrl] = useState("");
   const { logoUrl } = useTheme();
   const { data: healthData } = useHealthReadinessDetails(accessToken);
@@ -95,7 +98,7 @@ const Navbar: React.FC<NavbarProps> = ({
               <button
                 onClick={onToggleSidebar}
                 className="flex items-center justify-center w-10 h-10 mr-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded transition-colors"
-                title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+                title={sidebarCollapsed ? t("Expand sidebar") : t("Collapse sidebar")}
               >
                 <span className="text-lg">{sidebarCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}</span>
               </button>
@@ -119,7 +122,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     <span
                       className="absolute -top-1 -left-2 text-lg animate-bounce"
                       style={{ animationDuration: "2s" }}
-                      title="Thanks for using LiteLLM!"
+                      title={t("Thanks for using LiteLLM!")}
                     >
                       🌑
                     </span>
@@ -141,6 +144,15 @@ const Navbar: React.FC<NavbarProps> = ({
           {/* Right side nav items */}
           <div className="flex items-center space-x-5 ml-auto">
             <WorkerDropdown onWorkerSwitch={handleWorkerSwitch} />
+            <Segmented
+              size="small"
+              value={language}
+              onChange={(val) => setLanguage(val as Language)}
+              options={[
+                { label: "中", value: "zh" },
+                { label: "EN", value: "en" },
+              ]}
+            />
             <CommunityEngagementButtons />
             {/* Dark mode is currently a work in progress. To test, you can change 'false' to 'true' below.
             Do not set this to true by default until all components are confirmed to support dark mode styles. */}
@@ -154,7 +166,7 @@ const Navbar: React.FC<NavbarProps> = ({
               />
             )}
             <Button type="text" href="https://docs.litellm.ai/docs/" target="_blank" rel="noopener noreferrer">
-              Docs
+              {t("Docs")}
             </Button>
             <BlogDropdown />
 

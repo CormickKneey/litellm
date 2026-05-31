@@ -5,6 +5,7 @@ import { useCurrentUser } from "@/app/(dashboard)/hooks/users/useCurrentUser";
 import { Select, Skeleton, Tooltip, type SelectProps } from "antd";
 import { Organization, Team } from "../networking";
 import { splitWildcardModels } from "./modelUtils";
+import { useI18n } from "@/i18n/I18nContext";
 
 const MODEL_SELECT_ALL_PROXY_MODELS_SPECIAL_VALUE = {
   label: "All Proxy Models",
@@ -89,6 +90,7 @@ const filterModels = (
 };
 
 export const ModelSelect = (props: ModelSelectProps) => {
+  const { t } = useI18n();
   const { teamID, organizationID, options, context, dataTestId, value = [], onChange, style } = props;
   const { includeUserModels, showAllTeamModelsOption, showAllProxyModelsOverride, includeSpecialOptions } =
     options || {};
@@ -144,13 +146,13 @@ export const ModelSelect = (props: ModelSelectProps) => {
         ...(includeSpecialOptions
           ? [
             {
-              label: <span>Special Options</span>,
-              title: "Special Options",
+              label: <span>{t("Special Options")}</span>,
+              title: t("Special Options"),
               options: [
                 ...(shouldShowAllProxyModels
                   ? [
                     {
-                      label: <span>All Proxy Models</span>,
+                      label: <span>{t("All Proxy Models")}</span>,
                       value: MODEL_SELECT_ALL_PROXY_MODELS_SPECIAL_VALUE.value,
                       disabled:
                         value.length > 0 &&
@@ -162,7 +164,7 @@ export const ModelSelect = (props: ModelSelectProps) => {
                   ]
                   : []),
                 {
-                  label: <span>No Default Models</span>,
+                  label: <span>{t("No Default Models")}</span>,
                   value: MODEL_SELECT_NO_DEFAULT_MODELS_SPECIAL_VALUE.value,
                   disabled:
                     value.length > 0 &&
@@ -176,14 +178,14 @@ export const ModelSelect = (props: ModelSelectProps) => {
         ...(wildcard.length > 0
           ? [
             {
-              label: <span>Wildcard Options</span>,
-              title: "Wildcard Options",
+              label: <span>{t("Wildcard Options")}</span>,
+              title: t("Wildcard Options"),
               options: wildcard.map((model) => {
                 const provider = model.replace("/*", "");
                 const capitalizedProvider = provider.charAt(0).toUpperCase() + provider.slice(1);
 
                 return {
-                  label: <span>{`All ${capitalizedProvider} models`}</span>,
+                  label: <span>{`${t("All")} ${capitalizedProvider} ${t("models")}`}</span>,
                   value: model,
                   disabled: hasSpecialOptionSelected,
                 };
@@ -192,8 +194,8 @@ export const ModelSelect = (props: ModelSelectProps) => {
           ]
           : []),
         {
-          label: <span>Models</span>,
-          title: "Models",
+          label: <span>{t("Models")}</span>,
+          title: t("Models"),
           options: regular.map((model) => ({
             label: <span>{model}</span>,
             value: model,
@@ -202,7 +204,7 @@ export const ModelSelect = (props: ModelSelectProps) => {
         },
       ]}
       mode="multiple"
-      placeholder="Select Models"
+      placeholder={t("Select Models")}
       allowClear
       maxTagCount="responsive"
       maxTagPlaceholder={(omittedValues) => (
@@ -210,7 +212,7 @@ export const ModelSelect = (props: ModelSelectProps) => {
           styles={{ root: { pointerEvents: "none" } }}
           title={omittedValues.map(({ value }) => value).join(", ")}
         >
-          <span>+{omittedValues.length} more</span>
+          <span>+{omittedValues.length} {t("more")}</span>
         </Tooltip>
       )}
     />

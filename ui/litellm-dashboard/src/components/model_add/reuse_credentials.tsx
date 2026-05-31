@@ -2,6 +2,7 @@ import React from "react";
 import { Form, Button, Tooltip, Typography, Modal } from "antd";
 import { TextInput } from "@tremor/react";
 import { CredentialItem } from "../networking";
+import { useI18n } from "@/i18n/I18nContext";
 const { Title, Link } = Typography;
 
 interface ReuseCredentialsModalProps {
@@ -19,6 +20,7 @@ const ReuseCredentialsModal: React.FC<ReuseCredentialsModalProps> = ({
   existingCredential,
   setIsCredentialModalOpen,
 }) => {
+  const { t } = useI18n();
   const [form] = Form.useForm();
 
   console.log(`existingCredential in add credentials tab: ${JSON.stringify(existingCredential)}`);
@@ -31,7 +33,7 @@ const ReuseCredentialsModal: React.FC<ReuseCredentialsModalProps> = ({
 
   return (
     <Modal
-      title="Reuse Credentials"
+      title={t("Reuse Credentials")}
       open={isVisible}
       onCancel={() => {
         onCancel();
@@ -43,25 +45,25 @@ const ReuseCredentialsModal: React.FC<ReuseCredentialsModalProps> = ({
       <Form form={form} onFinish={handleSubmit} layout="vertical">
         {/* Credential Name */}
         <Form.Item
-          label="Credential Name:"
+          label={t("Credential Name:")}
           name="credential_name"
-          rules={[{ required: true, message: "Credential name is required" }]}
+          rules={[{ required: true, message: t("Credential name is required") }]}
           initialValue={existingCredential?.credential_name}
         >
-          <TextInput placeholder="Enter a friendly name for these credentials" />
+          <TextInput placeholder={t("Enter a friendly name for these credentials")} />
         </Form.Item>
 
         {/* Display Credential Values of existingCredential, don't allow user to edit. Credential values is a dictionary */}
         {Object.entries(existingCredential?.credential_values || {}).map(([key, value]) => (
           <Form.Item key={key} label={key} name={key} initialValue={value}>
-            <TextInput placeholder={`Enter ${key}`} disabled={true} />
+            <TextInput placeholder={`${t("Enter")} ${key}`} disabled={true} />
           </Form.Item>
         ))}
 
         {/* Modal Footer */}
         <div className="flex justify-between items-center">
-          <Tooltip title="Get help on our github">
-            <Link href="https://github.com/BerriAI/litellm/issues">Need Help?</Link>
+          <Tooltip title={t("Get help on our github")}>
+            <Link href="https://github.com/BerriAI/litellm/issues">{t("Need Help?")}</Link>
           </Tooltip>
 
           <div>
@@ -72,9 +74,9 @@ const ReuseCredentialsModal: React.FC<ReuseCredentialsModalProps> = ({
               }}
               style={{ marginRight: 10 }}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
-            <Button htmlType="submit">Reuse Credentials</Button>
+            <Button htmlType="submit">{t("Reuse Credentials")}</Button>
           </div>
         </div>
       </Form>

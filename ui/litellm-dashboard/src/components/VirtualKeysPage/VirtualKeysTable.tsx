@@ -36,6 +36,7 @@ import FilterComponent, { FilterOption } from "../molecules/filter";
 import DefaultProxyAdminTag from "../common_components/DefaultProxyAdminTag";
 import { Organization } from "../networking";
 import KeyInfoView from "../templates/key_info_view";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface VirtualKeysTableProps {
   teams: Team[] | null;
@@ -53,6 +54,7 @@ interface VirtualKeysTableProps {
  */
 
 export function VirtualKeysTable({ teams, organizations, onSortChange, currentSort }: VirtualKeysTableProps) {
+  const { t } = useI18n();
   const { data: fetchedOrganizations } = useOrganizations();
   const resolvedOrganizations = fetchedOrganizations ?? organizations ?? [];
   const [selectedKey, setSelectedKey] = useState<KeyResponse | null>(null);
@@ -146,7 +148,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "token",
       accessorKey: "token",
-      header: "Key ID",
+      header: t("Key ID"),
       size: 100,
       enableSorting: true,
       cell: (info) => {
@@ -170,7 +172,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "key_alias",
       accessorKey: "key_alias",
-      header: "Key Alias",
+      header: t("Key Alias"),
       size: 150,
       enableSorting: true,
       cell: (info) => {
@@ -185,7 +187,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     },
     {
       id: "status",
-      header: "Status",
+      header: t("Status"),
       size: 100,
       enableSorting: false,
       cell: ({ row }) => {
@@ -193,7 +195,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
         if (key.blocked !== true) {
           return (
             <Tag color="green" data-testid={`key-status-${key.token_id}`}>
-              Active
+              {t("Active")}
             </Tag>
           );
         }
@@ -201,12 +203,12 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
           (key.metadata as Record<string, unknown> | null | undefined)
             ?.scim_blocked === true;
         const reason = isScimBlocked
-          ? "Blocked by SCIM (external identity provider deactivated or deleted the owning user)."
-          : "Blocked. Requests using this key will be rejected with 401.";
+          ? t("Blocked by SCIM (external identity provider deactivated or deleted the owning user).")
+          : t("Blocked. Requests using this key will be rejected with 401.");
         return (
           <Tooltip title={reason}>
             <Tag color="red" data-testid={`key-status-${key.token_id}`}>
-              Blocked
+              {t("Blocked")}
             </Tag>
           </Tooltip>
         );
@@ -215,7 +217,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "key_name",
       accessorKey: "key_name",
-      header: "Secret Key",
+      header: t("Secret Key"),
       size: 120,
       enableSorting: false,
       cell: (info) => <span className="font-mono text-xs">{info.getValue() as string}</span>,
@@ -223,7 +225,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "team_alias",
       accessorKey: "team_id",
-      header: "Team",
+      header: t("Team"),
       size: 120,
       enableSorting: false,
       cell: (info) => {
@@ -242,7 +244,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "organization_alias",
       accessorKey: "org_id",
-      header: "Organization",
+      header: t("Organization"),
       size: 140,
       enableSorting: false,
       cell: (info) => {
@@ -263,9 +265,9 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
       accessorKey: "user",
       header: () => (
         <span className="flex items-center gap-1">
-          User
+          {t("User")}
           <Popover
-            content="Displays the first available value: User Alias, User Email, or User ID."
+            content={t("Displays the first available value: User Alias, User Email, or User ID.")}
             trigger="hover"
           >
             <InfoCircleOutlined className="text-gray-400 text-xs cursor-help" />
@@ -291,7 +293,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
               { label: "User ID", value: userId },
             ].map(({ label, value }) => (
               <div key={label} className="flex flex-col min-w-0">
-                <span className="text-gray-400">{label}</span>
+                <span className="text-gray-400">{t(label)}</span>
                 {value ? (
                   <Typography.Text
                     className="font-mono text-xs"
@@ -333,7 +335,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "created_at",
       accessorKey: "created_at",
-      header: "Created At",
+      header: t("Created At"),
       size: 120,
       enableSorting: true,
       cell: (info) => {
@@ -344,7 +346,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "created_by",
       accessorKey: "created_by",
-      header: "Created By",
+      header: t("Created By"),
       size: 160,
       enableSorting: false,
       cell: (info) => {
@@ -366,7 +368,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
               { label: "User ID", value: userId },
             ].map(({ label, value }) => (
               <div key={label} className="flex flex-col min-w-0">
-                <span className="text-gray-400">{label}</span>
+                <span className="text-gray-400">{t(label)}</span>
                 {value ? (
                   <Typography.Text
                     className="font-mono text-xs"
@@ -408,12 +410,12 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "updated_at",
       accessorKey: "updated_at",
-      header: "Updated At",
+      header: t("Updated At"),
       size: 120,
       enableSorting: true,
       cell: (info) => {
         const value = info.getValue();
-        return value ? new Date(value as string).toLocaleDateString() : "Never";
+        return value ? new Date(value as string).toLocaleDateString() : t("Never");
       },
     },
     {
@@ -421,9 +423,9 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
       accessorKey: "last_active",
       header: () => (
         <span className="flex items-center gap-1">
-          Last Active
+          {t("Last Active")}
           <Popover
-            content="This is a new field and is not backfilled. Only new key usage will update this value."
+            content={t("This is a new field and is not backfilled. Only new key usage will update this value.")}
             trigger="hover"
           >
             <InfoCircleOutlined className="text-gray-400 text-xs cursor-help" />
@@ -434,7 +436,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
       enableSorting: false,
       cell: (info) => {
         const value = info.getValue();
-        if (!value) return "Unknown";
+        if (!value) return t("Unknown");
         const date = new Date(value as string);
         return (
           <Tooltip title={date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "long" })}>
@@ -446,18 +448,18 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "expires",
       accessorKey: "expires",
-      header: "Expires",
+      header: t("Expires"),
       size: 120,
       enableSorting: false,
       cell: (info) => {
         const value = info.getValue();
-        return value ? new Date(value as string).toLocaleDateString() : "Never";
+        return value ? new Date(value as string).toLocaleDateString() : t("Never");
       },
     },
     {
       id: "spend",
       accessorKey: "spend",
-      header: "Spend (USD)",
+      header: t("Spend (USD)"),
       size: 100,
       enableSorting: true,
       cell: (info) => formatNumberWithCommas(info.getValue() as number, 4),
@@ -465,13 +467,13 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "max_budget",
       accessorKey: "max_budget",
-      header: "Budget (USD)",
+      header: t("Budget (USD)"),
       size: 110,
       enableSorting: true,
       cell: (info) => {
         const maxBudget = info.getValue() as number | null;
         if (maxBudget === null) {
-          return "Unlimited";
+          return t("Unlimited");
         }
         return `$${formatNumberWithCommas(maxBudget)}`;
       },
@@ -479,18 +481,18 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     {
       id: "budget_reset_at",
       accessorKey: "budget_reset_at",
-      header: "Budget Reset",
+      header: t("Budget Reset"),
       size: 130,
       enableSorting: false,
       cell: (info) => {
         const value = info.getValue();
-        return value ? new Date(value as string).toLocaleString() : "Never";
+        return value ? new Date(value as string).toLocaleString() : t("Never");
       },
     },
     {
       id: "models",
       accessorKey: "models",
-      header: "Models",
+      header: t("Models"),
       size: 200,
       enableSorting: false,
       cell: (info) => {
@@ -501,7 +503,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
               <div className="flex flex-col">
                 {models.length === 0 ? (
                   <Badge size={"xs"} className="mb-1" color="red">
-                    <Text>All Proxy Models</Text>
+                    <Text>{t("All Proxy Models")}</Text>
                   </Badge>
                 ) : (
                   <>
@@ -525,7 +527,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                         {models.slice(0, 3).map((model, index) =>
                           model === "all-proxy-models" ? (
                             <Badge key={index} size={"xs"} color="red">
-                              <Text>All Proxy Models</Text>
+                              <Text>{t("All Proxy Models")}</Text>
                             </Badge>
                           ) : (
                             <Badge key={index} size={"xs"} color="blue">
@@ -540,7 +542,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                         {models.length > 3 && !expandedAccordions[info.row.id] && (
                           <Badge size={"xs"} color="gray" className="cursor-pointer">
                             <Text>
-                              +{models.length - 3} {models.length - 3 === 1 ? "more model" : "more models"}
+                              +{models.length - 3} {models.length - 3 === 1 ? t("more model") : t("more models")}
                             </Text>
                           </Badge>
                         )}
@@ -549,7 +551,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                             {models.slice(3).map((model, index) =>
                               model === "all-proxy-models" ? (
                                 <Badge key={index + 3} size={"xs"} color="red">
-                                  <Text>All Proxy Models</Text>
+                                  <Text>{t("All Proxy Models")}</Text>
                                 </Badge>
                               ) : (
                                 <Badge key={index + 3} size={"xs"} color="blue">
@@ -575,15 +577,15 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     },
     {
       id: "rate_limits",
-      header: "Rate Limits",
+      header: t("Rate Limits"),
       size: 140,
       enableSorting: false,
       cell: ({ row }) => {
         const key = row.original;
         return (
           <div>
-            <div>TPM: {key.tpm_limit !== null ? key.tpm_limit : "Unlimited"}</div>
-            <div>RPM: {key.rpm_limit !== null ? key.rpm_limit : "Unlimited"}</div>
+            <div>TPM: {key.tpm_limit !== null ? key.tpm_limit : t("Unlimited")}</div>
+            <div>RPM: {key.rpm_limit !== null ? key.rpm_limit : t("Unlimited")}</div>
           </div>
         );
       },
@@ -593,7 +595,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
   const filterOptions: FilterOption[] = [
     {
       name: "Team ID",
-      label: "Team ID",
+      label: t("Team ID"),
       isSearchable: true,
       searchFn: async (searchText: string) => {
         if (!allTeams || allTeams.length === 0) return [];
@@ -612,7 +614,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
     },
     {
       name: "Organization ID",
-      label: "Organization ID",
+      label: t("Organization ID"),
       isSearchable: true,
       searchFn: async (searchText: string) => {
         if (!allOrganizations || allOrganizations.length === 0) return [];
@@ -624,24 +626,24 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
         return filteredOrgs
           .filter((org) => org.organization_id !== null && org.organization_id !== undefined)
           .map((org) => ({
-            label: `${org.organization_id || "Unknown"} (${org.organization_id})`,
+            label: `${org.organization_id || t("Unknown")} (${org.organization_id})`,
             value: org.organization_id as string,
           }));
       },
     },
     {
       name: "Key Alias",
-      label: "Key Alias",
+      label: t("Key Alias"),
       customComponent: PaginatedKeyAliasSelect,
     },
     {
       name: "User ID",
-      label: "User ID",
+      label: t("User ID"),
       isSearchable: false,
     },
     {
       name: "Key Hash",
-      label: "Key Hash",
+      label: t("Key Hash"),
       isSearchable: false,
     },
   ];
@@ -728,7 +730,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                 <Skeleton.Node active style={{ width: 200, height: 20 }} />
               ) : (
                 <span className="inline-flex text-sm text-gray-700">
-                  Showing {rangeLabel} of {totalCount} results
+                  {t("Showing")} {rangeLabel} {t("of")} {totalCount} {t("results")}
                 </span>
               )}
 
@@ -737,9 +739,9 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                 icon={<SyncOutlined spin={isButtonLoading} />}
                 onClick={handleRefresh}
                 disabled={isButtonLoading}
-                title="Fetch data"
+                title={t("Fetch data")}
               >
-                {isButtonLoading ? "Fetching" : "Fetch"}
+                {isButtonLoading ? t("Fetching") : t("Fetch")}
               </AntButton>
             </div>
 
@@ -748,7 +750,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                 <Skeleton.Node active style={{ width: 74, height: 20 }} />
               ) : (
                 <span className="text-sm text-gray-700">
-                  Page {pageIndex + 1} of {table.getPageCount()}
+                  {t("Page")} {pageIndex + 1} {t("of")} {table.getPageCount()}
                 </span>
               )}
 
@@ -760,7 +762,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                   disabled={isLoading || !table.getCanPreviousPage()}
                   className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Previous
+                  {t("Previous")}
                 </button>
               )}
 
@@ -772,7 +774,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                   disabled={isLoading || !table.getCanNextPage()}
                   className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Next
+                  {t("Next")}
                 </button>
               )}
             </div>
@@ -858,7 +860,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                       <TableRow>
                         <TableCell colSpan={columns.length} className="h-8 text-center">
                           <div className="text-center text-gray-500">
-                            <p>🚅 Loading keys...</p>
+                            <p>🚅 {t("Loading keys...")}</p>
                           </div>
                         </TableCell>
                       </TableRow>
@@ -885,7 +887,7 @@ export function VirtualKeysTable({ teams, organizations, onSortChange, currentSo
                       <TableRow>
                         <TableCell colSpan={columns.length} className="h-8 text-center">
                           <div className="text-center text-gray-500">
-                            <p>No keys found</p>
+                            <p>{t("No keys found")}</p>
                           </div>
                         </TableCell>
                       </TableRow>

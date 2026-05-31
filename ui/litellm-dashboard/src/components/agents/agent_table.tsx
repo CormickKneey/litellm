@@ -4,6 +4,7 @@ import { SwitchVerticalIcon, ChevronUpIcon, ChevronDownIcon, TrashIcon } from "@
 import { Tooltip } from "antd";
 import { CopyOutlined } from "@ant-design/icons";
 import { Agent } from "./types";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   ColumnDef,
   flexRender,
@@ -32,6 +33,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
   isAdmin,
   onAgentClick,
 }) => {
+  const { t } = useI18n();
   const [sorting, setSorting] = useState<SortingState>([{ id: "created_at", desc: true }]);
 
   const formatDate = (dateString?: string) => {
@@ -46,7 +48,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
 
   const columns: ColumnDef<Agent>[] = [
     {
-      header: "Agent Name",
+      header: t("Agent Name"),
       accessorKey: "agent_name",
       cell: ({ row }) => {
         const agent = row.original;
@@ -63,7 +65,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
                 {name}
                 </Button>
               </Tooltip>
-            <Tooltip title="Copy Agent ID">
+            <Tooltip title={t("Copy Agent ID")}>
               <CopyOutlined
                 onClick={(e) => {
                   e.stopPropagation();
@@ -77,10 +79,10 @@ const AgentTable: React.FC<AgentTableProps> = ({
       },
     },
     {
-      header: "Description",
+      header: t("Description"),
       accessorKey: "agent_card_params.description",
       cell: ({ row }) => {
-        const description = row.original.agent_card_params?.description || "No description";
+        const description = row.original.agent_card_params?.description || t("No description");
         return (
           <span className="text-xs text-gray-600 block max-w-[300px] truncate">
             {description}
@@ -89,7 +91,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
       },
     },
     {
-      header: "Created At",
+      header: t("Created At"),
       accessorKey: "created_at",
       cell: ({ row }) => {
         const agent = row.original;
@@ -103,7 +105,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
     ...(isAdmin
       ? [
           {
-            header: "Actions",
+            header: t("Actions"),
             id: "actions",
             enableSorting: false,
             cell: ({ row }: any) => {
@@ -111,7 +113,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
               
               return (
                 <div className="flex items-center gap-1">
-                  <Tooltip title="Delete agent">
+                  <Tooltip title={t("Delete agent")}>
                     <Button
                       size="xs"
                       variant="light"
@@ -182,7 +184,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-8 text-center">
                   <div className="text-center text-gray-500">
-                    <p>Loading...</p>
+                    <p>{t("Loading...")}</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -200,7 +202,7 @@ const AgentTable: React.FC<AgentTableProps> = ({
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-8 text-center">
                   <div className="text-center text-gray-500">
-                    <p>No agents found. Create one to get started.</p>
+                    <p>{t("No agents found. Create one to get started.")}</p>
                 </div>
               </TableCell>
               </TableRow>

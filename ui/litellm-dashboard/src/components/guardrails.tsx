@@ -14,6 +14,7 @@ import { getGuardrailLogoAndName } from "./guardrails/guardrail_info_helpers";
 import { CustomCodeModal } from "./guardrails/custom_code";
 import GuardrailGarden from "./guardrails/guardrail_garden";
 import { TeamGuardrailsTab } from "./guardrails/TeamGuardrailsTab";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface GuardrailsPanelProps {
   accessToken: string | null;
@@ -39,6 +40,7 @@ interface GuardrailsResponse {
 }
 
 const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole }) => {
+  const { t } = useI18n();
   const [guardrailsList, setGuardrailsList] = useState<Guardrail[]>([]);
   const [isAddModalVisible, setIsAddModalVisible] = useState(false);
   const [isCustomCodeModalVisible, setIsCustomCodeModalVisible] = useState(false);
@@ -139,7 +141,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
             ? [
                 {
                   key: "garden",
-                  label: "Guardrail Garden",
+                  label: t("Guardrail Garden"),
                   children: (
                     <GuardrailGarden
                       accessToken={accessToken}
@@ -149,7 +151,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
                 },
                 {
                   key: "guardrails",
-                  label: "Guardrails",
+                  label: t("Guardrails"),
                   children: (
                     <>
                       <div className="flex justify-between items-center mb-4">
@@ -159,13 +161,13 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
                               {
                                 key: "provider",
                                 icon: <PlusOutlined />,
-                                label: "Add Provider Guardrail",
+                                label: t("Add Provider Guardrail"),
                                 onClick: handleAddGuardrail,
                               },
                               {
                                 key: "custom_code",
                                 icon: <CodeOutlined />,
-                                label: "Create Custom Code Guardrail",
+                                label: t("Create Custom Code Guardrail"),
                                 onClick: handleAddCustomCodeGuardrail,
                               },
                             ],
@@ -174,7 +176,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
                           disabled={!accessToken}
                         >
                           <Button disabled={!accessToken}>
-                            + Add New Guardrail <DownOutlined className="ml-2" />
+                            + {t("Add New Guardrail")} <DownOutlined className="ml-2" />
                           </Button>
                         </Dropdown>
                       </div>
@@ -214,17 +216,17 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
 
                       <DeleteResourceModal
                         isOpen={isDeleteModalOpen}
-                        title="Delete Guardrail"
-                        message={`Are you sure you want to delete guardrail: ${guardrailToDelete?.guardrail_name}? This action cannot be undone.`}
-                        resourceInformationTitle="Guardrail Information"
+                        title={t("Delete Guardrail")}
+                        message={`${t("Are you sure you want to delete guardrail:")} ${guardrailToDelete?.guardrail_name}? ${t("This action cannot be undone.")}`}
+                        resourceInformationTitle={t("Guardrail Information")}
                         resourceInformation={[
-                          { label: "Name", value: guardrailToDelete?.guardrail_name },
-                          { label: "ID", value: guardrailToDelete?.guardrail_id, code: true },
-                          { label: "Provider", value: providerDisplayName },
-                          { label: "Mode", value: guardrailToDelete?.litellm_params.mode },
+                          { label: t("Name"), value: guardrailToDelete?.guardrail_name },
+                          { label: t("ID"), value: guardrailToDelete?.guardrail_id, code: true },
+                          { label: t("Provider"), value: providerDisplayName },
+                          { label: t("Mode"), value: guardrailToDelete?.litellm_params.mode },
                           {
-                            label: "Default On",
-                            value: guardrailToDelete?.litellm_params.default_on ? "Yes" : "No",
+                            label: t("Default On"),
+                            value: guardrailToDelete?.litellm_params.default_on ? t("Yes") : t("No"),
                           },
                         ]}
                         onCancel={handleDeleteCancel}
@@ -236,7 +238,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
                 },
                 {
                   key: "playground",
-                  label: "Test Playground",
+                  label: t("Test Playground"),
                   disabled: !accessToken,
                   children: (
                     <GuardrailTestPlayground
@@ -251,7 +253,7 @@ const GuardrailsPanel: React.FC<GuardrailsPanelProps> = ({ accessToken, userRole
             : []),
           {
             key: "submitted",
-            label: "Submitted Guardrails",
+            label: t("Submitted Guardrails"),
             children: <TeamGuardrailsTab accessToken={accessToken} />,
           },
         ]}

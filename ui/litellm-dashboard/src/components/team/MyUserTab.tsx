@@ -4,6 +4,7 @@ import { InfoCircleOutlined } from "@ant-design/icons";
 import { Card, Col, Row, Space, Tag, Tooltip, Typography } from "antd";
 import React from "react";
 import { useMyTeamMember } from "./useMyTeamMember";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface MyUserTabProps {
   teamId: string;
@@ -29,12 +30,13 @@ const formatRateLimit = (value: number | null | undefined): string => {
 };
 
 export default function MyUserTab({ teamId }: MyUserTabProps) {
+  const { t } = useI18n();
   const { data, isLoading, error } = useMyTeamMember(teamId);
 
   if (isLoading) {
     return (
       <Card>
-        <Typography.Text type="secondary">Loading your membership info…</Typography.Text>
+        <Typography.Text type="secondary">{t("Loading your membership info…")}</Typography.Text>
       </Card>
     );
   }
@@ -45,7 +47,7 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
         <Typography.Text type="danger">
           {error instanceof Error
             ? error.message
-            : "Failed to load your membership info for this team."}
+            : t("Failed to load your membership info for this team.")}
         </Typography.Text>
       </Card>
     );
@@ -55,7 +57,7 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
     return (
       <Card>
         <Typography.Text type="secondary">
-          No membership info available for the current user in this team.
+          {t("No membership info available for the current user in this team.")}
         </Typography.Text>
       </Card>
     );
@@ -75,7 +77,7 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
       <Card>
         <Row gutter={[24, 16]}>
           <Col xs={24} sm={12} md={8}>
-            <Typography.Text type="secondary">User</Typography.Text>
+            <Typography.Text type="secondary">{t("User")}</Typography.Text>
             <div style={{ marginTop: 4 }}>
               <Typography.Text strong>{data.user_email || data.user_id}</Typography.Text>
             </div>
@@ -84,7 +86,7 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
             </Typography.Text>
           </Col>
           <Col xs={24} sm={12} md={8}>
-            <Typography.Text type="secondary">Team Role</Typography.Text>
+            <Typography.Text type="secondary">{t("Team Role")}</Typography.Text>
             <div style={{ marginTop: 4 }}>
               <Tag color={data.role === "admin" ? "blue" : "default"}>
                 {data.role || "user"}
@@ -98,20 +100,20 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
         <Col xs={24} md={12}>
           <Card>
             {labelWithTooltip(
-              "Current Cycle Spend (USD)",
-              "Spend for the current budget cycle. Resets to $0 when the budget window rolls over.",
+              t("Current Cycle Spend (USD)"),
+              t("Spend for the current budget cycle. Resets to $0 when the budget window rolls over."),
             )}
             <div style={{ marginTop: 8 }}>
               <Typography.Title level={3} style={{ margin: 0 }}>
                 ${formatNumber(spend, 4)}
               </Typography.Title>
               <Typography.Text type="secondary">
-                of {maxBudget === null ? "Unlimited" : `$${formatNumber(maxBudget, 4)}`}
+                {t("of")} {maxBudget === null ? t("Unlimited") : `$${formatNumber(maxBudget, 4)}`}
               </Typography.Text>
             </div>
             {budgetReset && (
               <div style={{ marginTop: 4 }}>
-                <Typography.Text type="secondary">Resets {budgetReset}</Typography.Text>
+                <Typography.Text type="secondary">{t("Resets")} {budgetReset}</Typography.Text>
               </div>
             )}
           </Card>
@@ -120,13 +122,13 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
         <Col xs={24} md={12}>
           <Card>
             {labelWithTooltip(
-              "Rate Limits",
-              "Your per-member rate limits within this team.",
+              t("Rate Limits"),
+              t("Your per-member rate limits within this team."),
             )}
             <div style={{ marginTop: 8 }}>
-              <Typography.Text>TPM: {formatRateLimit(tpmLimit)}</Typography.Text>
+              <Typography.Text>TPM: {tpmLimit === null || tpmLimit === undefined ? t("Unlimited") : formatRateLimit(tpmLimit)}</Typography.Text>
               <br />
-              <Typography.Text>RPM: {formatRateLimit(rpmLimit)}</Typography.Text>
+              <Typography.Text>RPM: {rpmLimit === null || rpmLimit === undefined ? t("Unlimited") : formatRateLimit(rpmLimit)}</Typography.Text>
             </div>
           </Card>
         </Col>
@@ -134,8 +136,8 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
         <Col xs={24} md={12}>
           <Card>
             {labelWithTooltip(
-              "Total Spend (USD)",
-              "Cumulative spend across all budget cycles within this team.",
+              t("Total Spend (USD)"),
+              t("Cumulative spend across all budget cycles within this team."),
             )}
             <div style={{ marginTop: 8 }}>
               <Typography.Title level={4} style={{ margin: 0 }}>
@@ -148,8 +150,8 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
         <Col xs={24} md={12}>
           <Card>
             {labelWithTooltip(
-              "Model Scope",
-              "Models you can access within this team.",
+              t("Model Scope"),
+              t("Models you can access within this team."),
             )}
             <div style={{ marginTop: 8 }}>
               {allowedModels && allowedModels.length > 0 ? (
@@ -159,7 +161,7 @@ export default function MyUserTab({ teamId }: MyUserTabProps) {
                   ))}
                 </Space>
               ) : (
-                <Typography.Text>All Team Models</Typography.Text>
+                <Typography.Text>{t("All Team Models")}</Typography.Text>
               )}
             </div>
           </Card>

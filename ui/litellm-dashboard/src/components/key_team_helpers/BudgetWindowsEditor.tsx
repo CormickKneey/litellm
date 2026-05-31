@@ -1,5 +1,6 @@
 import { Button, InputNumber, Select } from "antd";
 import React from "react";
+import { useI18n } from "@/i18n/I18nContext";
 
 export interface BudgetWindowEntry {
   budget_duration: string;
@@ -19,6 +20,7 @@ interface BudgetWindowsEditorProps {
 }
 
 export function BudgetWindowsEditor({ value, onChange }: BudgetWindowsEditorProps) {
+  const { t } = useI18n();
   const addWindow = () => {
     onChange([...value, { budget_duration: "24h", max_budget: null }]);
   };
@@ -43,7 +45,7 @@ export function BudgetWindowsEditor({ value, onChange }: BudgetWindowsEditorProp
                 value={window.budget_duration}
                 onChange={(v) => updateWindow(idx, "budget_duration", v)}
                 style={{ width: 130 }}
-                options={BUDGET_WINDOW_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
+                options={BUDGET_WINDOW_OPTIONS.map((o) => ({ value: o.value, label: t(o.label) }))}
               />
               <InputNumber
                 step={0.01}
@@ -51,7 +53,7 @@ export function BudgetWindowsEditor({ value, onChange }: BudgetWindowsEditorProp
                 precision={2}
                 value={window.max_budget ?? undefined}
                 onChange={(v) => updateWindow(idx, "max_budget", v ?? null)}
-                placeholder="Max spend ($)"
+                placeholder={t("Max spend ($)")}
                 style={{ width: 160 }}
                 prefix="$"
               />
@@ -67,7 +69,7 @@ export function BudgetWindowsEditor({ value, onChange }: BudgetWindowsEditorProp
             </div>
             {hint && (
               <div style={{ fontSize: 11, color: "#888", marginTop: 3, marginLeft: 2 }}>
-                ↻ {hint}
+                ↻ {t(hint)}
               </div>
             )}
           </div>
@@ -77,7 +79,7 @@ export function BudgetWindowsEditor({ value, onChange }: BudgetWindowsEditorProp
         size="small"
         onClick={(e) => { e.preventDefault(); addWindow(); }}
       >
-        + Add Budget Window
+        + {t("Add Budget Window")}
       </Button>
     </div>
   );

@@ -3,6 +3,7 @@
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { NumberInput, TextInput } from "@tremor/react";
 import { Select } from "antd";
+import { useI18n } from "@/i18n/I18nContext";
 import React, { useEffect, useState } from "react";
 import { fetchAvailableModels, ModelGroup } from "../playground/llm_calls/fetch_models";
 import NumericalInput from "../shared/numerical_input";
@@ -13,6 +14,7 @@ interface CacheFieldRendererProps {
 }
 
 const CacheFieldRenderer: React.FC<CacheFieldRendererProps> = ({ field, currentValue }) => {
+  const { t } = useI18n();
   const [modelInfo, setModelInfo] = useState<ModelGroup[]>([]);
   const [selectedModel, setSelectedModel] = useState<string>(currentValue || "");
   const { accessToken } = useAuthorized();
@@ -99,7 +101,7 @@ const CacheFieldRenderer: React.FC<CacheFieldRendererProps> = ({ field, currentV
           value={selectedModel}
           onChange={setSelectedModel}
           showSearch={true}
-          placeholder="Search and select a model..."
+          placeholder={t("Search and select a model...")}
           options={embeddingModels}
           style={{ width: "100%" }}
           className="rounded-md"

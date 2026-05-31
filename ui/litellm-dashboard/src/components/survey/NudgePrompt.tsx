@@ -3,6 +3,7 @@ import { X, LucideIcon, Check } from "lucide-react";
 import { Button } from "antd";
 import { useDisableShowPrompts } from "@/app/(dashboard)/hooks/useDisableShowPrompts";
 import { setLocalStorageItem, emitLocalStorageChange } from "@/utils/localStorageUtils";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface NudgePromptProps {
   onOpen: () => void;
@@ -30,6 +31,7 @@ export function NudgePrompt({
   accentColor,
   buttonStyle,
 }: NudgePromptProps) {
+  const { t } = useI18n();
   const disableShowPrompts = useDisableShowPrompts();
   const [progress, setProgress] = useState(100);
   const [showConfirmation, setShowConfirmation] = useState(false);
@@ -86,7 +88,7 @@ export function NudgePrompt({
             </div>
             <div className="flex-1">
               <p className="text-sm text-gray-700 font-medium">
-                Got it, we will not ask again. Reactivate this at any time in the User Menu.
+                {t("Got it, we will not ask again. Reactivate this at any time in the User Menu.")}
               </p>
             </div>
           </div>
@@ -138,7 +140,7 @@ export function NudgePrompt({
             onClick={handleDontAskAgain}
             className="text-xs"
           >
-            Don&apos;t ask me again
+            {t("Don't ask me again")}
           </Button>
         </div>
       </div>

@@ -8,6 +8,7 @@ import ComplianceUI from "@/components/playground/complianceUI/ComplianceUI";
 import { TabGroup, TabList, Tab, TabPanels, TabPanel } from "@tremor/react";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { fetchProxySettings } from "@/utils/proxyUtils";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface ProxySettings {
   PROXY_BASE_URL?: string;
@@ -15,6 +16,7 @@ interface ProxySettings {
 }
 
 export default function PlaygroundPage() {
+  const { t } = useI18n();
   const { accessToken, userRole, userId, disabledPersonalKeyCreation, token } = useAuthorized();
   const [proxySettings, setProxySettings] = useState<ProxySettings | undefined>(undefined);
 
@@ -38,10 +40,10 @@ export default function PlaygroundPage() {
     <div className="h-full w-full flex flex-col">
     <TabGroup className="w-full" style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
       <TabList className="mb-0">
-        <Tab>Chat</Tab>
-        <Tab>Compare</Tab>
-        <Tab>Compliance</Tab>
-        <Tab>Agent Builder (Experimental)</Tab>
+        <Tab>{t("Chat")}</Tab>
+        <Tab>{t("Compare")}</Tab>
+        <Tab>{t("Compliance")}</Tab>
+        <Tab>{t("Agent Builder (Experimental)")}</Tab>
       </TabList>
       <TabPanels className="h-full">
         <TabPanel className="h-full">

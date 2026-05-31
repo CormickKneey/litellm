@@ -4,6 +4,7 @@ import { Table, Tag, Input, Select, Button, Pagination, Spin } from "antd";
 import { ReloadOutlined, LoadingOutlined } from "@ant-design/icons";
 import type { ColumnsType } from "antd/es/table";
 import moment from "moment";
+import { useI18n } from "@/i18n/I18nContext";
 import { uiAuditLogsCall } from "../networking";
 import { AuditLogEntry } from "./columns";
 import { AuditLogDrawer } from "./AuditLogDrawer/AuditLogDrawer";
@@ -48,6 +49,7 @@ export default function AuditLogs({
   isActive,
   premiumUser,
 }: AuditLogsProps) {
+  const { t } = useI18n();
   const [page, setPage] = useState(1);
 
   // Filter state
@@ -107,7 +109,7 @@ export default function AuditLogs({
 
   const columns: ColumnsType<AuditLogEntry> = [
     {
-      title: "Timestamp",
+      title: t("Timestamp"),
       dataIndex: "updated_at",
       key: "updated_at",
       width: 200,
@@ -118,7 +120,7 @@ export default function AuditLogs({
       ),
     },
     {
-      title: "Action",
+      title: t("Action"),
       dataIndex: "action",
       key: "action",
       width: 100,
@@ -129,14 +131,14 @@ export default function AuditLogs({
       ),
     },
     {
-      title: "Table",
+      title: t("Table"),
       dataIndex: "table_name",
       key: "table_name",
       width: 130,
       render: (val: string) => TABLE_NAME_DISPLAY[val] ?? val,
     },
     {
-      title: "Object ID",
+      title: t("Object ID"),
       dataIndex: "object_id",
       key: "object_id",
       render: (val: string) => (
@@ -144,14 +146,14 @@ export default function AuditLogs({
       ),
     },
     {
-      title: "Changed By",
+      title: t("Changed By"),
       dataIndex: "changed_by",
       key: "changed_by",
       width: 200,
       render: (val: string) => <DefaultProxyAdminTag userId={val} />,
     },
     {
-      title: "API Key (Hash)",
+      title: t("API Key (Hash)"),
       dataIndex: "changed_by_api_key",
       key: "changed_by_api_key",
       width: 140,
@@ -167,16 +169,16 @@ export default function AuditLogs({
   if (!premiumUser) {
     return (
       <div style={{ textAlign: "center", marginTop: "20px" }}>
-        <h1 style={{ display: "block", marginBottom: "10px" }}>✨ Enterprise Feature.</h1>
+        <h1 style={{ display: "block", marginBottom: "10px" }}>✨ {t("Enterprise Feature.")}</h1>
         <p style={{ display: "block", marginBottom: "10px" }}>
-          This is a LiteLLM Enterprise feature, and requires a valid key to use.
+          {t("This is a LiteLLM Enterprise feature, and requires a valid key to use.")}
         </p>
         <p style={{ display: "block", marginBottom: "20px", fontStyle: "italic" }}>
-          Here&apos;s a preview of what Audit Logs offer:
+          {t("Here's a preview of what Audit Logs offer:")}
         </p>
         <img
           src={auditLogsPreviewImg}
-          alt="Audit Logs Preview"
+          alt={t("Audit Logs Preview")}
           style={{
             maxWidth: "100%",
             maxHeight: "700px",
@@ -201,61 +203,61 @@ export default function AuditLogs({
         {/* Header */}
         <div className="border-b px-6 py-4">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-xl font-semibold">Audit Logs</h1>
+            <h1 className="text-xl font-semibold">{t("Audit Logs")}</h1>
           </div>
 
           {/* Filters + pagination on same row */}
           <div className="flex flex-wrap items-center gap-3">
             <Search
-              placeholder="Object ID"
+              placeholder={t("Object ID")}
               allowClear
               style={{ width: 200 }}
               onSearch={(val) => { setObjectId(val); resetPage(); }}
               onChange={(e) => { if (!e.target.value) { setObjectId(""); resetPage(); } }}
             />
             <Search
-              placeholder="Changed By"
+              placeholder={t("Changed By")}
               allowClear
               style={{ width: 180 }}
               onSearch={(val) => { setChangedBy(val); resetPage(); }}
               onChange={(e) => { if (!e.target.value) { setChangedBy(""); resetPage(); } }}
             />
             <Search
-              placeholder="Team ID"
+              placeholder={t("Team ID")}
               allowClear
               style={{ width: 180 }}
               onSearch={(val) => { setTeamId(val); resetPage(); }}
               onChange={(e) => { if (!e.target.value) { setTeamId(""); resetPage(); } }}
             />
             <Search
-              placeholder="Key Hash"
+              placeholder={t("Key Hash")}
               allowClear
               style={{ width: 180 }}
               onSearch={(val) => { setKeyHash(val); resetPage(); }}
               onChange={(e) => { if (!e.target.value) { setKeyHash(""); resetPage(); } }}
             />
             <Select
-              placeholder="All Actions"
+              placeholder={t("All Actions")}
               allowClear
               style={{ width: 140 }}
               options={[
-                { label: "Created", value: "created" },
-                { label: "Updated", value: "updated" },
-                { label: "Deleted", value: "deleted" },
-                { label: "Rotated", value: "rotated" },
+                { label: t("Created"), value: "created" },
+                { label: t("Updated"), value: "updated" },
+                { label: t("Deleted"), value: "deleted" },
+                { label: t("Rotated"), value: "rotated" },
               ]}
               onChange={(val) => { setAction(val); resetPage(); }}
             />
             <Select
-              placeholder="All Tables"
+              placeholder={t("All Tables")}
               allowClear
               style={{ width: 150 }}
               options={[
-                { label: "Keys", value: "LiteLLM_VerificationToken" },
-                { label: "Teams", value: "LiteLLM_TeamTable" },
-                { label: "Users", value: "LiteLLM_UserTable" },
-                { label: "Organizations", value: "LiteLLM_OrganizationTable" },
-                { label: "Models", value: "LiteLLM_ProxyModelTable" },
+                { label: t("Keys"), value: "LiteLLM_VerificationToken" },
+                { label: t("Teams"), value: "LiteLLM_TeamTable" },
+                { label: t("Users"), value: "LiteLLM_UserTable" },
+                { label: t("Organizations"), value: "LiteLLM_OrganizationTable" },
+                { label: t("Models"), value: "LiteLLM_ProxyModelTable" },
               ]}
               onChange={(val) => { setTableName(val); resetPage(); }}
             />
@@ -271,7 +273,7 @@ export default function AuditLogs({
                 current={page}
                 pageSize={PAGE_SIZE}
                 total={total}
-                showTotal={(t) => `${t} total`}
+                showTotal={(count) => `${count} ${t("total")}`}
                 showSizeChanger={false}
                 size="small"
                 onChange={(p) => setPage(p)}

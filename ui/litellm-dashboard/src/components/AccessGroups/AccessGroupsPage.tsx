@@ -45,6 +45,7 @@ import { AccessGroupCreateModal } from "./AccessGroupsModal/AccessGroupCreateMod
 import { AccessGroup } from "./types";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { isProxyAdminRole } from "@/utils/roles";
+import { useI18n } from "@/i18n/I18nContext";
 
 declare module "@tanstack/react-table" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -131,6 +132,7 @@ function buildAntdColumns(
 }
 
 export function AccessGroupsPage() {
+  const { t } = useI18n();
   const { token } = theme.useToken();
   const { userRole } = useAuthorized();
   // Admin Viewer follows the read-parity rule: see access groups, no writes.
@@ -194,13 +196,13 @@ export function AccessGroupsPage() {
       {
         id: "name",
         accessorKey: "name",
-        header: () => <span>Name</span>,
+        header: () => <span>{t("Name")}</span>,
         enableSorting: true,
         cell: ({ getValue }) => getValue() as string,
       },
       {
         id: "resources",
-        header: () => <span>Resources</span>,
+        header: () => <span>{t("Resources")}</span>,
         enableSorting: false,
         cell: ({ row }) => {
           const record = row.original;
@@ -209,7 +211,7 @@ export function AccessGroupsPage() {
           const agentIds = record.agentIds ?? [];
           return (
             <Flex gap={12} align="center">
-              <Tooltip title={`${modelIds?.length} Models`}>
+              <Tooltip title={`${modelIds?.length} ${t("Models")}`}>
                 <Tag color="blue" style={{ fontSize: 14, padding: "2px 8px", margin: 0 }}>
                   <Flex align="center" gap={6}>
                     <LayersIcon size={14} />
@@ -217,7 +219,7 @@ export function AccessGroupsPage() {
                   </Flex>
                 </Tag>
               </Tooltip>
-              <Tooltip title={`${mcpServerIds?.length} MCP Servers`}>
+              <Tooltip title={`${mcpServerIds?.length} ${t("MCP Servers")}`}>
                 <Tag color="cyan" style={{ fontSize: 14, padding: "2px 8px", margin: 0 }}>
                   <Flex align="center" gap={6}>
                     <ServerIcon size={14} />
@@ -225,7 +227,7 @@ export function AccessGroupsPage() {
                   </Flex>
                 </Tag>
               </Tooltip>
-              <Tooltip title={`${agentIds?.length} Agents`}>
+              <Tooltip title={`${agentIds?.length} ${t("Agents")}`}>
                 <Tag color="purple" style={{ fontSize: 14, padding: "2px 8px", margin: 0 }}>
                   <Flex align="center" gap={6}>
                     <BotIcon size={14} />
@@ -240,7 +242,7 @@ export function AccessGroupsPage() {
       {
         id: "createdAt",
         accessorKey: "createdAt",
-        header: () => <span>Created</span>,
+        header: () => <span>{t("Created")}</span>,
         enableSorting: true,
         sortingFn: "datetime",
         cell: ({ getValue }) =>
@@ -250,7 +252,7 @@ export function AccessGroupsPage() {
       {
         id: "updatedAt",
         accessorKey: "updatedAt",
-        header: () => <span>Updated</span>,
+        header: () => <span>{t("Updated")}</span>,
         enableSorting: false,
         cell: ({ getValue }) =>
           new Date(getValue() as string).toLocaleDateString(),
@@ -260,13 +262,13 @@ export function AccessGroupsPage() {
         ? [
             {
               id: "actions",
-              header: () => <span>Actions</span>,
+              header: () => <span>{t("Actions")}</span>,
               enableSorting: false,
               cell: ({ row }: { row: Row<AccessGroup> }) => (
                 <Space>
                   <TableIconActionButton
                     variant="Delete"
-                    tooltipText="Delete access group"
+                    tooltipText={t("Delete access group")}
                     onClick={() => setGroupToDelete(row.original)}
                   />
                 </Space>
@@ -277,7 +279,7 @@ export function AccessGroupsPage() {
     ],
     // setSelectedGroup is stable (useState setter)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [canModify],
+    [canModify, t],
   );
 
   // ---------- TanStack table instance ----------
@@ -332,10 +334,10 @@ export function AccessGroupsPage() {
       >
         <Space direction="vertical" size={0}>
           <Title level={2} style={{ margin: 0 }}>
-            Access Groups
+            {t("Access Groups")}
           </Title>
           <Text type="secondary">
-            Manage resource permissions for your organization
+            {t("Manage resource permissions for your organization")}
           </Text>
         </Space>
         {canModify && (
@@ -344,7 +346,7 @@ export function AccessGroupsPage() {
             icon={<PlusOutlined />}
             onClick={() => setIsCreateModalVisible(true)}
           >
-            Create Access Group
+            {t("Create Access Group")}
           </Button>
         )}
       </Flex>
@@ -359,7 +361,7 @@ export function AccessGroupsPage() {
         >
           <Input
             prefix={<SearchIcon size={16} />}
-            placeholder="Search groups by name, ID, or description..."
+            placeholder={t("Search groups by name, ID, or description...")}
             style={{ maxWidth: 400 }}
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
@@ -371,7 +373,7 @@ export function AccessGroupsPage() {
             pageSize={pageSize}
             onChange={(page) => setCurrentPage(page)}
             size="small"
-            showTotal={(total) => `${total} groups`}
+            showTotal={(total) => `${total} ${t("groups")}`}
             showSizeChanger={false}
           />
         </Flex>
@@ -391,13 +393,13 @@ export function AccessGroupsPage() {
 
       <DeleteResourceModal
         isOpen={!!groupToDelete}
-        title="Delete Access Group"
-        message="Are you sure you want to delete this access group? This action cannot be undone."
-        resourceInformationTitle="Access Group Information"
+        title={t("Delete Access Group")}
+        message={t("Are you sure you want to delete this access group? This action cannot be undone.")}
+        resourceInformationTitle={t("Access Group Information")}
         resourceInformation={[
-          { label: "ID", value: groupToDelete?.id, code: true },
-          { label: "Name", value: groupToDelete?.name },
-          { label: "Description", value: groupToDelete?.description || "—" },
+          { label: t("ID"), value: groupToDelete?.id, code: true },
+          { label: t("Name"), value: groupToDelete?.name },
+          { label: t("Description"), value: groupToDelete?.description || "—" },
         ]}
         onCancel={() => setGroupToDelete(null)}
         onOk={() => {

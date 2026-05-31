@@ -3,6 +3,7 @@ import { LoadingOutlined } from "@ant-design/icons";
 import { useDebouncedState } from "@tanstack/react-pacer/debouncer";
 import { Select, Space, Typography } from "antd";
 import { useMemo, useState, type UIEvent } from "react";
+import { useI18n } from "@/i18n/I18nContext";
 
 const { Text } = Typography;
 
@@ -28,6 +29,7 @@ export const PaginatedModelSelect = ({
   allowClear = true,
   disabled = false,
 }: PaginatedModelSelectProps) => {
+  const { t } = useI18n();
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useDebouncedState("", {
     wait: DEBOUNCE_MS,
@@ -76,15 +78,15 @@ export const PaginatedModelSelect = ({
         {modelName ? (
           <Space direction="vertical">
             <Space direction="horizontal">
-              <Text strong>Model name:</Text>
+              <Text strong>{t("Model name:")}</Text>
               <Text ellipsis>{modelName}</Text>
             </Space>
             <Text ellipsis type="secondary" >
-              Model ID: {modelId}
+              {t("Model ID:")} {modelId}
             </Text>
           </Space>
         ) : (
-          <Text ellipsis type="secondary">Model ID: {modelId}</Text>
+          <Text ellipsis type="secondary">{t("Model ID:")} {modelId}</Text>
         )}
       </>
     );
@@ -115,7 +117,7 @@ export const PaginatedModelSelect = ({
     <Select
       value={value || undefined}
       onChange={handleChange}
-      placeholder={placeholder}
+      placeholder={t(placeholder)}
       style={{ width: "100%", ...style }}
       allowClear={allowClear}
       disabled={disabled}
@@ -125,7 +127,7 @@ export const PaginatedModelSelect = ({
       searchValue={searchInput}
       onPopupScroll={handlePopupScroll}
       loading={isLoading}
-      notFoundContent={isLoading ? <LoadingOutlined spin /> : "No models found"}
+      notFoundContent={isLoading ? <LoadingOutlined spin /> : t("No models found")}
       options={options}
       optionRender={optionRender}
       popupRender={(menu) => (

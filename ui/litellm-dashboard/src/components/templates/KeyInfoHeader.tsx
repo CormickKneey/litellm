@@ -15,6 +15,7 @@ import {
 } from "@ant-design/icons";
 import LabeledField from "../common_components/LabeledField";
 import DefaultProxyAdminTag from "../common_components/DefaultProxyAdminTag";
+import { useI18n } from "@/i18n/I18nContext";
 
 const { Title, Text } = Typography;
 
@@ -53,11 +54,12 @@ function UserField({
   userEmail: string;
   userId: string;
 }) {
+  const { t } = useI18n();
   const labelEl = (
     <Space size={4}>
       <Text type="secondary"><UserOutlined /></Text>
       <Text type="secondary" style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-        User
+        {t("User")}
       </Text>
     </Space>
   );
@@ -83,7 +85,7 @@ function UserField({
         { label: "User ID", value: userId || null },
       ].map(({ label, value }) => (
         <div key={label} className="flex flex-col min-w-0">
-          <span className="text-gray-400">{label}</span>
+          <span className="text-gray-400">{t(label)}</span>
           {value ? (
             <Typography.Text
               className="font-mono text-xs"
@@ -144,29 +146,30 @@ export function KeyInfoHeader({
   regenerateDisabled = false,
   regenerateTooltip,
 }: KeyInfoHeaderProps) {
+  const { t } = useI18n();
   return (
     <div>
       {onCreateNew && (
         <div style={{ marginBottom: 16 }}>
           <Button type="primary" icon={<PlusOutlined />} onClick={onCreateNew}>
-            Create New Key
+            {t("Create New Key")}
           </Button>
         </div>
       )}
 
       <div style={{ marginBottom: 16 }}>
         <Button type="text" icon={<ArrowLeftOutlined />} onClick={onBack}>
-          {backButtonText}
+          {t(backButtonText)}
         </Button>
       </div>
 
       <Flex justify="space-between" align="start" style={{ marginBottom: 20 }}>
         <div>
-          <Title level={3} copyable={{ tooltips: ["Copy Key Alias", "Copied!"] }} style={{ margin: 0 }}>
+          <Title level={3} copyable={{ tooltips: [t("Copy Key Alias"), t("Copied!")] }} style={{ margin: 0 }}>
             {data.keyName}
           </Title>
-          <Text type="secondary" copyable={{ text: data.keyId, tooltips: ["Copy Key ID", "Copied!"] }}>
-            Key ID: {data.keyId}
+          <Text type="secondary" copyable={{ text: data.keyId, tooltips: [t("Copy Key ID"), t("Copied!")] }}>
+            {t("Key ID:")} {data.keyId}
           </Text>
         </div>
         {canModifyKey && (
@@ -174,17 +177,17 @@ export function KeyInfoHeader({
             <Tooltip title={regenerateTooltip || ""}>
               <span>
                 <Button icon={<SyncOutlined />} onClick={onRegenerate} disabled={regenerateDisabled}>
-                  Regenerate Key
+                  {t("Regenerate Key")}
                 </Button>
               </span>
             </Tooltip>
             {onResetSpend && (
               <Button danger icon={<TransactionOutlined />} onClick={onResetSpend}>
-                Reset Spend
+                {t("Reset Spend")}
               </Button>
             )}
             <Button danger icon={<DeleteOutlined />} onClick={onDelete}>
-              Delete Key
+              {t("Delete Key")}
             </Button>
           </Space>
         )}
@@ -193,15 +196,15 @@ export function KeyInfoHeader({
       <Flex align="stretch" gap={40} style={{ marginBottom: 40 }}>
         <Space direction="vertical" size={16}>
           <UserField userAlias={data.userAlias} userEmail={data.userEmail} userId={data.userId} />
-          <LabeledField label="Expires" value={data.expires} icon={<FieldTimeOutlined />} />
+          <LabeledField label={t("Expires")} value={data.expires} icon={<FieldTimeOutlined />} />
         </Space>
 
         <Divider type="vertical" style={{ height: "auto" }} />
 
         <Space direction="vertical" size={16}>
-          <LabeledField label="Created At" value={data.createdAt} icon={<CalendarOutlined />} />
+          <LabeledField label={t("Created At")} value={data.createdAt} icon={<CalendarOutlined />} />
           <LabeledField
-            label="Created By"
+            label={t("Created By")}
             value={data.createdBy}
             icon={<SafetyCertificateOutlined />}
             truncate
@@ -213,8 +216,8 @@ export function KeyInfoHeader({
         <Divider type="vertical" style={{ height: "auto" }} />
 
         <Space direction="vertical" size={16}>
-          <LabeledField label="Last Updated" value={data.lastUpdated} icon={<ClockCircleOutlined />} />
-          <LabeledField label="Last Active" value={data.lastActive} icon={<ThunderboltOutlined />} />
+          <LabeledField label={t("Last Updated")} value={data.lastUpdated} icon={<ClockCircleOutlined />} />
+          <LabeledField label={t("Last Active")} value={data.lastActive} icon={<ThunderboltOutlined />} />
         </Space>
       </Flex>
     </div>

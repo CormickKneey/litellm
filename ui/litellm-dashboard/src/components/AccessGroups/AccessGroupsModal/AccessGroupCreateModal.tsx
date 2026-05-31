@@ -1,6 +1,7 @@
 import React from "react";
 import { Modal, Form } from "antd";
 import MessageManager from "@/components/molecules/message_manager";
+import { useI18n } from "@/i18n/I18nContext";
 import {
   AccessGroupBaseForm,
   AccessGroupFormValues,
@@ -21,6 +22,7 @@ export function AccessGroupCreateModal({
   onCancel,
   onSuccess,
 }: AccessGroupCreateModalProps) {
+  const { t } = useI18n();
   const [form] = Form.useForm<AccessGroupFormValues>();
   const createMutation = useCreateAccessGroup();
 
@@ -38,7 +40,7 @@ export function AccessGroupCreateModal({
 
         createMutation.mutate(params, {
           onSuccess: () => {
-            MessageManager.success("Access group created successfully");
+            MessageManager.success(t("Access group created successfully"));
             form.resetFields();
             onSuccess?.();
             onCancel();
@@ -52,13 +54,13 @@ export function AccessGroupCreateModal({
 
   return (
     <Modal
-      title="Create Access Group"
+      title={t("Create Access Group")}
       open={visible}
       onOk={handleOk}
       onCancel={onCancel}
       width={700}
-      okText="Create Group"
-      cancelText="Cancel"
+      okText={t("Create Group")}
+      cancelText={t("Cancel")}
       confirmLoading={createMutation.isPending}
       destroyOnClose
     >

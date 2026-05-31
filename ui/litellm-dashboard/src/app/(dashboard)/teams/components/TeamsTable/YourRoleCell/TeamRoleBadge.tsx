@@ -8,7 +8,7 @@ const ADMIN_BADGE_BG = "#EEF2FF"; // indigo-50
 const ADMIN_BADGE_TEXT = "#3730A3"; // indigo-800
 const ADMIN_BADGE_BORDER = "#C7D2FE"; // indigo-200
 
-const TeamRoleBadge = (role: string | null) => {
+const TeamRoleBadge = (role: string | null, t: (source: string) => string = (s) => s) => {
   const base = "inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border";
 
   switch (role) {
@@ -23,7 +23,7 @@ const TeamRoleBadge = (role: string | null) => {
           }}
         >
           <ShieldIcon className="h-3 w-3 mr-1" />
-          Admin
+          {t("Admin")}
         </span>
       );
     case "user":
@@ -38,7 +38,7 @@ const TeamRoleBadge = (role: string | null) => {
           }}
         >
           <UserIcon className="h-3 w-3 mr-1" />
-          Member
+          {t("Member")}
         </span>
       );
   }

@@ -12,8 +12,10 @@ import { Alert, Button, Card, Form, Input, Popover, Select, Space, Typography } 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useWorker } from "@/hooks/useWorker";
+import { useI18n } from "@/i18n/I18nContext";
 
 function LoginPageContent() {
+  const { t } = useI18n();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -156,7 +158,7 @@ function LoginPageContent() {
             </div>
 
             <Alert
-              message="Admin UI Disabled"
+              message={t("Admin UI Disabled")}
               description={
                 <>
                   <Paragraph className="text-sm">
@@ -186,12 +188,12 @@ function LoginPageContent() {
           </div>
 
           <div className="text-center">
-            <Title level={3}>Login</Title>
-            <Text type="secondary">Access your LiteLLM Admin UI.</Text>
+            <Title level={3}>{t("Login")}</Title>
+            <Text type="secondary">{t("Access your LiteLLM Admin UI.")}</Text>
           </div>
 
           <Alert
-            message="Default Credentials"
+            message={t("Default Credentials")}
             description={
               <>
                 <Paragraph className="text-sm">
@@ -202,7 +204,7 @@ function LoginPageContent() {
                 <Paragraph className="text-sm">
                   Need to set UI credentials or SSO?{" "}
                   <a href="https://docs.litellm.ai/docs/proxy/ui" target="_blank" rel="noopener noreferrer">
-                    Check the documentation
+                    {t("Check the documentation")}
                   </a>
                   .
                 </Paragraph>
@@ -217,11 +219,11 @@ function LoginPageContent() {
 
           <Form onFinish={handleSubmit} layout="vertical" requiredMark={false}>
             {uiConfig?.is_control_plane && workers.length > 0 && (
-              <Form.Item label="Worker" style={{ marginBottom: 16 }}>
+              <Form.Item label={t("Worker")} style={{ marginBottom: 16 }}>
                 <Select
                   value={selectedWorkerId || undefined}
                   onChange={(value) => setSelectedWorkerId(value)}
-                  placeholder="Choose a worker to connect to"
+                  placeholder={t("Choose a worker to connect to")}
                   size="large"
                   suffixIcon={<CloudServerOutlined />}
                   options={workers.map((w) => ({
@@ -233,12 +235,12 @@ function LoginPageContent() {
             )}
 
             <Form.Item
-              label="Username"
+              label={t("Username")}
               name="username"
-              rules={[{ required: true, message: "Please enter your username" }]}
+              rules={[{ required: true, message: t("Please enter your username") }]}
             >
               <Input
-                placeholder="Enter your username"
+                placeholder={t("Enter your username")}
                 autoComplete="username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -249,12 +251,12 @@ function LoginPageContent() {
             </Form.Item>
 
             <Form.Item
-              label="Password"
+              label={t("Password")}
               name="password"
-              rules={[{ required: true, message: "Please enter your password" }]}
+              rules={[{ required: true, message: t("Please enter your password") }]}
             >
               <Input.Password
-                placeholder="Enter your password"
+                placeholder={t("Enter your password")}
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -272,17 +274,17 @@ function LoginPageContent() {
                 block
                 size="large"
               >
-                {isLoginLoading ? "Logging in..." : "Login"}
+                {isLoginLoading ? t("Logging in...") : t("Login")}
               </Button>
             </Form.Item>
             <Form.Item>
               {!uiConfig?.sso_configured ? (
                 <Popover
-                  content="Please configure SSO to log in with SSO."
+                  content={t("Please configure SSO to log in with SSO.")}
                   trigger="hover"
                 >
                   <Button disabled block size="large">
-                    Login with SSO
+                    {t("Login with SSO")}
                   </Button>
                 </Popover>
               ) : (
@@ -304,7 +306,7 @@ function LoginPageContent() {
                   block
                   size="large"
                 >
-                  Login with SSO
+                  {t("Login with SSO")}
                 </Button>
               )}
             </Form.Item>

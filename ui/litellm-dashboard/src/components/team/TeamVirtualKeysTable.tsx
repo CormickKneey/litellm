@@ -36,6 +36,7 @@ import KeyInfoView from "../templates/key_info_view";
 import { useQuery } from "@tanstack/react-query";
 import { fetchTeamFilterOptions } from "../key_team_helpers/filter_helpers";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface TeamVirtualKeysTableProps {
   teamId: string;
@@ -48,6 +49,7 @@ interface TeamVirtualKeysTableProps {
  * Displays all virtual keys belonging to the team with same format and styling.
  */
 export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVirtualKeysTableProps) {
+  const { t } = useI18n();
   const { accessToken } = useAuthorized();
   const [selectedKey, setSelectedKey] = useState<KeyResponse | null>(null);
   const [sorting, setSorting] = useState<SortingState>([
@@ -167,7 +169,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
     () => [
       {
         name: "Organization ID",
-        label: "Organization ID",
+        label: t("Organization ID"),
         isSearchable: true,
         searchFn: async (searchText: string) => {
           const { organizationIds } = teamFilterOptions;
@@ -181,7 +183,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       },
       {
         name: "Key Alias",
-        label: "Key Alias",
+        label: t("Key Alias"),
         isSearchable: true,
         searchFn: async (searchText: string) => {
           const { keyAliases } = teamFilterOptions;
@@ -194,7 +196,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       },
       {
         name: "User ID",
-        label: "User ID",
+        label: t("User ID"),
         isSearchable: true,
         searchFn: async (searchText: string) => {
           const { userIds } = teamFilterOptions;
@@ -212,7 +214,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
         },
       },
     ],
-    [teamFilterOptions],
+    [teamFilterOptions, t],
   );
 
   const columns: ColumnDef<KeyResponse>[] = useMemo(
@@ -220,7 +222,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "token",
         accessorKey: "token",
-        header: "Key ID",
+        header: t("Key ID"),
         size: 100,
         enableSorting: true,
         cell: (info) => {
@@ -244,7 +246,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "key_alias",
         accessorKey: "key_alias",
-        header: "Key Alias",
+        header: t("Key Alias"),
         size: 150,
         enableSorting: true,
         cell: (info) => {
@@ -265,7 +267,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "key_name",
         accessorKey: "key_name",
-        header: "Secret Key",
+        header: t("Secret Key"),
         size: 120,
         enableSorting: false,
         cell: (info) => <span className="font-mono text-xs">{info.getValue() as string}</span>,
@@ -273,7 +275,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "organization_id",
         accessorKey: "organization_id",
-        header: "Organization ID",
+        header: t("Organization ID"),
         size: 140,
         enableSorting: false,
         cell: (info) => (info.getValue() ? info.renderValue() : "-"),
@@ -281,7 +283,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "user_email",
         accessorKey: "user",
-        header: "User Email",
+        header: t("User Email"),
         size: 160,
         enableSorting: false,
         cell: (info) => {
@@ -303,12 +305,12 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "user_id",
         accessorKey: "user_id",
-        header: "User ID",
+        header: t("User ID"),
         size: 70,
         enableSorting: false,
         cell: (info) => {
           const userId = info.getValue() as string | null;
-          const displayValue = userId === "default_user_id" ? "Default Proxy Admin" : userId;
+          const displayValue = userId === "default_user_id" ? t("Default Proxy Admin") : userId;
           const width = info.cell.column.getSize();
           return (
             <Tooltip title={displayValue}>
@@ -325,7 +327,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "created_at",
         accessorKey: "created_at",
-        header: "Created At",
+        header: t("Created At"),
         size: 120,
         enableSorting: true,
         cell: (info) => {
@@ -336,7 +338,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "created_by",
         accessorKey: "created_by",
-        header: "Created By",
+        header: t("Created By"),
         size: 70,
         enableSorting: false,
         cell: (info) => {
@@ -352,9 +354,9 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
           const popoverContent = (
             <div className="flex flex-col gap-2 text-xs min-w-[200px] max-w-[300px]">
               {[
-                { label: "User Alias", value: userAlias },
-                { label: "User Email", value: userEmail },
-                { label: "User ID", value: userId },
+                { label: t("User Alias"), value: userAlias },
+                { label: t("User Email"), value: userEmail },
+                { label: t("User ID"), value: userId },
               ].map(({ label, value }) => (
                 <div key={label} className="flex flex-col min-w-0">
                   <span className="text-gray-400">{label}</span>
@@ -399,12 +401,12 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "updated_at",
         accessorKey: "updated_at",
-        header: "Updated At",
+        header: t("Updated At"),
         size: 120,
         enableSorting: true,
         cell: (info) => {
           const value = info.getValue();
-          return value ? new Date(value as string).toLocaleDateString() : "Never";
+          return value ? new Date(value as string).toLocaleDateString() : t("Never");
         },
       },
       {
@@ -412,9 +414,9 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
         accessorKey: "last_active",
         header: () => (
           <span className="flex items-center gap-1">
-            Last Active
+            {t("Last Active")}
             <Popover
-              content="This is a new field and is not backfilled. Only new key usage will update this value."
+              content={t("This is a new field and is not backfilled. Only new key usage will update this value.")}
               trigger="hover"
             >
               <InfoCircleOutlined className="text-gray-400 text-xs cursor-help" />
@@ -425,7 +427,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
         enableSorting: false,
         cell: (info) => {
           const value = info.getValue();
-          if (!value) return "Unknown";
+          if (!value) return t("Unknown");
           const date = new Date(value as string);
           return (
             <Tooltip title={date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "long" })}>
@@ -437,18 +439,18 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "expires",
         accessorKey: "expires",
-        header: "Expires",
+        header: t("Expires"),
         size: 120,
         enableSorting: false,
         cell: (info) => {
           const value = info.getValue();
-          return value ? new Date(value as string).toLocaleDateString() : "Never";
+          return value ? new Date(value as string).toLocaleDateString() : t("Never");
         },
       },
       {
         id: "spend",
         accessorKey: "spend",
-        header: "Spend (USD)",
+        header: t("Spend (USD)"),
         size: 100,
         enableSorting: true,
         cell: (info) => formatNumberWithCommas(info.getValue() as number, 4),
@@ -456,30 +458,30 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       {
         id: "max_budget",
         accessorKey: "max_budget",
-        header: "Budget (USD)",
+        header: t("Budget (USD)"),
         size: 110,
         enableSorting: true,
         cell: (info) => {
           const maxBudget = info.getValue() as number | null;
-          if (maxBudget === null) return "Unlimited";
+          if (maxBudget === null) return t("Unlimited");
           return `$${formatNumberWithCommas(maxBudget)}`;
         },
       },
       {
         id: "budget_reset_at",
         accessorKey: "budget_reset_at",
-        header: "Budget Reset",
+        header: t("Budget Reset"),
         size: 130,
         enableSorting: false,
         cell: (info) => {
           const value = info.getValue();
-          return value ? new Date(value as string).toLocaleString() : "Never";
+          return value ? new Date(value as string).toLocaleString() : t("Never");
         },
       },
       {
         id: "models",
         accessorKey: "models",
-        header: "Models",
+        header: t("Models"),
         size: 200,
         enableSorting: false,
         cell: (info) => {
@@ -490,7 +492,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                 <div className="flex flex-col">
                   {models.length === 0 ? (
                     <Badge size="xs" className="mb-1" color="red">
-                      <Text>All Proxy Models</Text>
+                      <Text>{t("All Proxy Models")}</Text>
                     </Badge>
                   ) : (
                     <>
@@ -514,7 +516,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                           {models.slice(0, 3).map((model, index) =>
                             model === "all-proxy-models" ? (
                               <Badge key={index} size="xs" color="red">
-                                <Text>All Proxy Models</Text>
+                                <Text>{t("All Proxy Models")}</Text>
                               </Badge>
                             ) : (
                               <Badge key={index} size="xs" color="blue">
@@ -529,7 +531,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                           {models.length > 3 && !expandedAccordions[info.row.id] && (
                             <Badge size="xs" color="gray" className="cursor-pointer">
                               <Text>
-                                +{models.length - 3} {models.length - 3 === 1 ? "more model" : "more models"}
+                                +{models.length - 3} {models.length - 3 === 1 ? t("more model") : t("more models")}
                               </Text>
                             </Badge>
                           )}
@@ -538,7 +540,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                               {models.slice(3).map((model, index) =>
                                 model === "all-proxy-models" ? (
                                   <Badge key={index + 3} size="xs" color="red">
-                                    <Text>All Proxy Models</Text>
+                                    <Text>{t("All Proxy Models")}</Text>
                                   </Badge>
                                 ) : (
                                   <Badge key={index + 3} size="xs" color="blue">
@@ -564,21 +566,21 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
       },
       {
         id: "rate_limits",
-        header: "Rate Limits",
+        header: t("Rate Limits"),
         size: 140,
         enableSorting: false,
         cell: ({ row }) => {
           const key = row.original;
           return (
             <div>
-              <div>TPM: {key.tpm_limit !== null ? key.tpm_limit : "Unlimited"}</div>
-              <div>RPM: {key.rpm_limit !== null ? key.rpm_limit : "Unlimited"}</div>
+              <div>TPM: {key.tpm_limit !== null ? key.tpm_limit : t("Unlimited")}</div>
+              <div>RPM: {key.rpm_limit !== null ? key.rpm_limit : t("Unlimited")}</div>
             </div>
           );
         },
       },
     ],
-    [expandedAccordions],
+    [expandedAccordions, t],
   );
 
   const handleSortingChange = useCallback(
@@ -643,7 +645,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                 <Skeleton.Node active style={{ width: 74, height: 20 }} />
               ) : (
                 <span className="text-sm text-gray-700">
-                  Page {pageIndex + 1} of {table.getPageCount()}
+                  {t("Page")} {pageIndex + 1} {t("of")} {table.getPageCount()}
                 </span>
               )}
 
@@ -655,7 +657,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                   disabled={isLoading || isFetching || !table.getCanPreviousPage()}
                   className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Previous
+                  {t("Previous")}
                 </button>
               )}
 
@@ -667,7 +669,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                   disabled={isLoading || isFetching || !table.getCanNextPage()}
                   className="px-3 py-1 text-sm border rounded-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Next
+                  {t("Next")}
                 </button>
               )}
             </div>
@@ -761,7 +763,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                       <TableRow>
                         <TableCell colSpan={columns.length} className="h-8 text-center">
                           <div className="text-center text-gray-500">
-                            <p>Loading keys...</p>
+                            <p>{t("Loading keys...")}</p>
                           </div>
                         </TableCell>
                       </TableRow>
@@ -794,7 +796,7 @@ export function TeamVirtualKeysTable({ teamId, teamAlias, organization }: TeamVi
                       <TableRow>
                         <TableCell colSpan={columns.length} className="h-8 text-center">
                           <div className="text-center text-gray-500">
-                            <p>No keys found</p>
+                            <p>{t("No keys found")}</p>
                           </div>
                         </TableCell>
                       </TableRow>

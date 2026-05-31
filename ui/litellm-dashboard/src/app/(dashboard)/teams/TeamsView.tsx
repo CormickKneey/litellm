@@ -13,6 +13,7 @@ import type { KeyResponse, Team } from "@/components/key_team_helpers/key_list";
 
 import { Member, v2TeamListCall } from "@/components/networking";
 import { updateExistingKeys } from "@/utils/dataUtils";
+import { useI18n } from "@/i18n/I18nContext";
 import TeamsHeaderTabs from "@/app/(dashboard)/teams/components/TeamsHeaderTabs";
 import TeamsFilters from "@/app/(dashboard)/teams/components/TeamsFilters";
 import useFetchTeams from "@/app/(dashboard)/teams/hooks/useFetchTeams";
@@ -56,6 +57,7 @@ const TeamsView: React.FC<TeamProps> = ({
   organizations,
   premiumUser = false,
 }) => {
+  const { t } = useI18n();
   const queryClient = useQueryClient();
   const [currentOrg, setCurrentOrg] = useState<Organization | null>(null);
   const [showFilters, setShowFilters] = useState(false);
@@ -251,7 +253,7 @@ const TeamsView: React.FC<TeamProps> = ({
         <Col numColSpan={1} className="flex flex-col gap-2">
           {(userRole == "Admin" || userRole == "Org Admin") && (
             <Button className="w-fit" onClick={() => setIsTeamModalVisible(true)}>
-              + Create New Team
+              + {t("Create New Team")}
             </Button>
           )}
           {selectedTeamId ? (
@@ -296,7 +298,7 @@ const TeamsView: React.FC<TeamProps> = ({
             <TeamsHeaderTabs lastRefreshed={lastRefreshed} onRefresh={handleRefreshClick} userRole={userRole}>
               <TabPanel>
                 <Text>
-                  Click on &ldquo;Team ID&rdquo; to view team details <b>and</b> manage team members.
+                  {t("Click on “Team ID” to view team details")} <b>{t("and")}</b> {t("manage team members.")}
                 </Text>
                 <Grid numItems={1} className="gap-2 pt-2 pb-2 h-[75vh] w-full mt-2">
                   <Col numColSpan={1}>

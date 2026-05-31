@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { X, MessageSquare, ArrowRight, ArrowLeft } from "lucide-react";
 import { Button, Input, Radio, Space, Progress, Checkbox } from "antd";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface SurveyModalProps {
   isOpen: boolean;
@@ -46,6 +47,7 @@ type SurveyData = {
 };
 
 export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
+  const { t } = useI18n();
   const [step, setStep] = useState(1);
   const [data, setData] = useState<SurveyData>({
     usingAtCompany: null,
@@ -172,8 +174,8 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
     if (step === 1) {
       return (
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">Are you using LiteLLM at your company?</h2>
-          <p className="text-gray-500">Help us understand how our product is being used in professional environments.</p>
+          <h2 className="text-2xl font-bold text-gray-900">{t("Are you using LiteLLM at your company?")}</h2>
+          <p className="text-gray-500">{t("Help us understand how our product is being used in professional environments.")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
             <button
               onClick={() => updateData("usingAtCompany", true)}
@@ -183,8 +185,8 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
                   : "border-gray-200 hover:border-blue-300 hover:bg-gray-50"
               }`}
             >
-              <span className="block text-lg font-semibold text-gray-900 mb-1">Yes</span>
-              <span className="text-sm text-gray-500">We use it for work</span>
+              <span className="block text-lg font-semibold text-gray-900 mb-1">{t("Yes")}</span>
+              <span className="text-sm text-gray-500">{t("We use it for work")}</span>
             </button>
             <button
               onClick={() => updateData("usingAtCompany", false)}
@@ -194,8 +196,8 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
                   : "border-gray-200 hover:border-blue-300 hover:bg-gray-50"
               }`}
             >
-              <span className="block text-lg font-semibold text-gray-900 mb-1">No</span>
-              <span className="text-sm text-gray-500">Personal project / Hobby</span>
+              <span className="block text-lg font-semibold text-gray-900 mb-1">{t("No")}</span>
+              <span className="text-sm text-gray-500">{t("Personal project / Hobby")}</span>
             </button>
           </div>
         </div>
@@ -206,11 +208,11 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
     if (step === 2 && data.usingAtCompany === true) {
       return (
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">What company are you using LiteLLM at?</h2>
-          <p className="text-gray-500">This helps us understand our user base better.</p>
+          <h2 className="text-2xl font-bold text-gray-900">{t("What company are you using LiteLLM at?")}</h2>
+          <p className="text-gray-500">{t("This helps us understand our user base better.")}</p>
           <Input
             size="large"
-            placeholder="Enter your company name"
+            placeholder={t("Enter your company name")}
             value={data.companyName}
             onChange={(e) => updateData("companyName", e.target.value)}
             autoFocus
@@ -223,7 +225,7 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
     if (step === 3) {
       return (
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">When did you start using LiteLLM?</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t("When did you start using LiteLLM?")}</h2>
           <Radio.Group
             value={data.startDate}
             onChange={(e) => updateData("startDate", e.target.value)}
@@ -239,7 +241,7 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
                       : "border-gray-200 hover:bg-gray-50"
                   }`}
                 >
-                  <Radio value={option}>{option}</Radio>
+                  <Radio value={option}>{t(option)}</Radio>
                 </label>
               ))}
             </Space>
@@ -252,8 +254,8 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
     if (step === 4) {
       return (
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">Why did you pick LiteLLM over other AI Gateways?</h2>
-          <p className="text-gray-500">Select all that apply.</p>
+          <h2 className="text-2xl font-bold text-gray-900">{t("Why did you pick LiteLLM over other AI Gateways?")}</h2>
+          <p className="text-gray-500">{t("Select all that apply.")}</p>
           <div className="space-y-3">
             {REASONS_OPTIONS.map((option) => {
               const isSelected = data.reasons.includes(option.id);
@@ -277,15 +279,15 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
                   >
                     <Checkbox checked={isSelected} className="mt-0.5 pointer-events-none" />
                     <div className="ml-3">
-                      <span className="block font-medium text-gray-900">{option.label}</span>
-                      <span className="text-sm text-gray-500">{option.description}</span>
+                      <span className="block font-medium text-gray-900">{t(option.label)}</span>
+                      <span className="text-sm text-gray-500">{t(option.description)}</span>
                     </div>
                   </div>
                   {/* Show text input if "Other" is selected */}
                   {option.id === "other" && isSelected && (
                     <Input
                       className="mt-2 ml-7"
-                      placeholder="Please specify..."
+                      placeholder={t("Please specify...")}
                       value={data.otherReason}
                       onChange={(e) => updateData("otherReason", e.target.value)}
                       onClick={(e) => e.stopPropagation()}
@@ -304,20 +306,20 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
     if (step === 5) {
       return (
         <div className="space-y-6">
-          <h2 className="text-2xl font-bold text-gray-900">Want to share more?</h2>
+          <h2 className="text-2xl font-bold text-gray-900">{t("Want to share more?")}</h2>
           <p className="text-gray-500">
-            Leave your email and we may reach out to learn more about your experience. This is completely optional.
+            {t("Leave your email and we may reach out to learn more about your experience. This is completely optional.")}
           </p>
           <Input
             size="large"
             type="email"
-            placeholder="your@email.com (optional)"
+            placeholder={t("your@email.com (optional)")}
             value={data.email}
             onChange={(e) => updateData("email", e.target.value)}
             autoFocus
           />
           <p className="text-xs text-gray-400">
-            We will only use this to follow up on your feedback. No spam, ever.
+            {t("We will only use this to follow up on your feedback. No spam, ever.")}
           </p>
         </div>
       );
@@ -339,7 +341,7 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
           <div className="flex items-center gap-2 text-blue-600">
             <MessageSquare className="h-5 w-5" />
-            <span className="font-semibold text-sm tracking-wide uppercase">Quick Feedback</span>
+            <span className="font-semibold text-sm tracking-wide uppercase">{t("Quick Feedback")}</span>
           </div>
           <button
             onClick={onClose}
@@ -358,12 +360,12 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
         {/* Footer */}
         <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
           <div className="text-sm text-gray-500 font-medium">
-            Step {getStepNumber()} of {totalSteps}
+            {t("Step")} {getStepNumber()} / {totalSteps}
           </div>
           <div className="flex gap-3">
             {step > 1 && (
               <Button onClick={handleBack} disabled={isSubmitting} icon={<ArrowLeft className="h-4 w-4" />}>
-                Back
+                {t("Back")}
               </Button>
             )}
             <Button
@@ -373,7 +375,7 @@ export function SurveyModal({ isOpen, onClose, onComplete }: SurveyModalProps) {
               loading={isSubmitting}
               className="min-w-[100px]"
             >
-              {isLastStep ? "Submit" : "Next"}
+              {isLastStep ? t("Submit") : t("Next")}
               {!isLastStep && <ArrowRight className="ml-2 h-4 w-4" />}
             </Button>
           </div>

@@ -6,6 +6,7 @@ import { PencilAltIcon, TrashIcon } from "@heroicons/react/outline";
 import { getMaskedAndFullUrl } from "./utils";
 import { Tooltip } from "antd";
 import { CheckOutlined } from "@ant-design/icons";
+import { useI18n } from "@/i18n/I18nContext";
 
 const HealthStatusBadge: React.FC<{
   server: MCPServer;
@@ -13,6 +14,7 @@ const HealthStatusBadge: React.FC<{
   isRechecking?: boolean;
   onRecheck?: (serverId: string) => void;
 }> = ({ server, isLoadingHealth, isRechecking, onRecheck }) => {
+  const { t } = useI18n();
   const [isHovered, setIsHovered] = useState(false);
   const status = server.status || "unknown";
   const lastCheck = server.last_health_check;
@@ -22,7 +24,7 @@ const HealthStatusBadge: React.FC<{
     return (
       <span className="inline-flex items-center gap-1.5 text-xs text-gray-400 px-2 py-0.5 rounded-full bg-gray-50 border border-gray-100">
         <span className="h-1.5 w-1.5 rounded-full bg-gray-300 animate-pulse"></span>
-        Checking
+        {t("Checking")}
       </span>
     );
   }
@@ -53,16 +55,16 @@ const HealthStatusBadge: React.FC<{
 
   const tooltipContent = (
     <div className="max-w-xs">
-      <div className="font-semibold mb-1">Health Status: {status}</div>
-      {lastCheck && <div className="text-xs mb-1">Last Check: {new Date(lastCheck).toLocaleString()}</div>}
+      <div className="font-semibold mb-1">{t("Health Status:")} {status}</div>
+      {lastCheck && <div className="text-xs mb-1">{t("Last Check:")} {new Date(lastCheck).toLocaleString()}</div>}
       {error && (
         <div className="text-xs">
-          <div className="font-medium text-red-400 mb-1">Error:</div>
+          <div className="font-medium text-red-400 mb-1">{t("Error:")}</div>
           <div className="break-words">{error}</div>
         </div>
       )}
-      {!lastCheck && !error && <div className="text-xs text-gray-400">No health check data available</div>}
-      {isClickable && <div className="text-xs text-gray-400 mt-1">Click to recheck</div>}
+      {!lastCheck && !error && <div className="text-xs text-gray-400">{t("No health check data available")}</div>}
+      {isClickable && <div className="text-xs text-gray-400 mt-1">{t("Click to recheck")}</div>}
     </div>
   );
 
@@ -76,7 +78,7 @@ const HealthStatusBadge: React.FC<{
       >
         <span>{isHovered && isClickable ? "↻" : getStatusIcon(status)}</span>
         {isHovered && isClickable
-          ? "Recheck"
+          ? t("Recheck")
           : status.charAt(0).toUpperCase() + status.slice(1)}
       </span>
     </Tooltip>

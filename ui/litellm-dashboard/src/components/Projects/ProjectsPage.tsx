@@ -1,5 +1,6 @@
 import { useProjects, ProjectResponse } from "@/app/(dashboard)/hooks/projects/useProjects";
 import { useTeams } from "@/app/(dashboard)/hooks/teams/useTeams";
+import { useI18n } from "@/i18n/I18nContext";
 import { LoadingOutlined, PlusOutlined } from "@ant-design/icons";
 import {
   Button,
@@ -26,6 +27,7 @@ const { Title, Text } = Typography;
 const { Content } = Layout;
 
 export function ProjectsPage() {
+  const { t } = useI18n();
   const { token } = theme.useToken();
   const { data: projects, isLoading } = useProjects();
   const { data: teams, isLoading: isTeamsLoading } = useTeams();
@@ -86,14 +88,14 @@ export function ProjectsPage() {
       ),
     },
     {
-      title: "Name",
+      title: t("Name"),
       dataIndex: "project_alias",
       key: "project_alias",
       sorter: (a, b) => (a.project_alias ?? "").localeCompare(b.project_alias ?? ""),
       render: (alias: string | null) => alias ?? "—",
     },
     {
-      title: "Team",
+      title: t("Team"),
       key: "team",
       sorter: (a, b) => {
         const aAlias = teamAliasMap.get(a.team_id ?? "") ?? "";
@@ -109,12 +111,12 @@ export function ProjectsPage() {
       },
     },
     {
-      title: "Models",
+      title: t("Models"),
       key: "models",
       render: (_: unknown, record: ProjectResponse) => {
         const models = record.models ?? [];
         return (
-          <Tooltip title={models.length > 0 ? models.join(", ") : "No models"}>
+          <Tooltip title={models.length > 0 ? models.join(", ") : t("No models")}>
             <Tag color="blue" style={{ fontSize: 14, padding: "2px 8px", margin: 0 }}>
               <Flex align="center" gap={6}>
                 <LayersIcon size={14} />
@@ -126,17 +128,17 @@ export function ProjectsPage() {
       },
     },
     {
-      title: "Status",
+      title: t("Status"),
       dataIndex: "blocked",
       key: "status",
       render: (blocked: boolean) => (
         <Tag color={blocked ? "red" : "green"}>
-          {blocked ? "Blocked" : "Active"}
+          {blocked ? t("Blocked") : t("Active")}
         </Tag>
       ),
     },
     {
-      title: "Created",
+      title: t("Created"),
       dataIndex: "created_at",
       key: "created_at",
       sorter: (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
@@ -144,7 +146,7 @@ export function ProjectsPage() {
       render: (date: string) => new Date(date).toLocaleDateString(),
     },
     {
-      title: "Updated",
+      title: t("Updated"),
       dataIndex: "updated_at",
       key: "updated_at",
       responsive: ["xl"],
@@ -172,10 +174,10 @@ export function ProjectsPage() {
       >
         <Space direction="vertical" size={0}>
           <Title level={2} style={{ margin: 0 }}>
-            Projects
+            {t("Projects")}
           </Title>
           <Text type="secondary">
-            Manage projects within your teams
+            {t("Manage projects within your teams")}
           </Text>
         </Space>
         <Button
@@ -183,7 +185,7 @@ export function ProjectsPage() {
           icon={<PlusOutlined />}
           onClick={() => setIsCreateModalVisible(true)}
         >
-          Create Project
+          {t("Create Project")}
         </Button>
       </Flex>
 
@@ -195,7 +197,7 @@ export function ProjectsPage() {
         >
           <Input
             prefix={<SearchIcon size={16} />}
-            placeholder="Search projects by name, ID, description, or team..."
+            placeholder={t("Search projects by name, ID, description, or team...")}
             style={{ maxWidth: 400 }}
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
@@ -207,7 +209,7 @@ export function ProjectsPage() {
             pageSize={pageSize}
             onChange={(page) => setCurrentPage(page)}
             size="small"
-            showTotal={(total) => `${total} projects`}
+            showTotal={(total) => `${total} ${t("projects")}`}
             showSizeChanger={false}
           />
         </Flex>

@@ -3,8 +3,10 @@ import { Form, Table } from "antd";
 import { TextInput } from "@tremor/react";
 import { Tooltip } from "../atoms/index";
 import { Providers } from "../provider_info_helpers";
+import { useI18n } from "@/i18n/I18nContext";
 
 const ConditionalPublicModelName: React.FC = () => {
+  const { t } = useI18n();
   const form = Form.useFormInstance();
   const [tableKey, setTableKey] = useState(0); // Add a key to force table re-render
 
@@ -95,30 +97,30 @@ const ConditionalPublicModelName: React.FC = () => {
 
   const publicNameTooltipContent = (
     <>
-      <div className="mb-2 font-normal">The name you specify in your API calls to LiteLLM Proxy</div>
+      <div className="mb-2 font-normal">{t("The name you specify in your API calls to LiteLLM Proxy")}</div>
       <div className="mb-2 font-normal">
-        <strong>Example:</strong> If you name your public model{" "}
-        <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">example-name</code>, and choose{" "}
-        <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">openai/qwen-plus-latest</code> as the LiteLLM model
+        <strong>{t("Example:")}</strong> {t("If you name your public model")}{" "}
+        <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">example-name</code>, {t("and choose")}{" "}
+        <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">openai/qwen-plus-latest</code> {t("as the LiteLLM model")}
       </div>
       <div className="mb-2 font-normal">
-        <strong>Usage:</strong> You make an API call to the LiteLLM proxy with{" "}
+        <strong>{t("Usage:")}</strong> {t("You make an API call to the LiteLLM proxy with")}{" "}
         <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">model = &quot;example-name&quot;</code>
       </div>
       <div className="font-normal">
-        <strong>Result:</strong> LiteLLM sends{" "}
-        <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">qwen-plus-latest</code> to the provider
+        <strong>{t("Result:")}</strong> {t("LiteLLM sends")}{" "}
+        <code className="bg-gray-700 px-1 py-0.5 rounded text-xs">qwen-plus-latest</code> {t("to the provider")}
       </div>
     </>
   );
 
-  const liteLLMModelTooltipContent = <div>The model name LiteLLM will send to the LLM API</div>;
+  const liteLLMModelTooltipContent = <div>{t("The model name LiteLLM will send to the LLM API")}</div>;
 
   const columns = [
     {
       title: (
         <span className="flex items-center">
-          Public Model Name
+          {t("Public Model Name")}
           <Tooltip content={publicNameTooltipContent} width="500px" />
         </span>
       ),
@@ -163,7 +165,7 @@ const ConditionalPublicModelName: React.FC = () => {
     {
       title: (
         <span className="flex items-center">
-          LiteLLM Model Name
+          {t("LiteLLM Model Name")}
           <Tooltip content={liteLLMModelTooltipContent} width="360px" />
         </span>
       ),
@@ -175,9 +177,9 @@ const ConditionalPublicModelName: React.FC = () => {
   return (
     <>
       <Form.Item
-        label="Model Mappings"
+        label={t("Model Mappings")}
         name="model_mappings"
-        tooltip="Map public model names to LiteLLM model names for load balancing"
+        tooltip={t("Map public model names to LiteLLM model names for load balancing")}
         labelCol={{ span: 10 }}
         wrapperCol={{ span: 16 }}
         labelAlign="left"
@@ -186,14 +188,14 @@ const ConditionalPublicModelName: React.FC = () => {
             required: true,
             validator: async (_, value) => {
               if (!value || value.length === 0) {
-                throw new Error("At least one model mapping is required");
+                throw new Error(t("At least one model mapping is required"));
               }
               // Check if all mappings have valid public names
               const invalidMappings = value.filter(
                 (mapping: any) => !mapping.public_name || mapping.public_name.trim() === "",
               );
               if (invalidMappings.length > 0) {
-                throw new Error("All model mappings must have valid public names");
+                throw new Error(t("All model mappings must have valid public names"));
               }
             },
           },

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ArrowLeftOutlined, CopyOutlined, CheckOutlined, LinkOutlined } from "@ant-design/icons";
 import { formatInstallCommand } from "./helpers";
 import { Plugin } from "./types";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface SkillDetailProps {
   skill: Plugin;
@@ -15,6 +16,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
   skill,
   onBack,
 }) => {
+  const { t } = useI18n();
   const [activeTab, setActiveTab] = useState("overview");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -36,19 +38,19 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
   const installCommand = formatInstallCommand(skill);
 
   const detailRows = [
-    ...(skill.category ? [{ property: "Category", value: skill.category }] : []),
-    ...(skill.domain ? [{ property: "Domain", value: skill.domain }] : []),
-    ...(skill.namespace ? [{ property: "Namespace", value: skill.namespace }] : []),
-    ...(skill.version ? [{ property: "Version", value: skill.version }] : []),
-    ...(skill.author?.name ? [{ property: "Author", value: skill.author.name }] : []),
+    ...(skill.category ? [{ property: t("Category"), value: skill.category }] : []),
+    ...(skill.domain ? [{ property: t("Domain"), value: skill.domain }] : []),
+    ...(skill.namespace ? [{ property: t("Namespace"), value: skill.namespace }] : []),
+    ...(skill.version ? [{ property: t("Version"), value: skill.version }] : []),
+    ...(skill.author?.name ? [{ property: t("Author"), value: skill.author.name }] : []),
     ...(skill.created_at
-      ? [{ property: "Added", value: new Date(skill.created_at).toLocaleDateString() }]
+      ? [{ property: t("Added"), value: new Date(skill.created_at).toLocaleDateString() }]
       : []),
   ];
 
   const tabs = [
-    { key: "overview", label: "Overview" },
-    { key: "usage", label: "How to Use" },
+    { key: "overview", label: t("Overview") },
+    { key: "usage", label: t("How to Use") },
   ];
 
   return (
@@ -67,7 +69,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
         }}
       >
         <ArrowLeftOutlined style={{ fontSize: 11 }} />
-        <span>Skills</span>
+        <span>{t("Skills")}</span>
       </div>
 
       {/* Header */}
@@ -111,16 +113,16 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
           {/* Left column */}
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ fontSize: 18, fontWeight: 400, color: "#202124", margin: "0 0 4px 0" }}>
-              Skill Details
+              {t("Skill Details")}
             </h2>
             <p style={{ fontSize: 13, color: "#5f6368", margin: "0 0 16px 0" }}>
-              Metadata registered with this skill
+              {t("Metadata registered with this skill")}
             </p>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
               <thead>
                 <tr style={{ borderBottom: "1px solid #dadce0" }}>
                   <th style={{ textAlign: "left", padding: "12px 0", color: "#5f6368", fontWeight: 500, width: 160 }}>
-                    Property
+                    {t("Property")}
                   </th>
                   <th style={{ textAlign: "left", padding: "12px 0", color: "#5f6368", fontWeight: 500 }}>
                     {skill.name}
@@ -141,7 +143,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
           {/* Right sidebar */}
           <div style={{ width: 240, flexShrink: 0 }}>
             <div style={{ marginBottom: 24 }}>
-              <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 4 }}>Status</div>
+              <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 4 }}>{t("Status")}</div>
               <span
                 style={{
                   fontSize: 12,
@@ -152,13 +154,13 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
                   fontWeight: 500,
                 }}
               >
-                {skill.enabled ? "Public" : "Draft"}
+                {skill.enabled ? t("Public") : t("Draft")}
               </span>
             </div>
 
             {sourceUrl && (
               <div style={{ marginBottom: 24 }}>
-                <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 4 }}>Source</div>
+                <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 4 }}>{t("Source")}</div>
                 <a
                   href={sourceUrl}
                   target="_blank"
@@ -173,7 +175,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
 
             {skill.keywords && skill.keywords.length > 0 && (
               <div style={{ marginBottom: 24 }}>
-                <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 8 }}>Tags</div>
+                <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 8 }}>{t("Tags")}</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {skill.keywords.map((kw) => (
                     <span
@@ -195,7 +197,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
             )}
 
             <div>
-              <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 4 }}>Skill ID</div>
+              <div style={{ fontSize: 12, color: "#5f6368", marginBottom: 4 }}>{t("Skill ID")}</div>
               <div style={{ fontSize: 12, fontFamily: "monospace", color: "#3c4043", wordBreak: "break-all" }}>
                 {skill.id}
               </div>
@@ -208,10 +210,10 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
       {activeTab === "usage" && (
         <div style={{ maxWidth: 640 }}>
           <h2 style={{ fontSize: 18, fontWeight: 400, color: "#202124", margin: "0 0 8px 0" }}>
-            Using this skill
+            {t("Using this skill")}
           </h2>
           <p style={{ fontSize: 14, color: "#5f6368", margin: "0 0 24px 0", lineHeight: 1.6 }}>
-            Once your proxy is set as a marketplace, enable this skill in Claude Code with one command:
+            {t("Once your proxy is set as a marketplace, enable this skill in Claude Code with one command:")}
           </p>
 
           {/* Install command */}
@@ -234,7 +236,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
               }}
             >
               <span style={{ fontSize: 13, color: "#3c4043", fontWeight: 500 }}>
-                Run in Claude Code
+                {t("Run in Claude Code")}
               </span>
               <button
                 onClick={() => copyToClipboard(installCommand, "install")}
@@ -251,7 +253,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
                 }}
               >
                 {copiedKey === "install" ? <CheckOutlined /> : <CopyOutlined />}
-                {copiedKey === "install" ? "Copied" : "Copy"}
+                {copiedKey === "install" ? t("Copied") : t("Copy")}
               </button>
             </div>
             <pre
@@ -269,12 +271,12 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
           </div>
 
           <p style={{ fontSize: 13, color: "#5f6368", lineHeight: 1.6, margin: 0 }}>
-            Don&apos;t have the marketplace configured yet?{" "}
+            {t("Don't have the marketplace configured yet?")}{" "}
             <span
               onClick={() => setActiveTab("setup")}
               style={{ color: "#1a73e8", cursor: "pointer" }}
             >
-              See one-time setup →
+              {t("See one-time setup →")}
             </span>
           </p>
         </div>
@@ -284,10 +286,10 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
       {activeTab === "setup" && (
         <div style={{ maxWidth: 640 }}>
           <h2 style={{ fontSize: 18, fontWeight: 400, color: "#202124", margin: "0 0 8px 0" }}>
-            One-time marketplace setup
+            {t("One-time marketplace setup")}
           </h2>
           <p style={{ fontSize: 14, color: "#5f6368", margin: "0 0 24px 0", lineHeight: 1.6 }}>
-            Add this to <code style={{ fontSize: 13, backgroundColor: "#f1f3f4", padding: "1px 6px", borderRadius: 4 }}>~/.claude/settings.json</code> to point Claude Code at your proxy:
+            {t("Add this to")} <code style={{ fontSize: 13, backgroundColor: "#f1f3f4", padding: "1px 6px", borderRadius: 4 }}>~/.claude/settings.json</code> {t("to point Claude Code at your proxy:")}
           </p>
           <div
             style={{
@@ -330,7 +332,7 @@ const SkillDetail: React.FC<SkillDetailProps> = ({
                 }}
               >
                 {copiedKey === "settings" ? <CheckOutlined /> : <CopyOutlined />}
-                {copiedKey === "settings" ? "Copied" : "Copy"}
+                {copiedKey === "settings" ? t("Copied") : t("Copy")}
               </button>
             </div>
             <pre

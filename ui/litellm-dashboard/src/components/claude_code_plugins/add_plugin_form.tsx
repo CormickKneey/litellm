@@ -10,6 +10,7 @@ import {
   isValidUrl,
   parseKeywords,
 } from "./helpers";
+import { useI18n } from "@/i18n/I18nContext";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -112,6 +113,7 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
   accessToken,
   onSuccess,
 }) => {
+  const { t } = useI18n();
   const [form] = Form.useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [urlPreview, setUrlPreview] = useState<ParsePreview | null>(null);
@@ -131,34 +133,34 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
 
   const handleSubmit = async (values: any) => {
     if (!accessToken) {
-      MessageManager.error("No access token available");
+      MessageManager.error(t("No access token available"));
       return;
     }
 
     if (!urlPreview) {
-      MessageManager.error("Please enter a valid GitHub URL");
+      MessageManager.error(t("Please enter a valid GitHub URL"));
       return;
     }
 
     if (!validatePluginName(values.name)) {
       MessageManager.error(
-        "Skill name must be kebab-case (lowercase letters, numbers, and hyphens only)"
+        t("Skill name must be kebab-case (lowercase letters, numbers, and hyphens only)")
       );
       return;
     }
 
     if (values.version && !isValidSemanticVersion(values.version)) {
-      MessageManager.error("Version must be in semantic versioning format (e.g., 1.0.0)");
+      MessageManager.error(t("Version must be in semantic versioning format (e.g., 1.0.0)"));
       return;
     }
 
     if (values.authorEmail && !isValidEmail(values.authorEmail)) {
-      MessageManager.error("Invalid email format");
+      MessageManager.error(t("Invalid email format"));
       return;
     }
 
     if (values.homepage && !isValidUrl(values.homepage)) {
-      MessageManager.error("Invalid homepage URL format");
+      MessageManager.error(t("Invalid homepage URL format"));
       return;
     }
 
@@ -183,14 +185,14 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
       if (values.namespace) pluginData.namespace = values.namespace.trim();
 
       await registerClaudeCodePlugin(accessToken, pluginData);
-      MessageManager.success("Skill registered successfully");
+      MessageManager.success(t("Skill registered successfully"));
       form.resetFields();
       setUrlPreview(null);
       onSuccess();
       onClose();
     } catch (error) {
       console.error("Error registering skill:", error);
-      MessageManager.error("Failed to register skill");
+      MessageManager.error(t("Failed to register skill"));
     } finally {
       setIsSubmitting(false);
     }
@@ -204,7 +206,7 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
 
   return (
     <Modal
-      title="Add New Skill"
+      title={t("Add New Skill")}
       open={visible}
       onCancel={handleCancel}
       footer={null}
@@ -219,10 +221,10 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
       >
         {/* Smart URL Input */}
         <Form.Item
-          label="GitHub URL"
+          label={t("GitHub URL")}
           name="skillUrl"
-          rules={[{ required: true, message: "Please enter a GitHub URL" }]}
-          tooltip="Paste a GitHub URL — repo, folder, or file link. E.g. github.com/org/repo or github.com/org/repo/tree/main/my-skill"
+          rules={[{ required: true, message: t("Please enter a GitHub URL") }]}
+          tooltip={t("Paste a GitHub URL — repo, folder, or file link. E.g. github.com/org/repo or github.com/org/repo/tree/main/my-skill")}
         >
           <Input
             placeholder="https://github.com/org/repo/tree/main/my-skill"
@@ -234,22 +236,22 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
         {/* Parsed preview */}
         {urlPreview && (
           <div className="mb-4 px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700">
-            Detected: {urlPreview.label}
+            {t("Detected:")} {urlPreview.label}
           </div>
         )}
 
         {/* Skill Name */}
         <Form.Item
-          label="Skill Name"
+          label={t("Skill Name")}
           name="name"
           rules={[
-            { required: true, message: "Please enter skill name" },
+            { required: true, message: t("Please enter skill name") },
             {
               pattern: /^[a-z0-9-]+$/,
-              message: "Name must be kebab-case (lowercase, numbers, hyphens only)",
+              message: t("Name must be kebab-case (lowercase, numbers, hyphens only)"),
             },
           ]}
-          tooltip="Unique identifier in kebab-case format (e.g., my-skill)"
+          tooltip={t("Unique identifier in kebab-case format (e.g., my-skill)")}
         >
           <Input placeholder="my-skill" className="rounded-lg" />
         </Form.Item>
@@ -257,17 +259,17 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
         {/* Domain and Namespace — side by side */}
         <div className="flex gap-4">
           <Form.Item
-            label="Domain (Optional)"
+            label={t("Domain (Optional)")}
             name="domain"
-            tooltip="Top-level grouping in the Skill Hub (e.g., Productivity)"
+            tooltip={t("Top-level grouping in the Skill Hub (e.g., Productivity)")}
             className="flex-1"
           >
             <Input placeholder="Productivity" className="rounded-lg" />
           </Form.Item>
           <Form.Item
-            label="Namespace (Optional)"
+            label={t("Namespace (Optional)")}
             name="namespace"
-            tooltip="Sub-grouping within domain (e.g., workflows)"
+            tooltip={t("Sub-grouping within domain (e.g., workflows)")}
             className="flex-1"
           >
             <Input placeholder="workflows" className="rounded-lg" />
@@ -276,13 +278,13 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
 
         {/* Description */}
         <Form.Item
-          label="Description (Optional)"
+          label={t("Description (Optional)")}
           name="description"
-          tooltip="Brief description of what the skill does"
+          tooltip={t("Brief description of what the skill does")}
         >
           <TextArea
             rows={3}
-            placeholder="A skill that helps with..."
+            placeholder={t("A skill that helps with...")}
             maxLength={500}
             className="rounded-lg"
           />
@@ -290,12 +292,12 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
 
         {/* Category */}
         <Form.Item
-          label="Category (Optional)"
+          label={t("Category (Optional)")}
           name="category"
-          tooltip="Select a category or enter a custom one"
+          tooltip={t("Select a category or enter a custom one")}
         >
           <Select
-            placeholder="Select or type a category"
+            placeholder={t("Select or type a category")}
             allowClear
             showSearch
             optionFilterProp="children"
@@ -311,37 +313,37 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
 
         {/* Keywords */}
         <Form.Item
-          label="Keywords (Optional)"
+          label={t("Keywords (Optional)")}
           name="keywords"
-          tooltip="Comma-separated list of keywords for search"
+          tooltip={t("Comma-separated list of keywords for search")}
         >
           <Input placeholder="search, web, api" className="rounded-lg" />
         </Form.Item>
 
         {/* Version */}
         <Form.Item
-          label="Version (Optional)"
+          label={t("Version (Optional)")}
           name="version"
-          tooltip="Semantic version (e.g., 1.0.0)"
+          tooltip={t("Semantic version (e.g., 1.0.0)")}
         >
           <Input placeholder="1.0.0" className="rounded-lg" />
         </Form.Item>
 
         {/* Author Name */}
         <Form.Item
-          label="Author Name (Optional)"
+          label={t("Author Name (Optional)")}
           name="authorName"
-          tooltip="Name of the skill author or organization"
+          tooltip={t("Name of the skill author or organization")}
         >
-          <Input placeholder="Your Name or Organization" className="rounded-lg" />
+          <Input placeholder={t("Your Name or Organization")} className="rounded-lg" />
         </Form.Item>
 
         {/* Author Email */}
         <Form.Item
-          label="Author Email (Optional)"
+          label={t("Author Email (Optional)")}
           name="authorEmail"
-          rules={[{ type: "email", message: "Please enter a valid email" }]}
-          tooltip="Contact email for the skill author"
+          rules={[{ type: "email", message: t("Please enter a valid email") }]}
+          tooltip={t("Contact email for the skill author")}
         >
           <Input type="email" placeholder="author@example.com" className="rounded-lg" />
         </Form.Item>
@@ -350,10 +352,10 @@ const AddPluginForm: React.FC<AddPluginFormProps> = ({
         <Form.Item className="mb-0 mt-6">
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={handleCancel} disabled={isSubmitting}>
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button type="submit" loading={isSubmitting}>
-              {isSubmitting ? "Adding..." : "Add Skill"}
+              {isSubmitting ? t("Adding...") : t("Add Skill")}
             </Button>
           </div>
         </Form.Item>

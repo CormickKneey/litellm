@@ -27,6 +27,7 @@ import { CopyIcon, CheckIcon } from "lucide-react";
 import NotificationsManager from "../molecules/notifications_manager";
 import { getBudgetDurationLabel } from "../common_components/budget_duration_dropdown";
 import DeleteResourceModal from "../common_components/DeleteResourceModal";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface UserInfoViewProps {
   userId: string;
@@ -55,6 +56,7 @@ export default function UserInfoView({
   initialTab = 0,
   startInEditMode = false,
 }: UserInfoViewProps) {
+  const { t } = useI18n();
   const [userData, setUserData] = useState<UserInfoV2Response | null>(null);
   const [teamDetails, setTeamDetails] = useState<TeamDisplayInfo[]>([]);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -118,7 +120,7 @@ export default function UserInfoView({
         setUserModels(availableModels);
       } catch (error) {
         console.error("Error fetching user data:", error);
-        NotificationsManager.fromBackend("Failed to fetch user data");
+        NotificationsManager.fromBackend(t("Failed to fetch user data"));
       } finally {
         setIsLoading(false);
       }
@@ -163,7 +165,7 @@ export default function UserInfoView({
         user_id: userId,
       };
       await teamMemberAddCall(accessToken, selectedTeamId, member);
-      NotificationsManager.success("User added to team successfully");
+      NotificationsManager.success(t("User added to team successfully"));
       setIsAddTeamModalOpen(false);
       // Re-fetch user data to refresh teams
       const data = await userGetInfoV2(accessToken, userId);
@@ -203,7 +205,7 @@ export default function UserInfoView({
         user_id: userId,
       };
       await teamMemberDeleteCall(accessToken, teamToRemove.team_id, member);
-      NotificationsManager.success("User removed from team successfully");
+      NotificationsManager.success(t("User removed from team successfully"));
       setIsRemoveTeamModalOpen(false);
       setTeamToRemove(null);
       // Re-fetch user data to refresh teams
@@ -241,16 +243,16 @@ export default function UserInfoView({
 
   const handleResetPassword = async () => {
     if (!accessToken) {
-      NotificationsManager.fromBackend("Access token not found");
+      NotificationsManager.fromBackend(t("Access token not found"));
       return;
     }
     try {
-      NotificationsManager.success("Generating password reset link...");
+      NotificationsManager.success(t("Generating password reset link..."));
       const data = await invitationCreateCall(accessToken, userId);
       setInvitationLinkData(data);
       setIsInvitationLinkModalVisible(true);
     } catch (error) {
-      NotificationsManager.fromBackend("Failed to generate password reset link");
+      NotificationsManager.fromBackend(t("Failed to generate password reset link"));
     }
   };
 
@@ -259,14 +261,14 @@ export default function UserInfoView({
       if (!accessToken) return;
       setIsDeletingUser(true);
       await userDeleteCall(accessToken, [userId]);
-      NotificationsManager.success("User deleted successfully");
+      NotificationsManager.success(t("User deleted successfully"));
       if (onDelete) {
         onDelete();
       }
       onClose();
     } catch (error) {
       console.error("Error deleting user:", error);
-      NotificationsManager.fromBackend("Failed to delete user");
+      NotificationsManager.fromBackend(t("Failed to delete user"));
     } finally {
       setIsDeleteModalOpen(false);
       setIsDeletingUser(false);
@@ -294,11 +296,11 @@ export default function UserInfoView({
         metadata: formValues.metadata ?? userData.metadata,
       });
 
-      NotificationsManager.success("User updated successfully");
+      NotificationsManager.success(t("User updated successfully"));
       setIsEditing(false);
     } catch (error) {
       console.error("Error updating user:", error);
-      NotificationsManager.fromBackend("Failed to update user");
+      NotificationsManager.fromBackend(t("Failed to update user"));
     }
   };
 
@@ -306,9 +308,9 @@ export default function UserInfoView({
     return (
       <div className="p-4">
         <Button icon={ArrowLeftIcon} variant="light" onClick={onClose} className="mb-4">
-          Back to Users
+          {t("Back to Users")}
         </Button>
-        <Text>Loading user data...</Text>
+        <Text>{t("Loading user data...")}</Text>
       </div>
     );
   }
@@ -317,9 +319,9 @@ export default function UserInfoView({
     return (
       <div className="p-4">
         <Button icon={ArrowLeftIcon} variant="light" onClick={onClose} className="mb-4">
-          Back to Users
+          {t("Back to Users")}
         </Button>
-        <Text>User not found</Text>
+        <Text>{t("User not found")}</Text>
       </div>
     );
   }
@@ -353,9 +355,9 @@ export default function UserInfoView({
       <div className="flex justify-between items-center mb-6">
         <div>
           <Button icon={ArrowLeftIcon} variant="light" onClick={onClose} className="mb-4">
-            Back to Users
+            {t("Back to Users")}
           </Button>
-          <Title>{userData.user_email || "User"}</Title>
+          <Title>{userData.user_email || t("User")}</Title>
           <div className="flex items-center cursor-pointer">
             <Text className="text-gray-500 font-mono">{userData.user_id}</Text>
             <AntdButton
@@ -374,7 +376,7 @@ export default function UserInfoView({
         {userRole && rolesWithWriteAccess.includes(userRole) && (
           <div className="flex items-center space-x-2">
             <Button icon={RefreshIcon} variant="secondary" onClick={handleResetPassword} className="flex items-center">
-              Reset Password
+              {t("Reset Password")}
             </Button>
             <Button
               icon={TrashIcon}
@@ -382,7 +384,7 @@ export default function UserInfoView({
               onClick={() => setIsDeleteModalOpen(true)}
               className="flex items-center text-red-500 border-red-500 hover:text-red-600 hover:border-red-600"
             >
-              Delete User
+              {t("Delete User")}
             </Button>
           </div>
         )}
@@ -390,21 +392,21 @@ export default function UserInfoView({
 
       <DeleteResourceModal
         isOpen={isDeleteModalOpen}
-        title="Delete User?"
-        message="Are you sure you want to delete this user? This action cannot be undone."
-        resourceInformationTitle="User Information"
+        title={t("Delete User?")}
+        message={t("Are you sure you want to delete this user? This action cannot be undone.")}
+        resourceInformationTitle={t("User Information")}
         resourceInformation={[
-          { label: "Email", value: userData.user_email },
-          { label: "User ID", value: userData.user_id, code: true },
+          { label: t("Email"), value: userData.user_email },
+          { label: t("User ID"), value: userData.user_id, code: true },
           {
-            label: "Global Proxy Role",
+            label: t("Global Proxy Role"),
             value:
               (userData.user_role && possibleUIRoles?.[userData.user_role]?.ui_label) ||
               userData.user_role ||
               "-",
           },
           {
-            label: "Total Spend (USD)",
+            label: t("Total Spend (USD)"),
             value:
               userData.spend !== null && userData.spend !== undefined
                 ? userData.spend.toFixed(2)
@@ -418,8 +420,8 @@ export default function UserInfoView({
 
       <TabGroup defaultIndex={activeTab} onIndexChange={setActiveTab}>
         <TabList className="mb-4">
-          <Tab>Overview</Tab>
-          <Tab>Details</Tab>
+          <Tab>{t("Overview")}</Tab>
+          <Tab>{t("Details")}</Tab>
         </TabList>
 
         <TabPanels>
@@ -427,21 +429,21 @@ export default function UserInfoView({
           <TabPanel>
             <Grid numItems={1} numItemsSm={2} numItemsLg={3} className="gap-6">
               <Card>
-                <Text>Spend</Text>
+                <Text>{t("Spend")}</Text>
                 <div className="mt-2">
                   <Title>${formatNumberWithCommas(userData.spend || 0, 4)}</Title>
                   <Text>
-                    of{" "}
+                    {t("of")}{" "}
                     {userData.max_budget !== null
                       ? `$${formatNumberWithCommas(userData.max_budget, 4)}`
-                      : "Unlimited"}
+                      : t("Unlimited")}
                   </Text>
                 </div>
               </Card>
 
               <Card>
                 <div className="flex justify-between items-center mb-2">
-                  <Text>Teams</Text>
+                  <Text>{t("Teams")}</Text>
                   {isProxyAdmin && (
                     <Button
                       icon={PlusIcon}
@@ -449,7 +451,7 @@ export default function UserInfoView({
                       size="xs"
                       onClick={handleOpenAddTeamModal}
                     >
-                      Add Team
+                      {t("Add Team")}
                     </Button>
                   )}
                 </div>
@@ -459,8 +461,8 @@ export default function UserInfoView({
                     <Table>
                       <TableHead>
                         <TableRow>
-                          <TableHeaderCell>Team Name</TableHeaderCell>
-                          {isProxyAdmin && <TableHeaderCell className="text-right">Actions</TableHeaderCell>}
+                          <TableHeaderCell>{t("Team Name")}</TableHeaderCell>
+                          {isProxyAdmin && <TableHeaderCell className="text-right">{t("Actions")}</TableHeaderCell>}
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -484,7 +486,7 @@ export default function UserInfoView({
                     </Table>
                     </div>
                   ) : (
-                    <Text>No teams</Text>
+                    <Text>{t("No teams")}</Text>
                   )}
                   {!isTeamsExpanded && teamDetails.length > 20 && (
                     <Button
@@ -493,7 +495,7 @@ export default function UserInfoView({
                       className="mt-2"
                       onClick={() => setIsTeamsExpanded(true)}
                     >
-                      +{teamDetails.length - 20} more
+                      +{teamDetails.length - 20} {t("more")}
                     </Button>
                   )}
                   {isTeamsExpanded && teamDetails.length > 20 && (
@@ -503,19 +505,19 @@ export default function UserInfoView({
                       className="mt-2"
                       onClick={() => setIsTeamsExpanded(false)}
                     >
-                      Show Less
+                      {t("Show Less")}
                     </Button>
                   )}
                 </div>
               </Card>
 
               <Card>
-                <Text>Personal Models</Text>
+                <Text>{t("Personal Models")}</Text>
                 <div className="mt-2">
                   {userData.models?.length && userData.models?.length > 0 ? (
                     userData.models?.map((model, index) => <Text key={index}>{model}</Text>)
                   ) : (
-                    <Text>All proxy models</Text>
+                    <Text>{t("All proxy models")}</Text>
                   )}
                 </div>
               </Card>
@@ -526,9 +528,9 @@ export default function UserInfoView({
           <TabPanel>
             <Card>
               <div className="flex justify-between items-center mb-4">
-                <Title>User Settings</Title>
+                <Title>{t("User Settings")}</Title>
                 {!isEditing && userRole && rolesWithWriteAccess.includes(userRole) && (
-                  <Button onClick={() => setIsEditing(true)}>Edit Settings</Button>
+                  <Button onClick={() => setIsEditing(true)}>{t("Edit Settings")}</Button>
                 )}
               </div>
 
@@ -547,7 +549,7 @@ export default function UserInfoView({
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <Text className="font-medium">User ID</Text>
+                    <Text className="font-medium">{t("User ID")}</Text>
                     <div className="flex items-center cursor-pointer">
                       <Text className="font-mono">{userData.user_id}</Text>
                       <AntdButton
@@ -565,40 +567,40 @@ export default function UserInfoView({
                   </div>
 
                   <div>
-                    <Text className="font-medium">Email</Text>
-                    <Text>{userData.user_email || "Not Set"}</Text>
+                    <Text className="font-medium">{t("Email")}</Text>
+                    <Text>{userData.user_email || t("Not Set")}</Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">User Alias</Text>
-                    <Text>{userData.user_alias || "Not Set"}</Text>
+                    <Text className="font-medium">{t("User Alias")}</Text>
+                    <Text>{userData.user_alias || t("Not Set")}</Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Global Proxy Role</Text>
-                    <Text>{userData.user_role || "Not Set"}</Text>
+                    <Text className="font-medium">{t("Global Proxy Role")}</Text>
+                    <Text>{userData.user_role || t("Not Set")}</Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Created</Text>
+                    <Text className="font-medium">{t("Created")}</Text>
                     <Text>
                       {userData.created_at
                         ? new Date(userData.created_at).toLocaleString()
-                        : "Unknown"}
+                        : t("Unknown")}
                     </Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Last Updated</Text>
+                    <Text className="font-medium">{t("Last Updated")}</Text>
                     <Text>
                       {userData.updated_at
                         ? new Date(userData.updated_at).toLocaleString()
-                        : "Unknown"}
+                        : t("Unknown")}
                     </Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Personal Models</Text>
+                    <Text className="font-medium">{t("Personal Models")}</Text>
                     <div className="flex flex-wrap gap-2 mt-1">
                       {userData.models?.length && userData.models?.length > 0 ? (
                         userData.models?.map((model, index) => (
@@ -607,27 +609,27 @@ export default function UserInfoView({
                           </span>
                         ))
                       ) : (
-                        <Text>All proxy models</Text>
+                        <Text>{t("All proxy models")}</Text>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Max Budget</Text>
+                    <Text className="font-medium">{t("Max Budget")}</Text>
                     <Text>
                       {userData.max_budget !== null && userData.max_budget !== undefined
                         ? `$${formatNumberWithCommas(userData.max_budget, 4)}`
-                        : "Unlimited"}
+                        : t("Unlimited")}
                     </Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Budget Reset</Text>
+                    <Text className="font-medium">{t("Budget Reset")}</Text>
                     <Text>{getBudgetDurationLabel(userData.budget_duration ?? null)}</Text>
                   </div>
 
                   <div>
-                    <Text className="font-medium">Metadata</Text>
+                    <Text className="font-medium">{t("Metadata")}</Text>
                     <pre className="bg-gray-100 p-2 rounded text-xs overflow-auto mt-1">
                       {JSON.stringify(userData.metadata || {}, null, 2)}
                     </pre>
@@ -649,14 +651,14 @@ export default function UserInfoView({
       {/* Delete Team Member Modal */}
       <DeleteResourceModal
         isOpen={isRemoveTeamModalOpen}
-        title="Remove from Team"
-        alertMessage="Removing this user from the team will also delete any keys the user created for this team."
-        message="Are you sure you want to remove this user from the team? This action cannot be undone."
-        resourceInformationTitle="Team Membership"
+        title={t("Remove from Team")}
+        alertMessage={t("Removing this user from the team will also delete any keys the user created for this team.")}
+        message={t("Are you sure you want to remove this user from the team? This action cannot be undone.")}
+        resourceInformationTitle={t("Team Membership")}
         resourceInformation={[
-          { label: "Team", value: teamToRemove?.team_alias || teamToRemove?.team_id },
-          { label: "User ID", value: userData?.user_id, code: true },
-          { label: "Email", value: userData?.user_email },
+          { label: t("Team"), value: teamToRemove?.team_alias || teamToRemove?.team_id },
+          { label: t("User ID"), value: userData?.user_id, code: true },
+          { label: t("Email"), value: userData?.user_email },
         ]}
         onCancel={handleRemoveTeamCancel}
         onOk={handleRemoveTeamConfirm}
@@ -665,7 +667,7 @@ export default function UserInfoView({
 
       {/* Add to Team Modal */}
       <Modal
-        title="Add User to Team"
+        title={t("Add User to Team")}
         open={isAddTeamModalOpen}
         onCancel={() => setIsAddTeamModalOpen(false)}
         footer={null}
@@ -676,12 +678,12 @@ export default function UserInfoView({
           layout="vertical"
           onFinish={handleAddTeamSubmit}
         >
-          <Form.Item label="Team" required>
+          <Form.Item label={t("Team")} required>
             <AntdSelect
               showSearch
               value={selectedTeamId || undefined}
               onChange={setSelectedTeamId}
-              placeholder="Select a team"
+              placeholder={t("Select a team")}
               filterOption={(input, option) => {
                 const team = availableTeamsForAdd.find((t) => t.team_id === option?.value);
                 if (!team) return false;
@@ -697,18 +699,18 @@ export default function UserInfoView({
             </AntdSelect>
           </Form.Item>
 
-          <Form.Item label="Member Role">
+          <Form.Item label={t("Member Role")}>
             <AntdSelect value={selectedRole} onChange={setSelectedRole}>
               <AntdSelect.Option value="user">
-                <Tooltip title="Can view team info, but not manage it">
+                <Tooltip title={t("Can view team info, but not manage it")}>
                   <span className="font-medium">user</span>
-                  <span className="ml-2 text-gray-500 text-sm">- Can view team info, but not manage it</span>
+                  <span className="ml-2 text-gray-500 text-sm">- {t("Can view team info, but not manage it")}</span>
                 </Tooltip>
               </AntdSelect.Option>
               <AntdSelect.Option value="admin">
-                <Tooltip title="Can create team keys, add members, and manage settings">
+                <Tooltip title={t("Can create team keys, add members, and manage settings")}>
                   <span className="font-medium">admin</span>
-                  <span className="ml-2 text-gray-500 text-sm">- Can create team keys, add members, and manage settings</span>
+                  <span className="ml-2 text-gray-500 text-sm">- {t("Can create team keys, add members, and manage settings")}</span>
                 </Tooltip>
               </AntdSelect.Option>
             </AntdSelect>
@@ -721,7 +723,7 @@ export default function UserInfoView({
               loading={isAddingTeam}
               disabled={!selectedTeamId}
             >
-              {isAddingTeam ? "Adding..." : "Add to Team"}
+              {isAddingTeam ? t("Adding...") : t("Add to Team")}
             </AntdButton>
           </div>
         </Form>

@@ -16,6 +16,7 @@ import {
 } from "../vector_store_providers";
 import NotificationsManager from "../molecules/notifications_manager";
 import S3VectorsConfig from "./S3VectorsConfig";
+import { useI18n } from "@/i18n/I18nContext";
 
 const { Dragger } = Upload;
 
@@ -25,6 +26,7 @@ interface CreateVectorStoreProps {
 }
 
 const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSuccess }) => {
+  const { t } = useI18n();
   const [form] = Form.useForm();
   const [documents, setDocuments] = useState<DocumentUpload[]>([]);
   const [isCreating, setIsCreating] = useState(false);
@@ -48,13 +50,13 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
       ].includes(file.type);
 
       if (!isValidType) {
-        MessageManager.error(`${file.name} is not a supported file type. Please upload PDF, TXT, DOCX, or MD files.`);
+        MessageManager.error(`${file.name} ${t("is not a supported file type. Please upload PDF, TXT, DOCX, or MD files.")}`);
         return Upload.LIST_IGNORE;
       }
 
       const isLt50M = file.size / 1024 / 1024 < 50;
       if (!isLt50M) {
-        MessageManager.error(`${file.name} must be smaller than 50MB!`);
+        MessageManager.error(`${file.name} ${t("must be smaller than 50MB!")}`);
         return Upload.LIST_IGNORE;
       }
 
@@ -88,12 +90,12 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
 
   const handleCreateVectorStore = async () => {
     if (documents.length === 0) {
-      MessageManager.warning("Please upload at least one document");
+      MessageManager.warning(t("Please upload at least one document"));
       return;
     }
 
     if (!selectedProvider) {
-      MessageManager.warning("Please select a provider");
+      MessageManager.warning(t("Please select a provider"));
       return;
     }
 
@@ -101,7 +103,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
     const requiredFields = getProviderSpecificFields(selectedProvider).filter((field) => field.required);
     for (const field of requiredFields) {
       if (!providerParams[field.name]) {
-        MessageManager.warning(`Please provide ${field.label}`);
+        MessageManager.warning(`${t("Please provide")} ${field.label}`);
         return;
       }
     }
@@ -109,17 +111,17 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
     // S3 Vectors specific validation
     if (selectedProvider === "s3_vectors") {
       if (providerParams.vector_bucket_name && providerParams.vector_bucket_name.length < 3) {
-        MessageManager.warning("Vector bucket name must be at least 3 characters");
+        MessageManager.warning(t("Vector bucket name must be at least 3 characters"));
         return;
       }
       if (providerParams.index_name && providerParams.index_name.length > 0 && providerParams.index_name.length < 3) {
-        MessageManager.warning("Index name must be at least 3 characters if provided");
+        MessageManager.warning(t("Index name must be at least 3 characters if provided"));
         return;
       }
     }
 
     if (!accessToken) {
-      MessageManager.error("No access token available");
+      MessageManager.error(t("No access token available"));
       return;
     }
 
@@ -171,7 +173,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
 
       setIngestResults(results);
       NotificationsManager.success(
-        `Successfully created vector store with ${results.length} document(s). Vector Store ID: ${vectorStoreId}`
+        `${t("Successfully created vector store with")} ${results.length} ${t("document(s). Vector Store ID:")} ${vectorStoreId}`
       );
 
       if (onSuccess && vectorStoreId) {
@@ -185,7 +187,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
       }, 3000);
     } catch (error) {
       console.error("Error creating vector store:", error);
-      NotificationsManager.fromBackend(`Failed to create vector store: ${error}`);
+      NotificationsManager.fromBackend(`${t("Failed to create vector store:")} ${error}`);
     } finally {
       setIsCreating(false);
     }
@@ -194,27 +196,27 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
   return (
     <div className="space-y-6">
       <div>
-        <Title>Create Vector Store</Title>
+        <Title>{t("Create Vector Store")}</Title>
         <Text className="text-gray-500">
-          Upload documents and select a provider to create a new vector store with embedded content.
+          {t("Upload documents and select a provider to create a new vector store with embedded content.")}
         </Text>
       </div>
 
       {/* Upload Area */}
       <Card>
         <div className="mb-4">
-          <Text className="font-medium">Step 1: Upload Documents</Text>
+          <Text className="font-medium">{t("Step 1: Upload Documents")}</Text>
           <Text className="text-sm text-gray-500 block mt-1">
-            Upload one or more documents (PDF, TXT, DOCX, MD). Maximum file size: 50MB per file.
+            {t("Upload one or more documents (PDF, TXT, DOCX, MD). Maximum file size: 50MB per file.")}
           </Text>
         </div>
         <Dragger {...uploadProps}>
           <p className="ant-upload-drag-icon">
             <InboxOutlined style={{ fontSize: "48px", color: "#1890ff" }} />
           </p>
-          <p className="ant-upload-text">Click or drag files to this area to upload</p>
+          <p className="ant-upload-text">{t("Click or drag files to this area to upload")}</p>
           <p className="ant-upload-hint">
-            Support for single or bulk upload. Supported formats: PDF, TXT, DOCX, MD
+            {t("Support for single or bulk upload. Supported formats: PDF, TXT, DOCX, MD")}
           </p>
         </Dragger>
       </Card>
@@ -223,7 +225,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
       {documents.length > 0 && (
         <Card>
           <div className="mb-4">
-            <Text className="font-medium">Uploaded Documents ({documents.length})</Text>
+            <Text className="font-medium">{t("Uploaded Documents")} ({documents.length})</Text>
           </div>
           <DocumentsTable documents={documents} onRemove={handleRemoveDocument} />
         </Card>
@@ -233,9 +235,9 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
       <Card>
         <div className="space-y-4">
           <div>
-            <Text className="font-medium">Step 2: Configure Vector Store</Text>
+            <Text className="font-medium">{t("Step 2: Configure Vector Store")}</Text>
             <Text className="text-sm text-gray-500 block mt-1">
-              Choose the provider and optionally provide a name and description for your vector store.
+              {t("Choose the provider and optionally provide a name and description for your vector store.")}
             </Text>
           </div>
 
@@ -243,8 +245,8 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
             <Form.Item
               label={
                 <span>
-                  Vector Store Name{" "}
-                  <Tooltip title="Optional: Give your vector store a meaningful name">
+                  {t("Vector Store Name")}{" "}
+                  <Tooltip title={t("Optional: Give your vector store a meaningful name")}>
                     <InfoCircleOutlined style={{ marginLeft: "4px" }} />
                   </Tooltip>
                 </span>
@@ -253,7 +255,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
               <Input
                 value={vectorStoreName}
                 onChange={(e) => setVectorStoreName(e.target.value)}
-                placeholder="e.g., Product Documentation, Customer Support KB"
+                placeholder={t("e.g., Product Documentation, Customer Support KB")}
                 size="large"
                 className="rounded-md"
               />
@@ -262,8 +264,8 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
             <Form.Item
               label={
                 <span>
-                  Description{" "}
-                  <Tooltip title="Optional: Describe what this vector store contains">
+                  {t("Description")}{" "}
+                  <Tooltip title={t("Optional: Describe what this vector store contains")}>
                     <InfoCircleOutlined style={{ marginLeft: "4px" }} />
                   </Tooltip>
                 </span>
@@ -272,7 +274,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
               <Input.TextArea
                 value={vectorStoreDescription}
                 onChange={(e) => setVectorStoreDescription(e.target.value)}
-                placeholder="e.g., Contains all product documentation and user guides"
+                placeholder={t("e.g., Contains all product documentation and user guides")}
                 rows={2}
                 size="large"
                 className="rounded-md"
@@ -282,8 +284,8 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
             <Form.Item
               label={
                 <span>
-                  Provider{" "}
-                  <Tooltip title="Select the provider for embedding and vector store operations">
+                  {t("Provider")}{" "}
+                  <Tooltip title={t("Select the provider for embedding and vector store operations")}>
                     <InfoCircleOutlined style={{ marginLeft: "4px" }} />
                   </Tooltip>
                 </span>
@@ -293,7 +295,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
               <Select
                 value={selectedProvider}
                 onChange={setSelectedProvider}
-                placeholder="Select a provider"
+                placeholder={t("Select a provider")}
                 size="large"
                 style={{ width: "100%" }}
               >
@@ -403,7 +405,7 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
               loading={isCreating}
               disabled={documents.length === 0 || !selectedProvider}
             >
-              {isCreating ? "Creating Vector Store..." : "Create Vector Store"}
+              {isCreating ? t("Creating Vector Store...") : t("Create Vector Store")}
             </Button>
           </div>
         </div>
@@ -412,14 +414,14 @@ const CreateVectorStore: React.FC<CreateVectorStoreProps> = ({ accessToken, onSu
       {/* Success Message */}
       {ingestResults.length > 0 && (
         <Alert
-          message="Vector Store Created Successfully"
+          message={t("Vector Store Created Successfully")}
           description={
             <div>
               <p>
-                <strong>Vector Store ID:</strong> {ingestResults[0]?.vector_store_id}
+                <strong>{t("Vector Store ID:")}</strong> {ingestResults[0]?.vector_store_id}
               </p>
               <p>
-                <strong>Documents Ingested:</strong> {ingestResults.length}
+                <strong>{t("Documents Ingested:")}</strong> {ingestResults.length}
               </p>
             </div>
           }

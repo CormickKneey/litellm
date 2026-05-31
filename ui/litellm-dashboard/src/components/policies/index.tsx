@@ -35,6 +35,7 @@ import {
 } from "./types";
 import { Guardrail } from "../guardrails/types";
 import DeleteResourceModal from "../common_components/DeleteResourceModal";
+import { useI18n } from "@/i18n/I18nContext";
 
 interface PoliciesPanelProps {
   accessToken: string | null;
@@ -45,6 +46,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
   accessToken,
   userRole,
 }) => {
+  const { t } = useI18n();
   const [policiesList, setPoliciesList] = useState<Policy[]>([]);
   const [attachmentsList, setAttachmentsList] = useState<PolicyAttachment[]>([]);
   const [guardrailsList, setGuardrailsList] = useState<Guardrail[]>([]);
@@ -371,26 +373,26 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
     <div className="w-full mx-auto flex-auto overflow-y-auto m-8 p-2">
       <TabGroup index={activeTab} onIndexChange={setActiveTab}>
         <TabList className="mb-4">
-          <Tab>Templates</Tab>
-          <Tab>Policies</Tab>
-          <Tab>Attachments</Tab>
-          <Tab>Policy Simulator</Tab>
+          <Tab>{t("Templates")}</Tab>
+          <Tab>{t("Policies")}</Tab>
+          <Tab>{t("Attachments")}</Tab>
+          <Tab>{t("Policy Simulator")}</Tab>
         </TabList>
 
         <TabPanels>
           <TabPanel>
           <Alert
-              message="About Policies"
+              message={t("About Policies")}
               description={
                 <div>
                   <p className="mb-3">
-                    Use policies to group guardrails and control which ones run for specific teams, keys, or models.
+                    {t("Use policies to group guardrails and control which ones run for specific teams, keys, or models.")}
                   </p>
-                  <p className="mb-2 font-semibold">Why use policies?</p>
+                  <p className="mb-2 font-semibold">{t("Why use policies?")}</p>
                   <ul className="list-disc list-inside mb-3 space-y-1 ml-2">
-                    <li>Enable/disable specific guardrails for teams, keys, or models</li>
-                    <li>Group guardrails into a single policy</li>
-                    <li>Inherit from existing policies and override what you need</li>
+                    <li>{t("Enable/disable specific guardrails for teams, keys, or models")}</li>
+                    <li>{t("Group guardrails into a single policy")}</li>
+                    <li>{t("Inherit from existing policies and override what you need")}</li>
                   </ul>
                   <a
                     href="https://docs.litellm.ai/docs/proxy/guardrails/guardrail_policies"
@@ -398,7 +400,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-800 underline inline-block mt-1"
                   >
-                    Learn more in the documentation →
+                    {t("Learn more in the documentation →")}
                   </a>
                 </div>
               }
@@ -418,17 +420,17 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
 
           <TabPanel>
             <Alert
-              message="About Policies"
+              message={t("About Policies")}
               description={
                 <div>
                   <p className="mb-3">
-                    Use policies to group guardrails and control which ones run for specific teams, keys, or models.
+                    {t("Use policies to group guardrails and control which ones run for specific teams, keys, or models.")}
                   </p>
-                  <p className="mb-2 font-semibold">Why use policies?</p>
+                  <p className="mb-2 font-semibold">{t("Why use policies?")}</p>
                   <ul className="list-disc list-inside mb-3 space-y-1 ml-2">
-                    <li>Enable/disable specific guardrails for teams, keys, or models</li>
-                    <li>Group guardrails into a single policy</li>
-                    <li>Inherit from existing policies and override what you need</li>
+                    <li>{t("Enable/disable specific guardrails for teams, keys, or models")}</li>
+                    <li>{t("Group guardrails into a single policy")}</li>
+                    <li>{t("Inherit from existing policies and override what you need")}</li>
                   </ul>
                   <a
                     href="https://docs.litellm.ai/docs/proxy/guardrails/guardrail_policies"
@@ -436,7 +438,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-800 underline inline-block mt-1"
                   >
-                    Learn more in the documentation →
+                    {t("Learn more in the documentation →")}
                   </a>
                 </div>
               }
@@ -449,7 +451,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
 
             <div className="flex justify-between items-center mb-4">
               <Button onClick={handleAddPolicy} disabled={!accessToken}>
-                + Add New Policy
+                + {t("Add New Policy")}
               </Button>
             </div>
 
@@ -498,14 +500,14 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
 
             <DeleteResourceModal
               isOpen={isDeleteModalOpen}
-              title="Delete Policy"
-              message={`Are you sure you want to delete policy: ${policyToDelete?.policy_name}? This action cannot be undone.`}
-              resourceInformationTitle="Policy Information"
+              title={t("Delete Policy")}
+              message={`${t("Are you sure you want to delete policy:")} ${policyToDelete?.policy_name}? ${t("This action cannot be undone.")}`}
+              resourceInformationTitle={t("Policy Information")}
               resourceInformation={[
-                { label: "Name", value: policyToDelete?.policy_name },
-                { label: "ID", value: policyToDelete?.policy_id, code: true },
-                { label: "Description", value: policyToDelete?.description || "-" },
-                { label: "Inherits From", value: policyToDelete?.inherit || "-" },
+                { label: t("Name"), value: policyToDelete?.policy_name },
+                { label: t("ID"), value: policyToDelete?.policy_id, code: true },
+                { label: t("Description"), value: policyToDelete?.description || "-" },
+                { label: t("Inherits From"), value: policyToDelete?.inherit || "-" },
               ]}
               onCancel={handleDeleteCancel}
               onOk={handleDeleteConfirm}
@@ -534,13 +536,13 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
 
           <TabPanel>
             <Alert
-              message="About Policy Attachments"
+              message={t("About Policy Attachments")}
               description={
                 <div>
                   <p className="mb-3">
-                    Policy attachments control where your policies apply. Policies don&apos;t do anything until you attach them to specific teams, keys, models, tags, or globally.
+                    {t("Policy attachments control where your policies apply. Policies don't do anything until you attach them to specific teams, keys, models, tags, or globally.")}
                   </p>
-                  <p className="mb-2 font-semibold">Attachment Scopes:</p>
+                  <p className="mb-2 font-semibold">{t("Attachment Scopes:")}</p>
                   <ul className="list-disc list-inside mb-3 space-y-1 ml-2">
                     <li><strong>Global (*)</strong> - Applies to all requests</li>
                     <li><strong>Teams</strong> - Applies only to specific teams</li>
@@ -554,7 +556,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
                     rel="noopener noreferrer"
                     className="text-blue-600 hover:text-blue-800 underline inline-block mt-1"
                   >
-                    Learn more about attachments →
+                    {t("Learn more about attachments →")}
                   </a>
                 </div>
               }
@@ -566,8 +568,8 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
             />
 
             <Alert
-              message="Enterprise Feature Notice"
-              description="Parts of policy attachments will be on LiteLLM Enterprise in subsequent releases."
+              message={t("Enterprise Feature Notice")}
+              description={t("Parts of policy attachments will be on LiteLLM Enterprise in subsequent releases.")}
               type="warning"
               showIcon
               closable
@@ -579,7 +581,7 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
                 onClick={() => setIsAddAttachmentModalVisible(true)}
                 disabled={!accessToken || policiesList.length === 0}
               >
-                + Add New Attachment
+                + {t("Add New Attachment")}
               </Button>
             </div>
 
@@ -609,13 +611,13 @@ const PoliciesPanel: React.FC<PoliciesPanelProps> = ({
 
       <DeleteResourceModal
         isOpen={isDeleteAttachmentModalOpen}
-        title="Delete Attachment"
-        message="Are you sure you want to delete this attachment? This action cannot be undone."
-        resourceInformationTitle="Attachment Information"
+        title={t("Delete Attachment")}
+        message={t("Are you sure you want to delete this attachment? This action cannot be undone.")}
+        resourceInformationTitle={t("Attachment Information")}
         resourceInformation={[
-          { label: "Attachment ID", value: attachmentToDelete?.attachment_id, code: true },
-          { label: "Policy", value: attachmentToDelete?.policy_name ?? "-" },
-          { label: "Scope", value: attachmentToDelete?.scope ?? "-" },
+          { label: t("Attachment ID"), value: attachmentToDelete?.attachment_id, code: true },
+          { label: t("Policy"), value: attachmentToDelete?.policy_name ?? "-" },
+          { label: t("Scope"), value: attachmentToDelete?.scope ?? "-" },
         ]}
         onCancel={handleAttachmentDeleteCancel}
         onOk={handleAttachmentDeleteConfirm}

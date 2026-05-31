@@ -4,8 +4,10 @@ import { Alert } from "antd";
 import { useDeletedKeys } from "@/app/(dashboard)/hooks/keys/useKeys";
 import useAuthorized from "@/app/(dashboard)/hooks/useAuthorized";
 import { DeletedKeysTable } from "./DeletedKeysTable/DeletedKeysTable";
+import { useI18n } from "@/i18n/I18nContext";
 
 export default function DeletedKeysPage() {
+  const { t } = useI18n();
   const { premiumUser } = useAuthorized();
   const [pageIndex, setPageIndex] = useState(0);
   const [pageSize] = useState(50);
@@ -23,8 +25,8 @@ export default function DeletedKeysPage() {
           type="info"
           banner
           showIcon
-          message="Coming soon to Enterprise"
-          description="Deleted key auditing is graduating from beta into our Enterprise audit & compliance suite."
+          message={t("Coming soon to Enterprise")}
+          description={t("Deleted key auditing is graduating from beta into our Enterprise audit & compliance suite.")}
         />
       )}
       <DeletedKeysTable
